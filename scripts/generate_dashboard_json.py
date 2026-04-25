@@ -19,7 +19,7 @@ def main():
     parser = argparse.ArgumentParser(description="Generate dashboard JSON")
     parser.add_argument("--pass1", required=True, help="Pass 1 results CSV")
     parser.add_argument("--pass2", required=True, help="Pass 2 results CSV")
-    parser.add_argument("--output", default="dashboard/classifications.json", help="Output JSON path")
+    parser.add_argument("--output", default="docs/classifications.json", help="Output JSON path")
     args = parser.parse_args()
 
     # Load Pass 1 results (cve_id -> detected protocols)

@@ -211,9 +211,9 @@ Interactive web dashboard for exploring corpus classification results:
 
 **Live**: https://yaaras.github.io/cvep/
 
-The dashboard is served from `dashboard/` via GitHub Pages:
-- `dashboard/index.html` — Single-page app with filters and charts
-- `dashboard/classifications.json` — Classification results
+The dashboard is served from `docs/` via GitHub Pages:
+- `docs/index.html` — Single-page app with filters and charts
+- `docs/classifications.json` — Classification results
 
 ### Generate Dashboard Data
 
@@ -223,7 +223,7 @@ After running the corpus pipeline, generate the dashboard JSON:
 python scripts/generate_dashboard_json.py \
     --pass1 output/pass1_results.csv \
     --pass2 output/pass2_results.csv \
-    --output dashboard/classifications.json
+    --output docs/classifications.json
 ```
 
 ## Baselines
