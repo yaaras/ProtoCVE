@@ -41,7 +41,7 @@ PV:1.0/HTTP:DP.IM     # HTTP, Dependent-Related, Implementation flaw
 
 ```bash
 # Clone and install
-git clone https://github.com/your-org/ProtoCVE.git
+git clone https://github.com/yaaras/ProtoCVE.git
 cd ProtoCVE
 uv sync
 
