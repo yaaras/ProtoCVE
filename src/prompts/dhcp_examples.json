@@ -1,0 +1,76 @@
+{
+  "Related": [
+    {
+      "CVE_ID": "CVE-2018-5732",
+      "Description": "Failure to properly bounds-check a buffer used for processing DHCP options allows a malicious server (or an entity masquerading as a server) to cause a buffer overflow (and resulting crash) in dhclient by sending a response with a specially constructed options section.",
+      "DHCP_Related": "Related",
+      "Origin": "Implementation",
+      "Explanation": "This CVE is classified as 'Related' because it directly involves processing DHCP options \u2014 a core part of the DHCP protocol's message format. A malicious DHCP server sends crafted options in a DHCP response, causing a buffer overflow in the DHCP client. The origin is 'Implementation' because the bug is a missing bounds check in option parsing code."
+    },
+    {
+      "CVE_ID": "CVE-2011-2749",
+      "Description": "The server in ISC DHCP 3.x and 4.x before 4.2.2, 3.1-ESV before 3.1-ESV-R3, and 4.1-ESV before 4.1-ESV-R3 allows remote attackers to cause a denial of service (daemon exit) via a crafted BOOTP packet.",
+      "DHCP_Related": "Related",
+      "Origin": "Implementation",
+      "Explanation": "This CVE is classified as 'Related' because BOOTP is the predecessor protocol to DHCP and DHCP servers process BOOTP packets as part of backward compatibility. A crafted BOOTP packet crashes the DHCP daemon. The origin is 'Implementation' because the crash is a software bug in how the server handles specific packet content."
+    },
+    {
+      "CVE_ID": "CVE-2021-25217",
+      "Description": "In ISC DHCP 4.1-ESV-R1 -> 4.1-ESV-R16, ISC DHCP 4.4.0 -> 4.4.2, a buffer overrun in lease file parsing code can be used to exploit a common vulnerability shared by dhcpd and dhclient. An attacker can use this flaw to crash the affected software.",
+      "DHCP_Related": "Related",
+      "Origin": "Implementation",
+      "Explanation": "This CVE is classified as 'Related' because it affects the core DHCP lease management mechanism. Both the DHCP server and client share vulnerable lease file parsing code. The origin is 'Implementation' because the buffer overrun is a coding error in how lease data is parsed."
+    },
+    {
+      "CVE_ID": "CVE-2020-7523",
+      "Description": "Improper Privilege Management vulnerability exists in Schneider Electric Modbus Serial Driver, which could cause local privilege escalation when the Modbus Serial Driver service is invoked. The driver incorrectly gives broad file permissions on the DHCPv6 request handling module.",
+      "DHCP_Related": "Related",
+      "Origin": "Logic",
+      "Explanation": "This CVE is classified as 'Related' because DHCPv6 is the IPv6 version of the DHCP protocol and the vulnerability involves the DHCPv6 request handling module. The origin is 'Logic' because the root cause is a design decision about file permissions \u2014 an algorithmic/architectural flaw rather than a coding error."
+    },
+    {
+      "CVE_ID": "CVE-2009-0692",
+      "Description": "The dhclient in ISC DHCP 3.0.x through 4.1.0 allows remote DHCP servers to execute arbitrary commands via shell metacharacters in the hostname option.",
+      "DHCP_Related": "Dependent",
+      "Origin": "Implementation",
+      "Explanation": "This CVE is classified as 'Dependent' because while it occurs via DHCP message exchange, the actual vulnerability is command injection through shell metacharacters in the hostname field. The DHCP protocol correctly delivers the hostname \u2014 the bug is in how the client processes it in a shell context. The origin is 'Implementation' because it's a classic input sanitization failure."
+    },
+    {
+      "CVE_ID": "CVE-2015-0633",
+      "Description": "The Integrated Management Controller (IMC) in Cisco Unified Computing System (UCS) 1.4(7h) and earlier on C-Series servers allows remote attackers to bypass intended access restrictions by sending crafted DHCP response packets on the local network, aka Bug ID CSCuf52876.",
+      "Origin": "Logic",
+      "Explanation": "This CVE is Related to DHCP."
+    }
+  ],
+  "Dependent": [
+    {
+      "CVE_ID": "CVE-2017-2348",
+      "Description": "The Juniper Enhanced jdhcpd daemon may experience high CPU utilization, or crash and restart upon receipt of an invalid IPv6 UDP packet. Both high CPU utilization and repeated crashes of the jdhcpd daemon can result in a denial of service as DHCP service is interrupted. No other Juniper Networks products or platforms are affected by this issue. Affected releases are Juniper Networks Junos OS 14.1X53 prior to 14.1X53-D12, 14.1X53-D38, 14.1X53-D40 on QFX, EX, QFabric System; 15.1 prior to 15.1F2-S18, 15.1R4 on all products and platforms; 15.1X49 prior to 15.1X49-D80 on SRX; 15.1X53 prior to 15.1X53-D51, 15.1X53-D60 on NFX, QFX, EX.",
+      "Origin": "Implementation",
+      "Explanation": "This CVE is Dependent to DHCP."
+    }
+  ],
+  "Unrelated": [
+    {
+      "CVE_ID": "CVE-2022-31087",
+      "Description": "LDAP Account Manager (LAM) is a webfrontend for managing entries (e.g. users, groups, DHCP settings) stored in an LDAP directory. In versions prior to 8.0 the tmp directory, which is accessible by /lam/tmp/, allows interpretation of .php files. An attacker capable of writing files under www-data privileges can write a web-shell into this directory and gain a Code Execution on the underlying server.",
+      "DHCP_Related": "Unrelated",
+      "Origin": "Implementation",
+      "Explanation": "This CVE is classified as 'Unrelated' because DHCP is mentioned only in the product description ('managing entries e.g. users, groups, DHCP settings') to describe what LAM manages. The actual vulnerability is a PHP web-shell upload via an exposed tmp directory \u2014 entirely a web application security issue with no connection to the DHCP protocol. The origin is 'Implementation' because the web server misconfiguration allowing PHP interpretation in the tmp directory is a coding/configuration error."
+    },
+    {
+      "CVE_ID": "CVE-2021-31378",
+      "Description": "In broadband environments, including but not limited to Enhanced Subscriber Management (CHAP, PPP, DHCP, etc.), on Juniper Networks Junos OS devices where RADIUS servers are configured for managing subscriber access, a subscriber may be forced into a Terminating state by an attacker who is able to send spoofed messages appearing to originate from trusted RADIUS server(s).",
+      "DHCP_Related": "Unrelated",
+      "Origin": "Implementation",
+      "Explanation": "This CVE is classified as 'Unrelated' because DHCP is mentioned only in a parenthetical list of broadband protocols ('CHAP, PPP, DHCP, etc.') to describe the network environment. The actual vulnerability is RADIUS message spoofing \u2014 an attacker fakes RADIUS server responses to terminate subscriber sessions. The origin is 'Implementation' because the failure to authenticate RADIUS messages is an implementation error in the Junos subscriber management code."
+    },
+    {
+      "CVE_ID": "CVE-2019-19941",
+      "Description": "Missing hostname validation in Swisscom Centro Grande before 6.16.12 allows a remote attacker to inject its local IP address as a domain entry in the DNS service of the router via crafted hostnames in DHCP requests, causing XSS.",
+      "DHCP_Related": "Unrelated",
+      "Origin": "Logic",
+      "Explanation": "This CVE could be confused as DHCP-related because DHCP requests are the attack vector \u2014 crafted hostnames are sent via DHCP. However, the vulnerability is actually in the router's DNS service and web interface: it fails to validate hostnames before inserting them as DNS entries, and then renders them without sanitization (XSS). DHCP is merely the delivery mechanism for malicious input, while the bug is in hostname validation logic of the DNS/web component. The origin is 'Logic' because the root cause is a design flaw in trusting DHCP-supplied hostnames without validation."
+    }
+  ]
+}

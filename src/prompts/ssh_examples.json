@@ -1,0 +1,138 @@
+{
+  "Related": [
+    {
+      "CVE_ID": "CVE-1999-1085",
+      "Description": "SSH 1.2.25, 1.2.23, and other versions, when used in in CBC (Cipher Block Chaining) or CFB (Cipher Feedback 64 bits) modes, allows remote attackers to insert arbitrary data into an existing stream between an SSH client and server by using a known plaintext attack and computing a valid CRC-32 checksum for the packet, aka the \"SSH insertion attack.\"",
+      "SSH_Related": "Related",
+      "Origin": "Logic",
+      "Explanation": "This CVE is classified as 'Related' because it exploits a fundamental design weakness in the SSH protocol's use of CRC-32 checksums for integrity verification in CBC and CFB cipher modes. The attack allows data insertion into an active SSH session by computing valid checksums for crafted packets. Since the flaw lies in the protocol's choice of integrity mechanism (CRC-32 is not cryptographically secure), rather than a specific software bug, this is a protocol-level design issue. The origin is 'Logic' because the root cause is a flawed algorithmic choice in the SSH specification."
+    },
+    {
+      "CVE_ID": "CVE-2016-4927",
+      "Description": "Insufficient validation of SSH keys in Junos Space before 15.2R2 allows man-in-the-middle (MITM) type of attacks while a Space device is communicating with managed devices.",
+      "SSH_Related": "Related",
+      "Origin": "Implementation",
+      "Explanation": "This CVE is classified as 'Related' because it involves SSH key validation, a core component of the SSH protocol's host authentication mechanism. Insufficient validation of SSH keys allows man-in-the-middle attacks during SSH sessions between Junos Space and managed devices, directly undermining the protocol's security model. The origin is 'Implementation' because the SSH specification requires proper key verification \u2014 the flaw is in Junos Space's failure to implement it correctly."
+    },
+    {
+      "CVE_ID": "CVE-2023-48795",
+      "Description": "The SSH transport protocol with certain OpenSSH extensions allows remote attackers to bypass integrity checks such that some packets are omitted from the extension negotiation message, and a client and server may consequently end up with a connection for which some security features have been downgraded or disabled, aka a Terrapin attack.",
+      "SSH_Related": "Related",
+      "Origin": "Logic",
+      "Explanation": "This CVE is classified as 'Related' because it is a flaw in the SSH Binary Packet Protocol (BPP) itself \u2014 specifically in how the handshake phase uses sequence numbers during extension negotiation. The Terrapin attack allows an attacker to manipulate the sequence numbers to delete packets during the handshake, downgrading or disabling security features like keystroke timing obfuscation. The origin is 'Logic' because the vulnerability is inherent in the protocol's design \u2014 the way sequence numbers interact with extension negotiation creates a window for prefix truncation, which is an algorithmic/design flaw in the SSH specification rather than a coding error."
+    },
+    {
+      "CVE_ID": "CVE-2001-0872",
+      "Description": "OpenSSH 3.0.1 and earlier with UseLogin enabled does not properly cleanse critical environment variables such as LD_PRELOAD, which allows local users to gain root privileges.",
+      "Origin": "Implementation",
+      "Explanation": "This CVE is Related to SSH."
+    },
+    {
+      "CVE_ID": "CVE-2018-15473",
+      "Description": "OpenSSH through 7.7 is prone to a user enumeration vulnerability due to not delaying bailout for an invalid authenticating user until after the packet containing the request has been fully parsed, related to auth2-gss.c, auth2-hostbased.c, and auth2-pubkey.c.",
+      "Origin": "Implementation",
+      "Explanation": "This CVE is Related to SSH."
+    },
+    {
+      "CVE_ID": "CVE-2021-1419",
+      "Description": "A vulnerability in the SSH management feature of multiple Cisco Access Points (APs) platforms could allow a local, authenticated user to modify files on the affected device and possibly gain escalated privileges. The vulnerability is due to improper checking on file operations within the SSH management interface. A network administrator user could exploit this vulnerability by accessing an affected device through SSH management to make a configuration change. A successful exploit could allow the attacker to gain privileges equivalent to the root user.",
+      "Origin": "Implementation",
+      "Explanation": "This CVE is Related to SSH."
+    }
+  ],
+  "Dependent": [
+    {
+      "CVE_ID": "CVE-2002-0639",
+      "Description": "Integer overflow in sshd in OpenSSH 2.9.9 through 3.3 allows remote attackers to execute arbitrary code during challenge response authentication (ChallengeResponseAuthentication) when OpenSSH is using SKEY or BSD_AUTH authentication.",
+      "SSH_Related": "Dependent",
+      "Origin": "Implementation",
+      "Explanation": "This CVE is classified as 'Dependent' because while the vulnerability occurs in sshd (the SSH daemon), the root cause is an integer overflow in the challenge-response authentication code specific to SKEY/BSD_AUTH backends. The SSH protocol itself correctly defines challenge-response authentication \u2014 the bug is in OpenSSH's implementation of the external authentication module integration, not in SSH protocol handling. The origin is 'Implementation' because it's a classic integer overflow coding error."
+    },
+    {
+      "CVE_ID": "CVE-2008-0590",
+      "Description": "Buffer overflow in Ipswitch WS_FTP Server with SSH 6.1.0.0 allows remote authenticated users to cause a denial of service (crash) and possibly execute arbitrary code via a long opendir command.",
+      "SSH_Related": "Dependent",
+      "Origin": "Implementation",
+      "Explanation": "This CVE is classified as 'Dependent' because the vulnerability is in WS_FTP Server's SFTP/file handling layer, not in the SSH protocol. The buffer overflow is triggered by a long 'opendir' command, which is a file system operation carried over an SSH channel. SSH merely serves as the transport; the flaw is in how the FTP application processes directory listing commands. The origin is 'Implementation' because it's a buffer overflow \u2014 a coding error in input validation."
+    },
+    {
+      "CVE_ID": "CVE-2009-3710",
+      "Description": "RioRey RIOS 4.6.6 and 4.7.0 uses an undocumented, hard-coded username (dbadmin) and password (sq!us3r) for an SSH tunnel, which allows remote attackers to gain privileges via port 8022.",
+      "SSH_Related": "Dependent",
+      "Origin": "Implementation",
+      "Explanation": "This CVE is classified as 'Dependent' because SSH is used as a transport mechanism for administrative access, but the vulnerability is the hard-coded credentials in the RioRey RIOS appliance. The SSH protocol functions correctly \u2014 the flaw is that the device ships with an undocumented backdoor account accessible over SSH. The origin is 'Implementation' because hard-coded credentials are a deployment/configuration error, not a protocol issue."
+    },
+    {
+      "CVE_ID": "CVE-2015-3170",
+      "Description": "selinux-policy when sysctl fs.protected_hardlinks are set to 0 allows local users to cause a denial of service (SSH login prevention) by creating a hardlink to /etc/passwd from a directory named .config, and updating selinux-policy.",
+      "SSH_Related": "Dependent",
+      "Origin": "Implementation",
+      "Explanation": "This CVE is classified as 'Dependent' because the vulnerability is in the SELinux policy configuration, not in SSH. The attack creates a hardlink to /etc/passwd which, after a selinux-policy update, prevents SSH logins. SSH is merely the service affected by the denial of service \u2014 the actual bug is in how SELinux handles file labeling for hardlinks. The origin is 'Implementation' because it's a flaw in SELinux's policy enforcement logic."
+    },
+    {
+      "CVE_ID": "CVE-2008-3844",
+      "Description": "Certain Red Hat Enterprise Linux (RHEL) 4 and 5 packages for OpenSSH, as signed in August 2008 using a legitimate Red Hat GPG key, contain an externally introduced modification (Trojan Horse) that allows the package authors to have an unknown impact.",
+      "SSH_Related": "Dependent",
+      "Origin": "Implementation",
+      "Explanation": "This CVE is classified as 'Dependent' because the vulnerability is a supply chain compromise \u2014 trojaned OpenSSH packages were signed with a legitimate Red Hat GPG key. The SSH protocol is not at fault; the issue is that malicious code was injected into the distribution packages. SSH is the affected application but the vulnerability class is entirely unrelated to protocol design. The origin is 'Implementation' because the trojan horse is an externally introduced modification to the software build."
+    },
+    {
+      "CVE_ID": "CVE-2009-1165",
+      "Description": "Memory leak on the Cisco Wireless LAN Controller (WLC) platform 4.x before 4.2.205.0, 5.1 before 5.1.163.0, and 5.0 and 5.2 before 5.2.178.0, as used in Cisco 1500 Series, 2000 Series, 2100 Series, 4100 Series, 4200 Series, and 4400 Series Wireless Services Modules (WiSM), WLC Modules for Integrated Services Routers, and Catalyst 3750G Integrated Wireless LAN Controllers, allows remote attackers to cause a denial of service (memory consumption and device reload) via SSH management connections, aka Bug ID CSCsw40789.",
+      "SSH_Related": "Dependent",
+      "Origin": "Implementation",
+      "Explanation": "This CVE is classified as 'Dependent' because while SSH connections trigger the vulnerability, the root cause is a memory leak in the Cisco WLC's management interface. The SSH protocol operates correctly \u2014 the device simply fails to release memory after handling SSH sessions, eventually causing a reload. The flaw is in the device's resource management code, not in SSH. The origin is 'Implementation' because memory leaks are a classic coding error."
+    },
+    {
+      "CVE_ID": "CVE-2010-4478",
+      "Description": "OpenSSH 5.6 and earlier, when J-PAKE is enabled, does not properly validate the public parameters in the J-PAKE protocol, which allows remote attackers to bypass the need for knowledge of the shared secret, and successfully authenticate, by sending crafted values in each round of the protocol, a related issue to CVE-2010-4252.",
+      "SSH_Related": "Related",
+      "Origin": "Implementation",
+      "Explanation": "This CVE is classified as 'Related' because J-PAKE is a key exchange authentication mechanism integrated into the SSH protocol. The failure to validate public parameters allows an attacker to authenticate without knowing the shared secret, directly breaking SSH's authentication guarantees. The origin is 'Implementation' because the J-PAKE specification itself requires parameter validation \u2014 OpenSSH's implementation simply failed to perform it."
+    }
+  ],
+  "Unrelated": [
+    {
+      "CVE_ID": "CVE-2020-29055",
+      "Description": "An issue was discovered on CDATA 72408A, 9008A, 9016A, 92408A, 92416A, 9288, 97016, 97024P, 97028P, 97042P, 97084P, 97168P, FD1002S, FD1104, FD1104B, FD1104S, FD1104SN, FD1108S, FD1204S-R2, FD1204SN, FD1204SN-R2, FD1208S-R2, FD1216S-R1, FD1608GS, FD1608SN, FD1616GS, FD1616SN, and FD8000 devices. By default, the appliance can be managed remotely only with HTTP, telnet, and SNMP. It doesn't support SSL/TLS for HTTP or SSH. An attacker can intercept passwords sent in cleartext and conduct man-in-the-middle attacks on the management of the appliance.",
+      "SSH_Related": "Unrelated",
+      "Origin": "Implementation",
+      "Explanation": "This CVE is classified as 'Unrelated' because SSH is mentioned only to note its absence \u2014 the CDATA devices do not support SSH at all. The vulnerability is that management traffic (HTTP, telnet, SNMP) is transmitted in cleartext, allowing credential interception. The lack of SSH is a symptom of the device's poor security posture, but the vulnerability itself has no connection to the SSH protocol. The origin is 'Implementation' because the vendor chose not to implement encrypted management protocols."
+    },
+    {
+      "CVE_ID": "CVE-2010-1802",
+      "Description": "libsecurity in Apple Mac OS X 10.5.8 and 10.6.4 does not properly perform comparisons to domain-name strings in X.509 certificates, which allows man-in-the-middle attackers to spoof SSL servers via a certificate associated with a similar domain name, as demonstrated by use of a www.example.con certificate to spoof www.example.com.",
+      "SSH_Related": "Unrelated",
+      "Origin": "Implementation",
+      "Explanation": "This CVE could be confused as SSH-related because it involves man-in-the-middle attacks and cryptographic certificate validation \u2014 concepts central to SSH security. However, it is 'Unrelated' to SSH because the flaw is in Apple's libsecurity X.509 certificate comparison for SSL/TLS, not SSH. SSH uses its own host key verification mechanism rather than X.509 certificates. The vulnerability affects SSL server spoofing through domain name confusion (e.g., 'example.con' vs 'example.com'), which is entirely within the TLS/PKI ecosystem."
+    },
+    {
+      "CVE_ID": "CVE-2012-5810",
+      "Description": "The Chase mobile banking application for Android does not verify that the server hostname matches a domain name in the subject's Common Name (CN) or subjectAltName field of the X.509 certificate, which allows man-in-the-middle attackers to spoof SSL servers via an arbitrary valid certificate, related to overriding the default X509TrustManager.",
+      "SSH_Related": "Unrelated",
+      "Origin": "Implementation",
+      "Explanation": "This CVE might appear SSH-related because it involves server authentication bypass and man-in-the-middle attacks \u2014 security properties that SSH also provides. However, it is 'Unrelated' to SSH because the vulnerability is in the Chase Android app's SSL/TLS certificate validation (X509TrustManager). SSH is not involved; the flaw is purely in how the mobile app verifies HTTPS server identity. The mention of hostname verification and MITM attacks does not make it an SSH issue."
+    },
+    {
+      "CVE_ID": "CVE-2016-10259",
+      "Description": "Symantec SSL Visibility (SSLV) 3.8.4FC, 3.9, 3.10 before 3.10.4.1, and 3.11 before 3.11.3.1 is susceptible to a denial-of-service vulnerability that impacts the SSL servers for intercepted SSL connections. A malicious SSL client can, under certain circumstances, temporarily exhaust the TCP connection pool of an SSL server.",
+      "SSH_Related": "Unrelated",
+      "Origin": "Implementation",
+      "Explanation": "This CVE could be confused as SSH-related because it involves encrypted connection handling and TCP connection pool exhaustion \u2014 similar to how SSH connection flooding attacks work. However, it is 'Unrelated' to SSH because the vulnerability is entirely within Symantec's SSL Visibility appliance and affects SSL/TLS connections, not SSH. Despite both protocols providing encrypted tunnels, SSL interception and SSH are distinct protocols with different architectures."
+    },
+    {
+      "CVE_ID": "CVE-2020-15953",
+      "Description": "LibEtPan through 1.9.4, as used in MailCore 2 through 0.6.3 and other products, has a STARTTLS buffering issue that affects IMAP, SMTP, and POP3. When a server sends a \"begin TLS\" response, the client reads additional data (e.g., from a meddler-in-the-middle attacker) and evaluates it in a TLS context, aka \"response injection.\"",
+      "SSH_Related": "Unrelated",
+      "Origin": "Implementation",
+      "Explanation": "This CVE could be confused as SSH-related because STARTTLS is a protocol upgrade mechanism for encryption \u2014 conceptually similar to SSH's encrypted channel establishment. However, it is 'Unrelated' to SSH because STARTTLS is used by IMAP, SMTP, and POP3 to upgrade plaintext connections to TLS. SSH has its own encryption negotiation and does not use STARTTLS. The response injection vulnerability is specific to how mail protocols transition to TLS, with no connection to SSH."
+    },
+    {
+      "CVE_ID": "CVE-2014-3818",
+      "Description": "Juniper Junos OS 9.1 through 11.4 before 11.4R11, 12.1 before R10, 12.1X44 before D40, 12.1X46 before D30, 12.1X47 before D11 and 12.147-D15, 12.1X48 before D41 and D62, 12.2 before R8, 12.2X50 before D70, 12.3 before R6, 13.1 before R4-S2, 13.1X49 before D49, 13.1X50 before 30, 13.2 before R4, 13.2X50 before D20, 13.2X51 before D25, 13.2X52 before D15, 13.3 before R2, and 14.1 before R1, when supporting 4-byte AS numbers and a BGP peer does not, allows remote attackers to cause a denial of service (memory corruption and RDP routing process crash and restart) via crafted transitive attributes in a BGP UPDATE.",
+      "SSH_Related": "Unrelated",
+      "Origin": "Implementation",
+      "Explanation": "This CVE could be confused as SSH-related because it affects Juniper Junos OS \u2014 a platform commonly managed via SSH \u2014 and involves remote denial of service through crafted network packets. However, it is 'Unrelated' to SSH because the vulnerability is in BGP UPDATE processing when handling 4-byte AS number interoperability. The crash occurs in the routing process (RDP), not in any SSH-related service. SSH is simply one of many management protocols on the same device."
+    }
+  ]
+}

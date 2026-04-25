@@ -1,0 +1,92 @@
+{
+  "Related": [
+    {
+      "CVE_ID": "CVE-2016-1546",
+      "Description": "The Apache HTTP Server 2.4.17 and 2.4.18, when mod_http2 is enabled, does not limit the number of simultaneous streams, allowing remote attackers to cause a denial of service.",
+      "HTTP2_Related": "Related",
+      "Origin": "Implementation",
+      "Explanation": "This CVE is classified as 'Related' because it involves the mod_http2 module in Apache HTTP Server, which directly implements the HTTP/2 protocol. The failure to limit simultaneous streams allows DoS attacks against the HTTP/2 service. The origin is 'Implementation' because the HTTP/2 specification defines stream concurrency limits (SETTINGS_MAX_CONCURRENT_STREAMS) \u2014 the bug is Apache's failure to enforce them."
+    },
+    {
+      "CVE_ID": "CVE-2016-6581",
+      "Description": "A HTTP/2 implementation built using any version of the Python HPACK library between v1.0.0 and v2.2.0 could be targeted for a denial of service attack, specifically a so-called \"HPACK Bomb\" attack. This attack occurs when an attacker inserts a header field that is exactly the size of the HPACK dynamic header table into the dynamic header table. The attacker can then send a header block that is simply repeated requests to expand that field in the dynamic table. This can lead to a gigantic compression ratio of 4,096 or better, meaning that 16kB of data can decompress to 64MB of data on the target machine.",
+      "HTTP2_Related": "Related",
+      "Origin": "Implementation",
+      "Explanation": "This CVE is classified as 'Related' because it involves the Python HPACK library, which directly implements HTTP/2's header compression mechanism. The vulnerability allows an HPACK Bomb attack through crafted compressed headers. The origin is 'Implementation' because the HPACK specification provides mechanisms for limiting decompressed header size \u2014 the library failed to implement these limits."
+    },
+    {
+      "CVE_ID": "CVE-2024-27316",
+      "Description": "HTTP/2 incoming headers exceeding the limit are temporarily buffered in nghttp2 in order to generate an informative HTTP 413 response. If a client does not stop sending headers, this leads to memory exhaustion.",
+      "HTTP2_Related": "Related",
+      "Origin": "Implementation",
+      "Explanation": "This CVE is classified as 'Related' because it affects nghttp2's handling of HTTP/2 headers \u2014 a core part of the HTTP/2 protocol. The buffering of oversized headers to generate error responses creates a memory exhaustion vector. The origin is 'Implementation' because the excessive buffering is a coding error \u2014 the implementation should reject oversized headers without fully buffering them."
+    },
+    {
+      "CVE_ID": "CVE-2019-9511",
+      "Description": "Some HTTP/2 implementations are vulnerable to window size manipulation and stream prioritization manipulation, potentially leading to a denial of service. The attacker requests a large amount of data from a specified resource over multiple streams. They manipulate window size and stream priority to force the server to queue the data in 1-byte chunks. Depending on how efficiently this data is queued, this can consume excess CPU, memory, or both.",
+      "HTTP2_Related": "Related",
+      "Origin": "Logic",
+      "Explanation": "This CVE is classified as 'Related' because it exploits the HTTP/2 protocol's window size and stream priority mechanisms \u2014 core features defined in RFC 7540. By manipulating these protocol-level controls, an attacker can cause excessive resource consumption. The origin is 'Logic' because the vulnerability stems from how the HTTP/2 specification designs flow control and prioritization \u2014 these mechanisms can be abused by design."
+    },
+    {
+      "CVE_ID": "CVE-2023-44487",
+      "Description": "The HTTP/2 protocol allows a denial of service (server resource consumption) due to request cancellation.",
+      "HTTP2_Related": "Related",
+      "Origin": "Logic",
+      "Explanation": "This CVE is classified as 'Related' because it exploits the HTTP/2 protocol's RST_STREAM mechanism \u2014 a core protocol feature for cancelling requests. By rapidly creating and cancelling streams, an attacker forces the server to allocate resources for each stream before the cancellation is processed. The origin is 'Logic' because the vulnerability is inherent in the protocol's design \u2014 the asymmetric cost of stream creation vs cancellation is a specification-level flaw."
+    },
+    {
+      "CVE_ID": "CVE-2016-7153",
+      "Description": "The HTTP/2 protocol does not consider the role of the TCP congestion window in providing information about content length, which makes it easier for remote attackers to obtain cleartext data by leveraging a web-browser configuration in which third-party cookies are sent, aka a \"HEIST\" attack.",
+      "HTTP2_Related": "Related",
+      "Origin": "Logic",
+      "Explanation": "This CVE is classified as 'Related' because it identifies a side-channel information leak inherent in the HTTP/2 protocol specification. The protocol does not account for how TCP congestion window behavior can reveal content length to network observers. The origin is 'Logic' because this is a protocol design oversight \u2014 the specification fails to address this privacy concern."
+    },
+    {
+      "CVE_ID": "CVE-2012-4930",
+      "Description": "The SPDY protocol 3 and earlier, as used in Mozilla Firefox, Google Chrome, and other products, can perform TLS encryption of compressed data without properly obfuscating the length of the unencrypted data, which allows man-in-the-middle attackers to obtain plaintext HTTP headers by observing length differences during a series of guesses in which a string in an HTTP request potentially matches an unknown string in an HTTP header, aka a \"CRIME\" attack.",
+      "HTTP2_Related": "Unrelated",
+      "Origin": "Logic",
+      "Explanation": "This CVE (CRIME attack) could seem Related to HTTP/2 because SPDY is HTTP/2's predecessor and the compression is part of SPDY's design. However, it is classified as 'Unrelated' because the actual vulnerability is in the TLS compression mechanism \u2014 the flaw exists regardless of whether SPDY/HTTP2 is used. Any protocol using TLS compression is vulnerable. The origin is 'Logic' because TLS compression combined with chosen-plaintext attacks is a protocol design weakness in TLS, not SPDY."
+    }
+  ],
+  "Dependent": [
+    {
+      "CVE_ID": "CVE-2016-2525",
+      "Description": "epan/dissectors/packet-http2.c in the HTTP/2 dissector in Wireshark 2.0.x before 2.0.2 does not limit the amount of header data, which allows remote attackers to cause a denial of service (memory consumption or application crash) via a crafted packet.",
+      "HTTP2_Related": "Dependent",
+      "Origin": "Implementation",
+      "Explanation": "This CVE is classified as 'Dependent' because Wireshark is a network analysis tool that parses HTTP/2 traffic \u2014 it does not implement the HTTP/2 protocol itself. The bug is in the dissector's failure to limit header data, causing memory exhaustion. HTTP/2 is the protocol being analyzed, but the flaw is in Wireshark's parsing code. The origin is 'Implementation' because the missing size limit is a coding error."
+    },
+    {
+      "CVE_ID": "CVE-2021-21295",
+      "Description": "Netty is an open-source, asynchronous event-driven network application framework for rapid development of maintainable high performance protocol servers & clients. In Netty (io.netty:netty-codec-http2) before version 4.1.60.Final there is a vulnerability that enables request smuggling. If a Content-Length header is present in the original HTTP/2 request, the field is not validated by `Http2MultiplexHandler` as it is propagated up. This is fine as long as the request is not proxied through as HTTP/1.1. If the request comes in as an HTTP/2 stream, gets converted into the HTTP/1.1 domain objects (`HttpRequest`, `HttpContent`, etc.) via `Http2StreamFrameToHttpObjectCodec `and then sent up to the child channel's pipeline and proxied through a remote peer as HTTP/1.1 this may result in request smuggling. In a proxy case, users may assume the content-length is validated somehow, which is not the case. If the request is forwarded to a backend channel that is a HTTP/1.1 connection, the Content-Length now has meaning and needs to be checked. An attacker can smuggle requests inside the body as it gets downgraded from HTTP/2 to HTTP/1.1. For an example attack refer to the linked GitHub Advisory. Users are only affected if all of this is true: `HTTP2MultiplexCodec` or `Http2FrameCodec` is used, `Http2StreamFrameToHttpObjectCodec` is used to convert to HTTP/1.1 objects, and these HTTP/1.1 objects are forwarded to another remote peer. This has been patched in 4.1.60.Final As a workaround, the user can do the validation by themselves by implementing a custom `ChannelInboundHandler` that is put in the `ChannelPipeline` behind `Http2StreamFrameToHttpObjectCodec`.",
+      "HTTP2_Related": "Dependent",
+      "Origin": "Implementation",
+      "Explanation": "This CVE is classified as 'Dependent' because it involves Netty's HTTP/2 codec adapter, which translates between HTTP/2 frames and HTTP/1.1 semantics. The request smuggling vulnerability arises from inconsistent content-length validation during this translation \u2014 a flaw in the adapter layer, not in the HTTP/2 protocol. The origin is 'Implementation' because the content-length validation mismatch is a coding error in Netty's translation logic."
+    },
+    {
+      "CVE_ID": "CVE-2017-12270",
+      "Description": "A vulnerability in the gRPC code of Cisco IOS XR Software for Cisco Network Convergence System (NCS) 5500 Series Routers could allow an unauthenticated, remote attacker to cause a denial of service (DoS) condition when the emsd service stops. The vulnerability is due to the software's inability to process HTTP/2 packets. An attacker could exploit this vulnerability by sending a malformed HTTP/2 frame to the affected device. A successful exploit could allow the attacker to create a DoS condition when the emsd service stops. Cisco Bug IDs: CSCvb99388.",
+      "HTTP2_Related": "Dependent",
+      "Origin": "Implementation",
+      "Explanation": "This CVE is classified as 'Dependent' because gRPC runs over HTTP/2 as its transport protocol, but the vulnerability is in Cisco's gRPC implementation, not in HTTP/2 itself. The DoS is triggered through gRPC message handling, with HTTP/2 serving only as the transport layer. The origin is 'Implementation' because the bug is in the gRPC processing code."
+    }
+  ],
+  "Unrelated": [
+    {
+      "CVE_ID": "CVE-2014-1582",
+      "Description": "The Public Key Pinning (PKP) implementation in Mozilla Firefox before 33.0 does not properly consider the connection-coalescing behavior of SPDY and HTTP/2 in the case of a shared IP address, which allows man-in-the-middle attackers to bypass an intended pinning configuration and spoof a web site by providing a valid certificate from an arbitrary recognized Certification Authority.",
+      "HTTP2_Related": "Unrelated",
+      "Origin": "Implementation",
+      "Explanation": "This CVE is classified as 'Unrelated' because the vulnerability is in Firefox's Public Key Pinning (PKP) implementation, not in the HTTP/2/SPDY protocol. While SPDY connection coalescing is mentioned as the context that exposes the PKP flaw, the actual bug is that PKP fails to account for shared connections. The HTTP/2 protocol functions correctly \u2014 the certificate pinning logic is at fault."
+    },
+    {
+      "CVE_ID": "CVE-2014-3166",
+      "Description": "The Public Key Pinning (PKP) implementation in Google Chrome before 36.0.1985.143 on Windows, OS X, and Linux, and before 36.0.1985.135 on Android, does not correctly consider the properties of SPDY connections, which allows remote attackers to obtain sensitive information by leveraging the use of multiple domain names.",
+      "HTTP2_Related": "Unrelated",
+      "Origin": "Implementation",
+      "Explanation": "This CVE is classified as 'Unrelated' because, like CVE-2014-1582, the flaw is in Chrome's certificate pinning logic, not in the SPDY/HTTP2 protocol. SPDY is mentioned because connection coalescing exposes the PKP weakness, but the bug itself is in how the browser validates certificates across coalesced connections \u2014 a browser security feature issue."
+    }
+  ]
+}

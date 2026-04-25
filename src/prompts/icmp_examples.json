@@ -1,0 +1,132 @@
+{
+  "Related": [
+    {
+      "CVE_ID": "CVE-1999-0128",
+      "Description": "Oversized ICMP ping packets can result in a denial of service, aka Ping o' Death.",
+      "ICMP_Related": "Related",
+      "Origin": "Implementation",
+      "Explanation": "This CVE is classified as 'Related' because it directly exploits the ICMP Echo Request mechanism. The 'Ping of Death' attack sends oversized ICMP packets that exceed the maximum IP packet size (65,535 bytes), causing buffer overflows in the receiving system's IP/ICMP stack. The vulnerability is fundamentally about how systems handle ICMP packets at the protocol level. The origin is 'Implementation' because the IP specification defines a maximum packet size \u2014 the bug is in implementations that fail to properly handle reassembly of fragmented oversized ICMP packets."
+    },
+    {
+      "CVE_ID": "CVE-2004-0790",
+      "Description": "Multiple TCP/IP and ICMP implementations allow remote attackers to cause a denial of service (reset TCP connections) via spoofed ICMP error messages, aka the \"blind connection-reset attack.\" NOTE: CVE-2004-0790, CVE-2004-0791, and CVE-2004-1060 have been SPLIT based on different attacks.",
+      "ICMP_Related": "Related",
+      "Origin": "Implementation",
+      "Explanation": "This CVE is classified as 'Related' because it exploits a fundamental interaction between ICMP and TCP defined in the protocol specifications. ICMP error messages (such as Destination Unreachable) are designed to signal network conditions, and TCP implementations respond by resetting connections. The 'blind connection-reset attack' uses spoofed ICMP messages to tear down legitimate TCP sessions. The origin is 'Implementation' because while the ICMP specification defines error reporting, the vulnerability is in how TCP/IP stacks trust and act on ICMP error messages without sufficient validation."
+    },
+    {
+      "CVE_ID": "CVE-2016-10142",
+      "Description": "An issue was discovered in the IPv6 protocol specification, related to ICMP Packet Too Big (PTB) messages. An attacker can leverage the generation of IPv6 atomic fragments to trigger the use of fragmentation in an arbitrary IPv6 flow and can subsequently perform any type of fragmentation-based attack against legacy IPv6 nodes.",
+      "ICMP_Related": "Related",
+      "Origin": "Implementation",
+      "Explanation": "This CVE is classified as 'Related' because it involves ICMPv6 Packet Too Big messages, which are a core part of the ICMP protocol used for Path MTU Discovery. The vulnerability exploits how IPv6 nodes generate atomic fragments in response to ICMPv6 PTB messages with an MTU below 1280 bytes. This is a protocol-level issue affecting all compliant IPv6/ICMPv6 implementations. The origin is 'Logic' because the flaw is in the IPv6/ICMPv6 specification itself (RFC 2460) \u2014 the mandatory behavior of generating atomic fragments in response to PTB messages creates an exploitable condition."
+    },
+    {
+      "CVE_ID": "CVE-2020-25705",
+      "Description": "A flaw in ICMP packets in the Linux kernel may allow an attacker to quickly scan open UDP ports. This flaw allows an off-path remote attacker to effectively bypass source port UDP randomization. Software that relies on UDP source port randomization are indirectly affected as well.",
+      "ICMP_Related": "Related",
+      "Origin": "Implementation",
+      "Explanation": "This CVE is classified as 'Related' because it exploits the ICMP rate-limiting mechanism in the Linux kernel to perform a side-channel attack. By observing how the kernel rate-limits ICMP error responses, an off-path attacker can infer which UDP ports are open and bypass source port randomization. The vulnerability is directly in the ICMP packet processing subsystem. The origin is 'Implementation' because the ICMP specification's rate-limiting guidance is reasonable \u2014 the flaw is in the Linux kernel's implementation leaking information through its specific rate-limiting behavior."
+    },
+    {
+      "CVE_ID": "CVE-2019-5608",
+      "Description": "In FreeBSD 12.0-STABLE before r350648, 12.0-RELEASE before 12.0-RELEASE-p9, 11.3-STABLE before r350650, 11.3-RELEASE before 11.3-RELEASE-p2, and 11.2-RELEASE before 11.2-RELEASE-p13, the ICMPv6 input path incorrectly handles cases where an MLDv2 listener query packet is internally fragmented across multiple mbufs. A remote attacker may be able to cause an out-of-bounds read or write that may cause the kernel to attempt to access an unmapped page and subsequently panic.",
+      "ICMP_Related": "Related",
+      "Origin": "Implementation",
+      "Explanation": "This CVE is classified as 'Related' because the vulnerability is in FreeBSD's ICMPv6 input processing path, specifically in how it handles MLDv2 (Multicast Listener Discovery) query packets. MLD operates over ICMPv6 and is part of the ICMP protocol family. The out-of-bounds read/write occurs during protocol-level packet processing when ICMP messages are fragmented across multiple memory buffers. The origin is 'Implementation' because the bug is in FreeBSD's buffer management when reassembling fragmented ICMPv6 packets \u2014 a coding error, not a protocol design flaw."
+    },
+    {
+      "CVE_ID": "CVE-2013-5543",
+      "Description": "Cisco IOS XE 3.4 before 3.4.2S and 3.5 before 3.5.1S on 1000 ASR devices allows remote attackers to cause a denial of service (device reload) via malformed ICMP error packets associated with a (1) TCP or (2) UDP session that is under inspection by the Zone-Based Firewall (ZBFW) component, aka Bug ID CSCtt26470.",
+      "ICMP_Related": "Related",
+      "Origin": "Implementation",
+      "Explanation": "This CVE is classified as 'Related' because it involves malformed ICMP error packets that crash the device. ICMP error messages (like Destination Unreachable or Time Exceeded) are core protocol messages, and the vulnerability is in how Cisco's IOS XE processes these ICMP packets when they relate to inspected TCP/UDP sessions. The crash occurs in the ICMP processing path, making it a protocol-handling issue. The origin is 'Implementation' because the device fails to properly validate malformed ICMP packets before processing them \u2014 a coding error in the ICMP input handler."
+    }
+  ],
+  "Dependent": [
+    {
+      "CVE_ID": "CVE-2006-0054",
+      "Description": "The ipfw firewall in FreeBSD 6.0-RELEASE allows remote attackers to cause a denial of service (firewall crash) via ICMP IP fragments that match a reset, reject or unreach action, which leads to an access of an uninitialized pointer.",
+      "ICMP_Related": "Dependent",
+      "Origin": "Implementation",
+      "Explanation": "This CVE is classified as 'Dependent' because the vulnerability is in FreeBSD's ipfw firewall module, not in ICMP itself. ICMP fragments trigger the bug, but the root cause is an uninitialized pointer access in ipfw's packet processing when fragmented ICMP packets match certain firewall actions (reset/reject/unreach). The firewall code fails to handle the case where ICMP fragments trigger these actions. The origin is 'Implementation' because an uninitialized pointer access is a classic coding error in the firewall code."
+    },
+    {
+      "CVE_ID": "CVE-2010-4526",
+      "Description": "Race condition in the sctp_icmp_proto_unreachable function in net/sctp/input.c in Linux kernel 2.6.11-rc2 through 2.6.33 allows remote attackers to cause a denial of service (panic) via an ICMP unreachable message to a socket that is already locked by a user, which causes the socket to be freed and triggers list corruption, related to the sctp_wait_for_connect function.",
+      "ICMP_Related": "Dependent",
+      "Origin": "Implementation",
+      "Explanation": "This CVE is classified as 'Dependent' because while an ICMP unreachable message triggers the vulnerability, the actual bug is a race condition in the Linux kernel's SCTP subsystem. The ICMP message is processed correctly at the protocol level, but the SCTP code's handling of the resulting notification has a locking bug \u2014 the socket is freed while still in use, causing a kernel panic. The origin is 'Implementation' because race conditions and use-after-free bugs are coding errors in the SCTP/socket management code."
+    },
+    {
+      "CVE_ID": "CVE-2019-10639",
+      "Description": "The Linux kernel 4.x (starting from 4.1) and 5.x before 5.0.8 allows Information Exposure (partial kernel address disclosure), leading to a KASLR bypass. Specifically, it is possible to extract the KASLR kernel image offset using the IP ID values the kernel produces for connection-less protocols (e.g., UDP and ICMP).",
+      "ICMP_Related": "Dependent",
+      "Origin": "Implementation",
+      "Explanation": "This CVE is classified as 'Dependent' because ICMP is mentioned as one of the connection-less protocols whose IP ID values leak kernel address information, but the vulnerability is in the Linux kernel's IP ID generation algorithm, not in ICMP. The same bug affects UDP equally. The attacker exploits hash collisions in the IP ID counter array to extract the hashing key, which contains kernel address bits. ICMP is merely one protocol path to trigger the information leak. The origin is 'Implementation' because the IP ID generation algorithm's dependency on a kernel address is a coding decision that inadvertently created an information disclosure channel."
+    },
+    {
+      "CVE_ID": "CVE-2016-10728",
+      "Description": "An issue was discovered in Suricata before 3.1.2. If an ICMPv4 error packet is received as the first packet on a flow in the to_client direction, it confuses the rule grouping lookup logic. The toclient inspection will then continue with the wrong rule group. This can lead to missed detection.",
+      "ICMP_Related": "Dependent",
+      "Origin": "Implementation",
+      "Explanation": "This CVE is classified as 'Dependent' because the vulnerability is in Suricata's intrusion detection engine, not in ICMP. When an ICMPv4 error packet arrives as the first packet in a flow, Suricata's rule grouping logic gets confused and applies the wrong detection rules. The ICMP packet is well-formed and valid \u2014 the bug is in how Suricata's flow tracking handles this specific packet ordering. The origin is 'Implementation' because the flow tracking logic's failure to correctly initialize rule groups for ICMP-first flows is a coding error."
+    },
+    {
+      "CVE_ID": "CVE-2018-10693",
+      "Description": "An issue was discovered on Moxa AWK-3121 1.14 devices. It provides ping functionality so that an administrator can execute ICMP calls to check if the network is working correctly. However, the same functionality allows an attacker to execute commands on the device. The POST parameter \"srvName\" is susceptible to a buffer overflow. By crafting a packet that contains a string of 516 characters, it is possible for an attacker to execute the attack.",
+      "ICMP_Related": "Dependent",
+      "Origin": "Implementation",
+      "Explanation": "This CVE is classified as 'Dependent' because the vulnerability is a buffer overflow in the Moxa device's web management interface, not in ICMP. The ping functionality (which uses ICMP) is merely the feature whose configuration page contains the vulnerable input field. The attacker exploits the 'srvName' POST parameter through the web interface \u2014 they never send any ICMP packets themselves. The origin is 'Implementation' because the buffer overflow from an oversized web form input is a coding error in the web interface, not an ICMP issue."
+    },
+    {
+      "CVE_ID": "CVE-1999-0875",
+      "Description": "DHCP clients with ICMP Router Discovery Protocol (IRDP) enabled allow remote attackers to modify their default routes.",
+      "ICMP_Related": "Dependent",
+      "Origin": "Logic",
+      "Explanation": "This CVE is classified as 'Dependent' because IRDP (RFC 1256) uses ICMP message types 9 (Router Advertisement) and 10 (Router Solicitation) \u2014 it is part of the ICMP protocol family. The vulnerability is that DHCP clients with IRDP enabled blindly accept unauthenticated ICMP Router Advertisement messages, allowing attackers to inject malicious default routes. While IRDP is built on ICMP, the actual flaw is in the DHCP client's trust model for processing these ICMP messages, not in the ICMP protocol itself. The origin is 'Logic' because the lack of authentication for ICMP Router Advertisements is a design-level issue in how IRDP/DHCP client integration handles route discovery."
+    },
+    {
+      "CVE_ID": "CVE-2021-33011",
+      "Description": "All versions of the affected TOYOPUC-PC10 Series, TOYOPUC-Plus Series, TOYOPUC-PC3J/PC2J Series, TOYOPUC-Nano Series products may not be able to properly process an ICMP flood, which may allow an attacker to deny Ethernet communications between affected devices.",
+      "ICMP_Related": "Unrelated",
+      "Origin": "Implementation",
+      "Explanation": "This CVE could be confused as ICMP-related because it specifically mentions an 'ICMP flood' as the attack vector. However, it is classified as 'Unrelated' because the vulnerability is in the TOYOPUC industrial controller's network stack, which cannot handle high volumes of any network traffic. The ICMP flood is simply one way to overwhelm the device \u2014 the root cause is the device's inadequate network processing capacity, not a flaw in ICMP. Any traffic flood would likely produce the same denial of service."
+    },
+    {
+      "CVE_ID": "CVE-2021-40114",
+      "Description": "Multiple Cisco products are affected by a vulnerability in the way the Snort detection engine processes ICMP traffic that could allow an unauthenticated, remote attacker to cause a denial of service (DoS) condition on an affected device. The vulnerability is due to improper memory resource management while the Snort detection engine is processing ICMP packets.",
+      "ICMP_Related": "Unrelated",
+      "Origin": "Implementation",
+      "Explanation": "This CVE could be confused as ICMP-related because it explicitly involves ICMP traffic processing. However, it is classified as 'Unrelated' because the vulnerability is in the Snort IDS/IPS detection engine's memory management, not in ICMP protocol handling. Snort is a network security tool that inspects all traffic types \u2014 its memory leak when processing ICMP packets is a bug in Snort's inspection code, not in the ICMP protocol. A similar bug in Snort's HTTP or DNS inspection would be equally unrelated to those protocols."
+    },
+    {
+      "CVE_ID": "CVE-2003-0293",
+      "Description": "PalmOS allows remote attackers to cause a denial of service (CPU consumption) via a flood of ICMP echo request (ping) packets.",
+      "Origin": "Implementation",
+      "Explanation": "This CVE is Dependent to ICMP."
+    },
+    {
+      "CVE_ID": "CVE-2013-3464",
+      "Description": "Cisco IOS XR allows local users to cause a denial of service (Silicon Packet Processor memory corruption, improper mutex handling, and device reload) by starting an outbound flood of large ICMP Echo Request packets and stopping this with a CTRL-C sequence, aka Bug ID CSCui60347.",
+      "Origin": "Implementation",
+      "Explanation": "This CVE is Dependent to ICMP."
+    }
+  ],
+  "Unrelated": [
+    {
+      "CVE_ID": "CVE-2019-9512",
+      "Description": "Some HTTP/2 implementations are vulnerable to ping floods, potentially leading to a denial of service. The attacker sends continual pings to an HTTP/2 peer, causing the peer to build an internal queue of responses. Depending on how efficiently this data is queued, this can consume excess CPU, memory, or both.",
+      "ICMP_Related": "Unrelated",
+      "Origin": "Logic",
+      "Explanation": "This CVE could be confused as ICMP-related because it mentions 'ping floods' \u2014 a term strongly associated with ICMP Echo Request flooding. However, it is 'Unrelated' to ICMP because HTTP/2 has its own PING frame type (defined in RFC 7540 Section 6.7) that is completely separate from ICMP. The attack sends HTTP/2 PING frames over a TCP connection, not ICMP Echo Requests. The use of the word 'ping' is coincidental \u2014 HTTP/2 pings operate at the application layer, while ICMP pings operate at the network layer."
+    },
+    {
+      "CVE_ID": "CVE-2007-2242",
+      "Description": "The IPv6 protocol allows remote attackers to cause a denial of service via crafted IPv6 type 0 route headers (IPV6_RTHDR_TYPE_0) that create network amplification between two routers.",
+      "ICMP_Related": "Unrelated",
+      "Origin": "Logic",
+      "Explanation": "This CVE could be confused as ICMP-related because it involves a network-layer DoS amplification attack \u2014 similar in concept to ICMP amplification attacks like Smurf. However, it is 'Unrelated' to ICMP because the vulnerability is in IPv6 Type 0 Routing Headers, which is an IPv6 extension header mechanism completely separate from ICMPv6. The amplification occurs through routing header processing that bounces packets between routers, not through any ICMP mechanism. Despite both being network-layer protocols, IPv6 routing headers and ICMP are distinct."
+    }
+  ]
+}

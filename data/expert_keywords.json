@@ -1,0 +1,46 @@
+{
+  "ARP": {
+    "keywords": ["MAC resolution", "Ethernet resolution", "Address resolution", "MAC mapping"],
+    "products": ["arpwatch"]
+  },
+  "BGP": {
+    "keywords": ["BGPd", "AS_PATH", "NEXT_HOP", "NLRI", "Route Reflector", "Border Gateway", "iBGP", "EBGP", "MRAI", "Route Filtering"],
+    "products": ["quagga", "frrouting", "bird", "openbgpd"]
+  },
+  "ICMP": {
+    "keywords": ["destination unreachable", "echo request", "echo reply", "time exceeded", "redirect message", "Ping of Death"],
+    "products": ["fping", "hping"]
+  },
+  "POP3": {
+    "keywords": ["APOP", "UIDL", "STLS"],
+    "products": ["dovecot", "qpopper", "courier", "cyrus", "fetchmail"]
+  },
+  "DHCP": {
+    "keywords": ["x63825363", "Yiaddr", "Giaddr", "HCPDISCOVER", "DHCPOFFER", "DHCPREQUEST", "DHCPACK"],
+    "products": ["isc-dhcp", "dhclient", "dhcpd", "udhcpd", "kea"]
+  },
+  "DNS": {
+    "keywords": ["recursive resolver", "authoritative", "NXDOMAIN", "AAAA record", "A record", "DNSSEC", "bailiwick"],
+    "products": ["BIND", "Unbound", "Knot", "dnsmasq", "powerdns", "coredns"]
+  },
+  "FTP": {
+    "keywords": ["PASV", "STOR", "SITE EXEC", "anonymous ftp"],
+    "products": ["proftpd", "vsftpd", "pure-ftpd", "wu-ftpd", "filezilla", "serv-u"]
+  },
+  "SMTP": {
+    "keywords": ["MAIL FROM", "RCPT TO", "EHLO", "VRFY", "open relay"],
+    "products": ["postfix", "exim", "sendmail", "qmail", "opensmtpd", "hMailServer"]
+  },
+  "SSL": {
+    "keywords": ["ClientHello", "ServerHello", "CertificateVerify", "Finished message", "TLS record layer", "handshake failure alert", "ChangeCipherSpec"],
+    "products": ["openssl", "gnutls", "mbedtls", "schannel"]
+  },
+  "SSH": {
+    "keywords": ["diffie-hellman-group14-sha1", "ssh-rsa", "ssh-ed25519", "publickey authentication", "channel open", "session request"],
+    "products": ["openssh", "dropbear", "libssh"]
+  },
+  "HTTP/2": {
+    "keywords": ["SETTINGS frame", "GOAWAY frame", "RST_STREAM", "WINDOW_UPDATE"],
+    "products": ["Nginx", "apache", "envoy"]
+  }
+}

@@ -1,0 +1,125 @@
+{
+  "Related": [
+    {
+      "CVE_ID": "CVE-2018-6789",
+      "Description": "An issue was discovered in the base64d function in the SMTP listener in Exim before 4.90.1. By sending a handcrafted message, a buffer overflow may happen. This can be used to execute code remotely.",
+      "SMTP_Related": "Related",
+      "Origin": "Implementation",
+      "Explanation": "This CVE is classified as 'Related' because the vulnerability is in the SMTP listener component of Exim \u2014 the code that handles incoming SMTP protocol messages. The base64d function decodes Base64 data received during SMTP transactions (e.g., AUTH commands), and the buffer overflow occurs during this protocol-level operation. Since SMTP command processing is a core protocol function, this directly affects SMTP operation. The origin is 'Implementation' because the buffer overflow is a coding error in Exim's Base64 decoder, not a flaw in the SMTP specification."
+    },
+    {
+      "CVE_ID": "CVE-2000-0075",
+      "Description": "Super Mail Transfer Package (SMTP), later called MsgCore, has a memory leak which allows remote attackers to cause a denial of service by repeating multiple HELO, MAIL FROM, RCPT TO, and DATA commands in the same session.",
+      "SMTP_Related": "Related",
+      "Origin": "Implementation",
+      "Explanation": "This CVE is classified as 'Related' because it directly involves the core SMTP commands (HELO, MAIL FROM, RCPT TO, DATA) as defined in RFC 5321. The memory leak is triggered by repeatedly issuing these standard SMTP protocol commands within a single session, causing the server to exhaust memory. The vulnerability is in how the server handles repeated SMTP transactions, which is fundamental protocol behavior. The origin is 'Implementation' because the SMTP specification allows multiple transactions per session \u2014 the bug is the server's failure to properly free resources between transactions."
+    },
+    {
+      "CVE_ID": "CVE-2000-0990",
+      "Description": "cmd5checkpw 0.21 and earlier allows remote attackers to cause a denial of service via an \"SMTP AUTH\" command with an unknown username.",
+      "SMTP_Related": "Related",
+      "Origin": "Logic",
+      "Explanation": "This CVE is classified as 'Related' because it involves the SMTP AUTH extension (RFC 4954), which is part of the SMTP protocol's authentication mechanism. The denial of service occurs when cmd5checkpw processes an AUTH command with an unrecognized username, indicating a flaw in how the SMTP authentication flow handles edge cases. The origin is 'Logic' because the vulnerability stems from a logical failure to handle the case of unknown usernames during the AUTH exchange, rather than a memory corruption or buffer error."
+    },
+    {
+      "CVE_ID": "CVE-2002-2121",
+      "Description": "SurfControl SuperScout Email filter for SMTP 3.5.1 allows remote attackers to cause a denial of service (crash) via a long SMTP (1) HELO or (2) RCPT TO command, possibly due to a buffer overflow.",
+      "SMTP_Related": "Related",
+      "Origin": "Implementation",
+      "Explanation": "This CVE is classified as 'Related' because the vulnerability is triggered by oversized SMTP commands (HELO and RCPT TO), which are fundamental protocol operations. The email filter processes these SMTP commands inline as they flow through the SMTP transaction, and crashes due to a buffer overflow when they exceed expected lengths. Since the vulnerability is in the parsing of standard SMTP protocol commands, it directly affects SMTP operation. The origin is 'Implementation' because buffer overflows from long inputs are a classic coding error \u2014 the SMTP RFC does define maximum line lengths, and the implementation failed to enforce them."
+    },
+    {
+      "CVE_ID": "CVE-2003-0714",
+      "Description": "The Internet Mail Service in Exchange Server 5.5 and Exchange 2000 allows remote attackers to cause a denial of service (memory exhaustion) by directly connecting to the SMTP service and sending a certain extended verb request, possibly triggering a buffer overflow in Exchange 2000.",
+      "SMTP_Related": "Related",
+      "Origin": "Implementation",
+      "Explanation": "This CVE is classified as 'Related' because the vulnerability is triggered by sending SMTP extended verb requests directly to the SMTP service on Exchange Server. Extended verbs (EHLO extensions) are part of the SMTP protocol specification (RFC 1869/5321), and the memory exhaustion occurs during protocol-level command processing. The origin is 'Implementation' because the SMTP specification defines how extensions should be handled \u2014 Exchange's failure to properly limit resource allocation for extended verb processing is an implementation error."
+    },
+    {
+      "CVE_ID": "CVE-2005-1013",
+      "Description": "The SMTP service in MailEnable Enterprise 1.04 and earlier and Professional 1.54 and earlier allows remote attackers to cause a denial of service (server crash) via an EHLO command with a Unicode string.",
+      "SMTP_Related": "Related",
+      "Origin": "Implementation",
+      "Explanation": "This CVE is classified as 'Related' because the EHLO command is a fundamental SMTP protocol command (RFC 5321) used during the initial handshake. The server crashes when it receives a Unicode string in the EHLO command, indicating that the SMTP service cannot properly handle non-ASCII input in a core protocol operation. The origin is 'Implementation' because the SMTP specification defines EHLO as accepting ASCII domain names \u2014 MailEnable's crash on Unicode input is a failure to validate and reject non-conforming input."
+    }
+  ],
+  "Dependent": [
+    {
+      "CVE_ID": "CVE-2008-1576",
+      "Description": "Mail in Apple Mac OS X before 10.5, when an IPv6 SMTP server is used, does not properly initialize memory, which might allow remote attackers to execute arbitrary code or cause a denial of service (application crash), or obtain sensitive information (memory contents) in opportunistic circumstances, by sending an e-mail message.",
+      "SMTP_Related": "Dependent",
+      "Origin": "Implementation",
+      "Explanation": "This CVE is classified as 'Dependent' because the vulnerability is in Apple's Mail application, not in the SMTP protocol. The uninitialized memory issue occurs specifically when connecting to IPv6 SMTP servers, but the bug is in the application's network stack handling, not in SMTP command processing. SMTP is the transport used, but the vulnerability would not exist if the application properly initialized its memory structures. The origin is 'Implementation' because uninitialized memory is a classic coding error."
+    },
+    {
+      "CVE_ID": "CVE-2009-5131",
+      "Description": "The Receive Service in Websense Email Security before 7.1 does not recognize domain extensions in the blacklist, which allows remote attackers to bypass intended access restrictions and send e-mail messages via an SMTP session.",
+      "SMTP_Related": "Dependent",
+      "Origin": "Logic, Implementation",
+      "Explanation": "This CVE is classified as 'Dependent' because the vulnerability is in Websense Email Security's domain blacklist filtering, not in the SMTP protocol. The Receive Service fails to match domain extensions against its blacklist, allowing blocked senders to deliver email by using domain variations. SMTP is the delivery mechanism, but the flaw is in the email security product's filtering logic. The origin is 'Logic' because the issue is a logical oversight in how the blacklist matching algorithm handles domain extensions, not a coding error."
+    },
+    {
+      "CVE_ID": "CVE-2018-0500",
+      "Description": "Curl_smtp_escape_eob in lib/smtp.c in curl 7.54.1 to and including curl 7.60.0 has a heap-based buffer overflow that might be exploitable by an attacker who can control the data that curl transmits over SMTP with certain settings (i.e., use of a nonstandard --limit-rate argument or CURLOPT_BUFFERSIZE value).",
+      "SMTP_Related": "Dependent",
+      "Origin": "Implementation",
+      "Explanation": "This CVE is classified as 'Dependent' because while the vulnerability is in curl's SMTP message body encoding function (escaping end-of-body sequences), it is specific to curl's implementation and only triggers under nonstandard buffer size configurations. The SMTP protocol's end-of-body encoding (dot-stuffing, RFC 5321 Section 4.5.2) is straightforward \u2014 curl's buffer management error when performing this encoding is the actual flaw. The origin is 'Implementation' because the heap-based buffer overflow is a coding error in curl's buffer calculation logic."
+    },
+    {
+      "CVE_ID": "CVE-2017-7229",
+      "Description": "PGP/MIME encrypted messages injected into a Vaultive O365 (before 4.5.21) frontend via IMAP or SMTP have their Content-Type changed from 'Content-Type: multipart/encrypted; protocol=\"application/pgp-encrypted\"; boundary=\"abc123abc123\"' to 'Content-Type: text/plain' - this results in the encrypted message being structured in such a way that most PGP/MIME-capable mail user agents are unable to decrypt it cleanly. The outcome is that encrypted mail passing through this device does not work (Denial of Service), and a common real-world consequence is a request to resend the mail in the clear (Information Disclosure).",
+      "SMTP_Related": "Unrelated",
+      "Origin": "Implementation",
+      "Explanation": "This CVE is classified as 'Unrelated' because although SMTP is mentioned as one transport path, the vulnerability is in the Vaultive O365 proxy's handling of PGP/MIME Content-Type headers. The proxy incorrectly rewrites the Content-Type from 'multipart/encrypted' to 'text/plain', breaking PGP decryption. This is a content manipulation issue in a middlebox, not an SMTP protocol flaw. IMAP is equally affected, confirming the issue is transport-agnostic."
+    },
+    {
+      "CVE_ID": "CVE-2021-31988",
+      "Description": "A user controlled parameter related to SMTP test functionality is not correctly validated making it possible to add the Carriage Return and Line Feed (CRLF) control characters and include arbitrary SMTP headers in the generated test email.",
+      "Origin": "Implementation",
+      "Explanation": "This CVE is Dependent to SMTP."
+    },
+    {
+      "CVE_ID": "CVE-2017-2846",
+      "Description": "In the web management interface in Foscam C1 Indoor HD cameras with application firmware 2.52.2.37, a specially crafted HTTP request can allow for a user to inject arbitrary shell characters during manual network configuration resulting in command injection. An attacker can simply send an HTTP request to the device to trigger this vulnerability.",
+      "Origin": "Implementation",
+      "Explanation": "This CVE is Dependent to SMTP."
+    }
+  ],
+  "Unrelated": [
+    {
+      "CVE_ID": "CVE-1999-1366",
+      "Description": "Pegasus e-mail client 3.0 and earlier uses weak encryption to store POP3 passwords in the pmail.ini file, which allows local users to easily decrypt the passwords and read e-mail.",
+      "SMTP_Related": "Unrelated",
+      "Origin": "Implementation",
+      "Explanation": "This CVE could be confused as SMTP-related because it involves an email client and password storage \u2014 and email clients typically use both SMTP (sending) and POP3 (receiving). However, it is 'Unrelated' to SMTP because the vulnerability is in how Pegasus stores POP3 credentials locally using weak encryption. The flaw is in the client's local credential storage mechanism, not in any mail transfer protocol. Neither SMTP nor POP3 protocol operations are involved in the exploit."
+    },
+    {
+      "CVE_ID": "CVE-2000-0960",
+      "Description": "The POP3 server in Netscape Messaging Server 4.15p1 generates different error messages for incorrect user names versus incorrect passwords, which allows remote attackers to determine valid user names and conduct brute force password guessing.",
+      "SMTP_Related": "Unrelated",
+      "Origin": "Logic",
+      "Explanation": "This CVE could be confused as SMTP-related because it involves an email server and user enumeration \u2014 a technique also applicable to SMTP servers. However, it is 'Unrelated' to SMTP because the vulnerability is entirely in the POP3 server component of Netscape Messaging Server. The differential error messages occur during POP3 authentication, not SMTP authentication. While the same server software may also run SMTP, this specific flaw is in the POP3 protocol handling."
+    },
+    {
+      "CVE_ID": "CVE-1999-1190",
+      "Description": "Buffer overflow in POP3 server of Admiral Systems EmailClub 1.05 allows remote attackers to execute arbitrary commands via a long \"From\" header in an e-mail message.",
+      "SMTP_Related": "Unrelated",
+      "Origin": "Implementation",
+      "Explanation": "This CVE could be confused as SMTP-related because it involves email message headers \u2014 the 'From' header is part of email messages that travel over SMTP. However, it is 'Unrelated' to SMTP because the buffer overflow occurs in the POP3 server when it processes stored messages for retrieval, not during SMTP delivery. The vulnerability is triggered when the POP3 server parses the 'From' header while serving messages to clients, making it a POP3 implementation issue."
+    },
+    {
+      "CVE_ID": "CVE-1999-0875",
+      "Description": "DHCP clients with ICMP Router Discovery Protocol (IRDP) enabled allow remote attackers to modify their default routes.",
+      "SMTP_Related": "Unrelated",
+      "Origin": "Logic",
+      "Explanation": "This CVE is 'Unrelated' to SMTP \u2014 it involves DHCP clients and ICMP Router Discovery Protocol (IRDP), with no connection to email or mail transfer. The vulnerability allows route manipulation through IRDP, which is a network-layer issue. Despite being a network protocol vulnerability, it has no relation to SMTP's application-layer mail transfer functionality. This example demonstrates that not all network protocol vulnerabilities are SMTP-related."
+    },
+    {
+      "CVE_ID": "CVE-2006-4616",
+      "Description": "SMTP service in MailEnable Standard, Professional, and Enterprise before ME-10014 (20060904) allows remote attackers to cause a denial of service via an SPF lookup for a domain with a large number of records, which triggers a null pointer exception.",
+      "SMTP_Related": "Dependent",
+      "Origin": "Implementation",
+      "Explanation": "This CVE is classified as 'Dependent' because the vulnerability occurs within the SMTP service during SPF (Sender Policy Framework) validation, which is triggered during SMTP MAIL FROM processing. SPF is an email authentication mechanism (RFC 7208) tightly integrated with SMTP \u2014 it validates the envelope sender during the SMTP transaction. The null pointer exception when handling domains with many SPF DNS records crashes the SMTP service, directly affecting SMTP availability. However, the flaw is in the SPF verification module's DNS result handling, not in SMTP protocol processing itself. The origin is 'Implementation' because the null pointer dereference when handling large DNS result sets is a coding error."
+    }
+  ]
+}

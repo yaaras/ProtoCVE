@@ -1,0 +1,9 @@
+.DS_Store
+__pycache__/
+*.pyc
+.venv/
+*.egg-info/
+.env
+
+# Large corpus output (regenerate with run_full_corpus.py)
+corpus/output/
