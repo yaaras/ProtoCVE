@@ -1,0 +1,470 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ProtoCVE — Statistics</title>
+  <style>
+    :root {
+      --bg: #0f1117;
+      --surface: #161b22;
+      --surface2: #1c2128;
+      --border: #30363d;
+      --text: #e6edf3;
+      --text-muted: #8b949e;
+      --accent: #58a6ff;
+      --accent2: #3fb950;
+      --red: #f85149;
+      --orange: #d29922;
+      --purple: #bc8cff;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+    }
+
+    nav {
+      background: var(--surface2);
+      border-bottom: 1px solid var(--border);
+      padding: 0.5rem 2rem;
+      display: flex;
+      gap: 1.5rem;
+      font-size: 0.85rem;
+    }
+
+    nav a {
+      color: var(--text-muted);
+      text-decoration: none;
+      padding: 0.4rem 0;
+      border-bottom: 2px solid transparent;
+    }
+
+    nav a:hover { color: var(--text); }
+    nav a.active { color: var(--accent); border-bottom-color: var(--accent); }
+
+    header {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      padding: 1.5rem 2rem;
+    }
+
+    header h1 {
+      font-size: 1.5rem;
+      font-weight: 600;
+      color: var(--accent);
+    }
+
+    header .subtitle {
+      color: var(--text-muted);
+      font-size: 0.9rem;
+      margin-top: 0.25rem;
+    }
+
+    .content {
+      padding: 2rem;
+      max-width: 1400px;
+      margin: 0 auto;
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 1rem;
+      margin-bottom: 2rem;
+    }
+
+    .stat-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 1.25rem;
+    }
+
+    .stat-card .label {
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--text-muted);
+    }
+
+    .stat-card .value {
+      font-size: 2rem;
+      font-weight: 700;
+      color: var(--text);
+      margin-top: 0.25rem;
+    }
+
+    .stat-card .value.green { color: var(--accent2); }
+    .stat-card .value.orange { color: var(--orange); }
+    .stat-card .value.purple { color: var(--purple); }
+    .stat-card .value.blue { color: var(--accent); }
+
+    .charts-row {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+      gap: 1.5rem;
+      margin-bottom: 2rem;
+    }
+
+    .chart-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 1.5rem;
+    }
+
+    .chart-card h3 {
+      font-size: 1rem;
+      font-weight: 600;
+      color: var(--text);
+      margin-bottom: 1rem;
+      padding-bottom: 0.5rem;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .bar-chart { display: flex; flex-direction: column; gap: 0.5rem; }
+
+    .bar-row {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .bar-label {
+      width: 100px;
+      font-size: 0.85rem;
+      text-align: right;
+      color: var(--text-muted);
+      flex-shrink: 0;
+    }
+
+    .bar-track {
+      flex: 1;
+      height: 24px;
+      background: var(--surface2);
+      border-radius: 4px;
+      overflow: hidden;
+    }
+
+    .bar-fill {
+      height: 100%;
+      border-radius: 4px;
+      display: flex;
+      align-items: center;
+      padding-left: 8px;
+      font-size: 0.75rem;
+      color: white;
+      font-weight: 500;
+    }
+
+    .bar-count {
+      width: 80px;
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      flex-shrink: 0;
+    }
+
+    .table-container {
+      overflow-x: auto;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.85rem;
+    }
+
+    th {
+      background: var(--surface2);
+      padding: 0.75rem;
+      text-align: left;
+      font-weight: 600;
+      color: var(--text-muted);
+      border-bottom: 1px solid var(--border);
+    }
+
+    td {
+      padding: 0.75rem;
+      border-bottom: 1px solid var(--border);
+    }
+
+    tr:hover { background: var(--surface2); }
+
+    .tag {
+      display: inline-block;
+      padding: 0.15rem 0.5rem;
+      border-radius: 12px;
+      font-size: 0.75rem;
+      font-weight: 500;
+    }
+
+    .tag-dr { background: rgba(63, 185, 80, 0.15); color: var(--accent2); }
+    .tag-dp { background: rgba(210, 153, 34, 0.15); color: var(--orange); }
+    .tag-impl { background: rgba(188, 140, 255, 0.15); color: var(--purple); }
+    .tag-logic { background: rgba(248, 81, 73, 0.15); color: var(--red); }
+
+    .loading {
+      text-align: center;
+      padding: 4rem;
+      color: var(--text-muted);
+    }
+
+    .section-title {
+      font-size: 1.25rem;
+      font-weight: 600;
+      color: var(--text);
+      margin: 2rem 0 1rem 0;
+      padding-bottom: 0.5rem;
+      border-bottom: 1px solid var(--border);
+    }
+  </style>
+</head>
+<body>
+
+<nav>
+  <a href="index.html">CVE Explorer</a>
+  <a href="stats.html" class="active">Statistics</a>
+  <a href="shodan.html">Shodan Experiment</a>
+</nav>
+
+<header>
+  <h1>ProtoCVE Statistics</h1>
+  <div class="subtitle">Corpus analysis of 120K+ protocol-related CVE classifications</div>
+</header>
+
+<div class="content">
+  <div class="stats-grid" id="summary-stats">
+    <div class="stat-card"><div class="label">Total Classifications</div><div class="value" id="stat-total">-</div></div>
+    <div class="stat-card"><div class="label">Unique CVEs</div><div class="value blue" id="stat-cves">-</div></div>
+    <div class="stat-card"><div class="label">Directly-Related</div><div class="value green" id="stat-dr">-</div></div>
+    <div class="stat-card"><div class="label">Dependent-Related</div><div class="value orange" id="stat-dp">-</div></div>
+    <div class="stat-card"><div class="label">Implementation Flaws</div><div class="value purple" id="stat-impl">-</div></div>
+    <div class="stat-card"><div class="label">Logic Flaws</div><div class="value" id="stat-logic">-</div></div>
+  </div>
+
+  <div class="charts-row">
+    <div class="chart-card">
+      <h3>Top 15 Protocols</h3>
+      <div class="bar-chart" id="chart-protocols"></div>
+    </div>
+    <div class="chart-card">
+      <h3>Relationship Distribution</h3>
+      <div class="bar-chart" id="chart-relation"></div>
+    </div>
+  </div>
+
+  <div class="charts-row">
+    <div class="chart-card">
+      <h3>Origin Distribution</h3>
+      <div class="bar-chart" id="chart-origin"></div>
+    </div>
+    <div class="chart-card">
+      <h3>CVEs by Year (Top 10)</h3>
+      <div class="bar-chart" id="chart-years"></div>
+    </div>
+  </div>
+
+  <h2 class="section-title">Protocol Breakdown by Relationship</h2>
+  <div class="chart-card">
+    <div class="table-container">
+      <table id="table-proto-relation">
+        <thead>
+          <tr>
+            <th>Protocol</th>
+            <th>Total</th>
+            <th>Directly-Related</th>
+            <th>Dependent-Related</th>
+            <th>DR %</th>
+          </tr>
+        </thead>
+        <tbody></tbody>
+      </table>
+    </div>
+  </div>
+
+  <h2 class="section-title">Protocol Breakdown by Origin</h2>
+  <div class="chart-card">
+    <div class="table-container">
+      <table id="table-proto-origin">
+        <thead>
+          <tr>
+            <th>Protocol</th>
+            <th>Total</th>
+            <th>Implementation</th>
+            <th>Logic</th>
+            <th>Logic %</th>
+          </tr>
+        </thead>
+        <tbody></tbody>
+      </table>
+    </div>
+  </div>
+
+  <h2 class="section-title">Specification-Level Protocol Flaws (Directly-Related + Logic)</h2>
+  <p style="color: var(--text-muted); margin-bottom: 1rem;">These vulnerabilities affect ALL compliant implementations of the protocol.</p>
+  <div class="chart-card">
+    <div class="bar-chart" id="chart-spec-flaws"></div>
+  </div>
+</div>
+
+<script>
+let data = [];
+
+async function loadData() {
+  try {
+    const resp = await fetch('classifications.json');
+    data = await resp.json();
+    renderStats();
+  } catch (e) {
+    document.querySelector('.content').innerHTML = '<div class="loading">Failed to load data.</div>';
+  }
+}
+
+function renderStats() {
+  const total = data.length;
+  const cves = new Set(data.map(d => d.cve_id)).size;
+
+  const relations = {};
+  const origins = {};
+  const protocols = {};
+  const years = {};
+  const protoRelation = {};
+  const protoOrigin = {};
+
+  data.forEach(d => {
+    const rel = d.predicted_relation || '';
+    const orig = d.predicted_origin || '';
+    const proto = d.protocol || '';
+    const year = d.cve_id ? d.cve_id.split('-')[1] : '';
+
+    relations[rel] = (relations[rel] || 0) + 1;
+    origins[orig] = (origins[orig] || 0) + 1;
+    protocols[proto] = (protocols[proto] || 0) + 1;
+    if (year) years[year] = (years[year] || 0) + 1;
+
+    if (!protoRelation[proto]) protoRelation[proto] = { dr: 0, dp: 0, total: 0 };
+    protoRelation[proto].total++;
+    if (rel === 'Directly Related' || rel === 'Related') protoRelation[proto].dr++;
+    else if (rel === 'Dependent') protoRelation[proto].dp++;
+
+    if (!protoOrigin[proto]) protoOrigin[proto] = { impl: 0, logic: 0, total: 0 };
+    protoOrigin[proto].total++;
+    if (orig === 'Implementation') protoOrigin[proto].impl++;
+    else if (orig === 'Logic') protoOrigin[proto].logic++;
+  });
+
+  // Summary stats
+  document.getElementById('stat-total').textContent = total.toLocaleString();
+  document.getElementById('stat-cves').textContent = cves.toLocaleString();
+  document.getElementById('stat-dr').textContent = ((relations['Directly Related'] || 0) + (relations['Related'] || 0)).toLocaleString();
+  document.getElementById('stat-dp').textContent = (relations['Dependent'] || 0).toLocaleString();
+  document.getElementById('stat-impl').textContent = (origins['Implementation'] || 0).toLocaleString();
+  document.getElementById('stat-logic').textContent = (origins['Logic'] || 0).toLocaleString();
+
+  // Top protocols chart
+  const topProtos = Object.entries(protocols).sort((a, b) => b[1] - a[1]).slice(0, 15);
+  const maxProto = topProtos[0][1];
+  document.getElementById('chart-protocols').innerHTML = topProtos.map(([p, c]) => `
+    <div class="bar-row">
+      <span class="bar-label">${p}</span>
+      <div class="bar-track"><div class="bar-fill" style="width:${c/maxProto*100}%;background:var(--accent)">${c > maxProto*0.15 ? c.toLocaleString() : ''}</div></div>
+      <span class="bar-count">${c.toLocaleString()}</span>
+    </div>
+  `).join('');
+
+  // Relation chart
+  const relData = [
+    ['Directly-Related', (relations['Directly Related'] || 0) + (relations['Related'] || 0), 'var(--accent2)'],
+    ['Dependent-Related', relations['Dependent'] || 0, 'var(--orange)']
+  ];
+  const maxRel = Math.max(...relData.map(r => r[1]));
+  document.getElementById('chart-relation').innerHTML = relData.map(([label, count, color]) => `
+    <div class="bar-row">
+      <span class="bar-label">${label}</span>
+      <div class="bar-track"><div class="bar-fill" style="width:${count/maxRel*100}%;background:${color}">${count.toLocaleString()}</div></div>
+      <span class="bar-count">${(count/total*100).toFixed(1)}%</span>
+    </div>
+  `).join('');
+
+  // Origin chart
+  const origData = [
+    ['Implementation', origins['Implementation'] || 0, 'var(--purple)'],
+    ['Logic', origins['Logic'] || 0, 'var(--red)']
+  ];
+  const maxOrig = Math.max(...origData.map(r => r[1]));
+  document.getElementById('chart-origin').innerHTML = origData.map(([label, count, color]) => `
+    <div class="bar-row">
+      <span class="bar-label">${label}</span>
+      <div class="bar-track"><div class="bar-fill" style="width:${count/maxOrig*100}%;background:${color}">${count.toLocaleString()}</div></div>
+      <span class="bar-count">${(count/total*100).toFixed(1)}%</span>
+    </div>
+  `).join('');
+
+  // Years chart
+  const topYears = Object.entries(years).sort((a, b) => b[1] - a[1]).slice(0, 10);
+  const maxYear = topYears[0][1];
+  document.getElementById('chart-years').innerHTML = topYears.map(([y, c]) => `
+    <div class="bar-row">
+      <span class="bar-label">${y}</span>
+      <div class="bar-track"><div class="bar-fill" style="width:${c/maxYear*100}%;background:var(--accent)">${c.toLocaleString()}</div></div>
+      <span class="bar-count">${c.toLocaleString()}</span>
+    </div>
+  `).join('');
+
+  // Protocol x Relation table
+  const protoRelSorted = Object.entries(protoRelation).sort((a, b) => b[1].total - a[1].total).slice(0, 20);
+  document.querySelector('#table-proto-relation tbody').innerHTML = protoRelSorted.map(([proto, stats]) => `
+    <tr>
+      <td><strong>${proto}</strong></td>
+      <td>${stats.total.toLocaleString()}</td>
+      <td><span class="tag tag-dr">${stats.dr.toLocaleString()}</span></td>
+      <td><span class="tag tag-dp">${stats.dp.toLocaleString()}</span></td>
+      <td>${(stats.dr / stats.total * 100).toFixed(1)}%</td>
+    </tr>
+  `).join('');
+
+  // Protocol x Origin table
+  const protoOrigSorted = Object.entries(protoOrigin).sort((a, b) => b[1].total - a[1].total).slice(0, 20);
+  document.querySelector('#table-proto-origin tbody').innerHTML = protoOrigSorted.map(([proto, stats]) => `
+    <tr>
+      <td><strong>${proto}</strong></td>
+      <td>${stats.total.toLocaleString()}</td>
+      <td><span class="tag tag-impl">${stats.impl.toLocaleString()}</span></td>
+      <td><span class="tag tag-logic">${stats.logic.toLocaleString()}</span></td>
+      <td>${(stats.logic / stats.total * 100).toFixed(1)}%</td>
+    </tr>
+  `).join('');
+
+  // Spec-level flaws (DR + Logic)
+  const specFlaws = {};
+  data.forEach(d => {
+    const rel = d.predicted_relation || '';
+    const orig = d.predicted_origin || '';
+    const proto = d.protocol || '';
+    if ((rel === 'Directly Related' || rel === 'Related') && orig === 'Logic') {
+      specFlaws[proto] = (specFlaws[proto] || 0) + 1;
+    }
+  });
+  const specSorted = Object.entries(specFlaws).sort((a, b) => b[1] - a[1]).slice(0, 15);
+  const maxSpec = specSorted.length > 0 ? specSorted[0][1] : 1;
+  document.getElementById('chart-spec-flaws').innerHTML = specSorted.length > 0
+    ? specSorted.map(([p, c]) => `
+      <div class="bar-row">
+        <span class="bar-label">${p}</span>
+        <div class="bar-track"><div class="bar-fill" style="width:${c/maxSpec*100}%;background:var(--red)">${c}</div></div>
+        <span class="bar-count">${c.toLocaleString()}</span>
+      </div>
+    `).join('')
+    : '<div style="color:var(--text-muted)">No specification-level flaws found.</div>';
+}
+
+loadData();
+</script>
+
+</body>
+</html>
