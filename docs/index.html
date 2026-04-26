@@ -618,7 +618,7 @@ async function loadData() {
   try {
     const resp = await fetch('classifications.json');
     allData = await resp.json();
-    allData = allData.filter(d => d.success);
+    // All records in the file are valid
     initFilters();
     applyFilters();
   } catch (e) {
