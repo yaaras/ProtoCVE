@@ -252,17 +252,164 @@
     .severity-low { color: var(--text-muted); }
 
     .desc-cell {
-      max-width: 400px;
+      max-width: 500px;
       overflow: hidden;
       text-overflow: ellipsis;
       white-space: nowrap;
-      cursor: pointer;
       color: var(--text-muted);
     }
 
-    .desc-cell.expanded {
-      white-space: normal;
-      overflow: visible;
+    .product-cell {
+      max-width: 120px;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .vendor-cell {
+      max-width: 120px;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .pv-cell {
+      white-space: nowrap;
+    }
+
+    .pv-op {
+      color: var(--orange);
+      font-weight: 600;
+      margin: 0 0.3rem;
+    }
+
+    code {
+      background: var(--surface2);
+      padding: 0.2rem 0.5rem;
+      border-radius: 4px;
+      font-family: monospace;
+      font-size: 0.85rem;
+    }
+
+    .protocol-dropdown {
+      position: relative;
+    }
+
+    .protocol-dropdown input {
+      width: 180px;
+    }
+
+    .protocol-list {
+      display: none;
+      position: absolute;
+      top: 100%;
+      left: 0;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      max-height: 200px;
+      overflow-y: auto;
+      z-index: 50;
+      min-width: 180px;
+    }
+
+    .protocol-list.active {
+      display: block;
+    }
+
+    .protocol-list .proto-item {
+      padding: 0.4rem 0.6rem;
+      cursor: pointer;
+      font-size: 0.85rem;
+    }
+
+    .protocol-list .proto-item:hover {
+      background: var(--surface2);
+    }
+
+    .protocol-list .proto-item.selected {
+      background: rgba(88, 166, 255, 0.2);
+      color: var(--accent);
+    }
+
+    .selected-protocols {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.3rem;
+      margin-top: 0.4rem;
+    }
+
+    .selected-protocols .proto-tag {
+      background: rgba(88, 166, 255, 0.2);
+      color: var(--accent);
+      border: 1px solid rgba(88, 166, 255, 0.4);
+      padding: 0.15rem 0.5rem;
+      border-radius: 12px;
+      font-size: 0.75rem;
+      display: flex;
+      align-items: center;
+      gap: 0.3rem;
+    }
+
+    .selected-protocols .proto-tag .remove {
+      cursor: pointer;
+      opacity: 0.7;
+    }
+
+    .selected-protocols .proto-tag .remove:hover {
+      opacity: 1;
+    }
+
+    .pill-group {
+      display: flex;
+      gap: 0.4rem;
+      flex-wrap: wrap;
+    }
+
+    .pill {
+      background: var(--surface2);
+      border: 1px solid var(--border);
+      color: var(--text-muted);
+      padding: 0.3rem 0.7rem;
+      border-radius: 16px;
+      font-size: 0.8rem;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+
+    .pill:hover {
+      border-color: var(--accent);
+      color: var(--text);
+    }
+
+    .pill.active {
+      background: rgba(88, 166, 255, 0.2);
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    .pill-critical.active {
+      background: rgba(248, 81, 73, 0.2);
+      border-color: var(--red);
+      color: var(--red);
+    }
+
+    .pill-high.active {
+      background: rgba(210, 153, 34, 0.2);
+      border-color: var(--orange);
+      color: var(--orange);
+    }
+
+    .pill-medium.active {
+      background: rgba(188, 140, 255, 0.2);
+      border-color: var(--purple);
+      color: var(--purple);
+    }
+
+    .pill-low.active {
+      background: rgba(139, 148, 158, 0.2);
+      border-color: var(--text-muted);
+      color: var(--text-muted);
     }
 
     .pagination {
@@ -303,65 +450,6 @@
       padding: 4rem;
       color: var(--text-muted);
       font-size: 1.1rem;
-    }
-
-    .chart-section {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-      gap: 1rem;
-      margin-bottom: 1.5rem;
-    }
-
-    .chart-card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      padding: 1rem;
-    }
-
-    .chart-card h3 {
-      font-size: 0.85rem;
-      color: var(--text-muted);
-      margin-bottom: 0.75rem;
-      text-transform: uppercase;
-      letter-spacing: 0.05em;
-    }
-
-    .bar-chart { display: flex; flex-direction: column; gap: 0.4rem; }
-
-    .bar-row {
-      display: flex;
-      align-items: center;
-      gap: 0.5rem;
-    }
-
-    .bar-label {
-      width: 80px;
-      font-size: 0.8rem;
-      text-align: right;
-      color: var(--text-muted);
-      flex-shrink: 0;
-    }
-
-    .bar-track {
-      flex: 1;
-      height: 20px;
-      background: var(--surface2);
-      border-radius: 4px;
-      overflow: hidden;
-    }
-
-    .bar-fill {
-      height: 100%;
-      border-radius: 4px;
-      transition: width 0.3s ease;
-    }
-
-    .bar-count {
-      width: 50px;
-      font-size: 0.8rem;
-      color: var(--text-muted);
-      flex-shrink: 0;
     }
 
     .reasoning-modal {
@@ -434,75 +522,65 @@
 
 <header>
   <h1>ProtoCVE</h1>
-  <span class="subtitle">Protocol Vulnerability Explorer — CVE classifications across 11 network protocols</span>
+  <span class="subtitle">Protocol CVE enrichment for network reachability-based prioritization</span>
 </header>
 
 <div class="stats-bar" id="stats-bar">
   <div class="stat"><span class="stat-label">Total CVEs:</span><span class="stat-value" id="stat-total">—</span></div>
   <div class="stat"><span class="stat-label">Protocols:</span><span class="stat-value" id="stat-protocols">—</span></div>
-  <div class="stat"><span class="stat-label">Related:</span><span class="stat-value" id="stat-related">—</span></div>
-  <div class="stat"><span class="stat-label">Dependent:</span><span class="stat-value" id="stat-dependent">—</span></div>
-  <div class="stat"><span class="stat-label">Unrelated:</span><span class="stat-value" id="stat-unrelated">—</span></div>
+  <div class="stat"><span class="stat-label">With Direct:</span><span class="stat-value" id="stat-related">—</span></div>
+  <div class="stat"><span class="stat-label">Dependent Only:</span><span class="stat-value" id="stat-dependent">—</span></div>
   <div class="stat"><span class="stat-label">Showing:</span><span class="stat-value" id="stat-filtered">—</span></div>
 </div>
 
 <div class="filters">
   <div class="filter-group">
-    <label>Protocol</label>
-    <select id="filter-protocol"><option value="">All</option></select>
+    <label>Protocols</label>
+    <div class="protocol-dropdown">
+      <input type="text" id="protocol-search" placeholder="Search protocols..." autocomplete="off">
+      <div class="protocol-list" id="protocol-list"></div>
+    </div>
+    <div class="selected-protocols" id="selected-protocols"></div>
   </div>
   <div class="filter-group">
     <label>Relationship</label>
-    <select id="filter-relation">
-      <option value="">All</option>
-      <option value="Related">Related</option>
-      <option value="Dependent">Dependent</option>
-      <option value="Unrelated">Unrelated</option>
-    </select>
+    <div class="pill-group" id="filter-relation">
+      <button class="pill" data-value="Directly Related">Direct</button>
+      <button class="pill" data-value="Dependent">Dependent</button>
+    </div>
   </div>
   <div class="filter-group">
     <label>Origin</label>
-    <select id="filter-origin">
-      <option value="">All</option>
-      <option value="Implementation">Implementation</option>
-      <option value="Logic">Logic</option>
-      <option value="Unknown">Unknown</option>
-    </select>
+    <div class="pill-group" id="filter-origin">
+      <button class="pill" data-value="Implementation">Implementation</button>
+      <button class="pill" data-value="Logic">Logic</button>
+    </div>
   </div>
   <div class="filter-group">
     <label>Severity</label>
-    <select id="filter-severity">
-      <option value="">All</option>
-      <option value="CRITICAL">Critical</option>
-      <option value="HIGH">High</option>
-      <option value="MEDIUM">Medium</option>
-      <option value="LOW">Low</option>
-    </select>
-  </div>
-  <div class="filter-group">
-    <label>Vendor</label>
-    <select id="filter-vendor"><option value="">All</option></select>
+    <div class="pill-group" id="filter-severity">
+      <button class="pill pill-critical" data-value="CRITICAL">Critical</button>
+      <button class="pill pill-high" data-value="HIGH">High</button>
+      <button class="pill pill-medium" data-value="MEDIUM">Medium</button>
+      <button class="pill pill-low" data-value="LOW">Low</button>
+    </div>
   </div>
   <div class="filter-group">
     <label>Search</label>
-    <input type="text" id="filter-search" placeholder="CVE ID, description, product...">
+    <input type="text" id="filter-search" placeholder="CVE ID, vendor, product...">
   </div>
   <div class="filter-group">
-    <button class="reset-btn" onclick="resetFilters()">Reset Filters</button>
+    <button class="reset-btn" onclick="resetFilters()">Reset</button>
   </div>
 </div>
 
 <div class="content">
-  <div class="chart-section" id="charts"></div>
-
   <div class="table-container">
     <table>
       <thead>
         <tr>
           <th data-sort="cve_id">CVE ID</th>
-          <th data-sort="protocol">Protocol</th>
-          <th data-sort="predicted_relation">Relation</th>
-          <th data-sort="predicted_origin">Origin</th>
+          <th data-sort="protocol_vector">Protocol Vector</th>
           <th data-sort="severity">Severity</th>
           <th data-sort="cvss_score">CVSS</th>
           <th data-sort="vendor">Vendor</th>
@@ -511,7 +589,7 @@
         </tr>
       </thead>
       <tbody id="table-body">
-        <tr><td colspan="9" class="loading">Loading data...</td></tr>
+        <tr><td colspan="7" class="loading">Loading data...</td></tr>
       </tbody>
     </table>
   </div>
@@ -545,41 +623,51 @@ async function loadData() {
     applyFilters();
   } catch (e) {
     document.getElementById('table-body').innerHTML =
-      '<tr><td colspan="9" class="loading">Failed to load data. Make sure classifications.json is in the dashboard/ folder.</td></tr>';
+      '<tr><td colspan="7" class="loading">Failed to load data. Make sure classifications.json is in the dashboard/ folder.</td></tr>';
   }
 }
 
+let selectedProtocols = [];
+let availableProtocols = [];
+
 function initFilters() {
-  // Protocols
-  const protocols = [...new Set(allData.map(d => d.protocol))].sort();
-  const protocolSelect = document.getElementById('filter-protocol');
-  protocols.forEach(p => {
-    const opt = document.createElement('option');
-    opt.value = p; opt.textContent = p;
-    protocolSelect.appendChild(opt);
-  });
-
-  // Vendors (top 50)
-  const vendorCounts = {};
+  // Protocols - collect all unique protocols
+  const allProtos = new Set();
   allData.forEach(d => {
-    const v = d.vendor || '';
-    if (v && v !== 'n/a') vendorCounts[v] = (vendorCounts[v] || 0) + 1;
+    if (d.all_protocols) d.all_protocols.forEach(p => allProtos.add(p));
+    else if (d.protocol) allProtos.add(d.protocol);
   });
-  const topVendors = Object.entries(vendorCounts)
-    .sort((a, b) => b[1] - a[1])
-    .slice(0, 50);
-  const vendorSelect = document.getElementById('filter-vendor');
-  topVendors.forEach(([v, c]) => {
-    const opt = document.createElement('option');
-    opt.value = v; opt.textContent = `${v} (${c})`;
-    vendorSelect.appendChild(opt);
+  availableProtocols = [...allProtos].sort();
+
+  // Protocol search dropdown
+  const searchInput = document.getElementById('protocol-search');
+  const list = document.getElementById('protocol-list');
+
+  searchInput.addEventListener('focus', () => {
+    renderProtocolList('');
+    list.classList.add('active');
   });
 
-  // Event listeners
-  ['filter-protocol', 'filter-relation', 'filter-origin', 'filter-severity', 'filter-vendor'].forEach(id => {
-    document.getElementById(id).addEventListener('change', () => { currentPage = 1; applyFilters(); });
+  searchInput.addEventListener('input', (e) => {
+    renderProtocolList(e.target.value);
   });
 
+  document.addEventListener('click', (e) => {
+    if (!e.target.closest('.protocol-dropdown')) {
+      list.classList.remove('active');
+    }
+  });
+
+  // Pill filters
+  document.querySelectorAll('.pill-group .pill').forEach(pill => {
+    pill.addEventListener('click', () => {
+      pill.classList.toggle('active');
+      currentPage = 1;
+      applyFilters();
+    });
+  });
+
+  // Search input
   let searchTimeout;
   document.getElementById('filter-search').addEventListener('input', () => {
     clearTimeout(searchTimeout);
@@ -603,22 +691,77 @@ function initFilters() {
   });
 }
 
+function renderProtocolList(filter) {
+  const list = document.getElementById('protocol-list');
+  const filtered = availableProtocols.filter(p =>
+    p.toLowerCase().includes(filter.toLowerCase()) && !selectedProtocols.includes(p)
+  );
+  list.innerHTML = filtered.map(p =>
+    `<div class="proto-item" onclick="selectProtocol('${p}')">${p}</div>`
+  ).join('') || '<div class="proto-item" style="color:var(--text-muted)">No results</div>';
+}
+
+function selectProtocol(proto) {
+  if (!selectedProtocols.includes(proto)) {
+    selectedProtocols.push(proto);
+    renderSelectedProtocols();
+    document.getElementById('protocol-search').value = '';
+    document.getElementById('protocol-list').classList.remove('active');
+    currentPage = 1;
+    applyFilters();
+  }
+}
+
+function removeProtocol(proto) {
+  selectedProtocols = selectedProtocols.filter(p => p !== proto);
+  renderSelectedProtocols();
+  currentPage = 1;
+  applyFilters();
+}
+
+function renderSelectedProtocols() {
+  const container = document.getElementById('selected-protocols');
+  container.innerHTML = selectedProtocols.map(p =>
+    `<span class="proto-tag">${p}<span class="remove" onclick="removeProtocol('${p}')">&times;</span></span>`
+  ).join('');
+}
+
+function getActivePills(groupId) {
+  return Array.from(document.querySelectorAll(`#${groupId} .pill.active`)).map(p => p.dataset.value);
+}
+
 function applyFilters() {
-  const protocol = document.getElementById('filter-protocol').value;
-  const relation = document.getElementById('filter-relation').value;
-  const origin = document.getElementById('filter-origin').value;
-  const severity = document.getElementById('filter-severity').value;
-  const vendor = document.getElementById('filter-vendor').value;
+  const protocols = selectedProtocols;
+  const relations = getActivePills('filter-relation');
+  const origins = getActivePills('filter-origin');
+  const severities = getActivePills('filter-severity');
   const search = document.getElementById('filter-search').value.toLowerCase();
 
   filteredData = allData.filter(d => {
-    if (protocol && d.protocol !== protocol) return false;
-    if (relation && d.predicted_relation !== relation) return false;
-    if (origin && d.predicted_origin !== origin) return false;
-    if (severity && d.severity !== severity) return false;
-    if (vendor && d.vendor !== vendor) return false;
+    if (protocols.length && !protocols.some(p => d.all_protocols?.includes(p))) return false;
+    // Check relations in protocol_vector (DR or DP codes)
+    if (relations.length) {
+      const pv = d.protocol_vector || '';
+      const hasRel = relations.some(r => {
+        if (r === 'Directly Related') return pv.includes(':DR.');
+        if (r === 'Dependent') return pv.includes(':DP.');
+        return false;
+      });
+      if (!hasRel) return false;
+    }
+    // Check origins in protocol_vector (IM or LG codes)
+    if (origins.length) {
+      const pv = d.protocol_vector || '';
+      const hasOri = origins.some(o => {
+        if (o === 'Implementation') return pv.includes('.IM');
+        if (o === 'Logic') return pv.includes('.LG');
+        return false;
+      });
+      if (!hasOri) return false;
+    }
+    if (severities.length && !severities.includes(d.severity)) return false;
     if (search) {
-      const hay = `${d.cve_id} ${d.description} ${d.vendor} ${d.product} ${d.cwe_id}`.toLowerCase();
+      const hay = `${d.cve_id} ${d.vendor || ''} ${d.product || ''} ${d.description || ''}`.toLowerCase();
       if (!hay.includes(search)) return false;
     }
     return true;
@@ -638,82 +781,22 @@ function applyFilters() {
   });
 
   updateStats();
-  updateCharts();
   renderTable();
   renderPagination();
 }
 
 function updateStats() {
   document.getElementById('stat-total').textContent = allData.length.toLocaleString();
-  document.getElementById('stat-protocols').textContent = new Set(allData.map(d => d.protocol)).size;
-  document.getElementById('stat-related').textContent = allData.filter(d => d.predicted_relation === 'Related').length.toLocaleString();
-  document.getElementById('stat-dependent').textContent = allData.filter(d => d.predicted_relation === 'Dependent').length.toLocaleString();
-  document.getElementById('stat-unrelated').textContent = allData.filter(d => d.predicted_relation === 'Unrelated').length.toLocaleString();
+  const allProtos = new Set();
+  allData.forEach(d => d.all_protocols?.forEach(p => allProtos.add(p)));
+  document.getElementById('stat-protocols').textContent = allProtos.size;
+  document.getElementById('stat-related').textContent = allData.filter(d => d.protocol_vector?.includes(':DR.')).length.toLocaleString();
+  document.getElementById('stat-dependent').textContent = allData.filter(d => d.protocol_vector?.includes(':DP.') && !d.protocol_vector?.includes(':DR.')).length.toLocaleString();
   document.getElementById('stat-filtered').textContent = filteredData.length.toLocaleString();
 }
 
-function updateCharts() {
-  const charts = document.getElementById('charts');
-
-  // Protocol distribution
-  const protoCounts = {};
-  filteredData.forEach(d => protoCounts[d.protocol] = (protoCounts[d.protocol] || 0) + 1);
-  const maxProto = Math.max(...Object.values(protoCounts), 1);
-
-  // Relation distribution
-  const relCounts = { Related: 0, Dependent: 0, Unrelated: 0 };
-  filteredData.forEach(d => { if (relCounts.hasOwnProperty(d.predicted_relation)) relCounts[d.predicted_relation]++; });
-
-  // Origin distribution
-  const origCounts = { Implementation: 0, Logic: 0, Unknown: 0 };
-  filteredData.forEach(d => { if (origCounts.hasOwnProperty(d.predicted_origin)) origCounts[d.predicted_origin]++; });
-
-  const relColors = { Related: '#3fb950', Dependent: '#d29922', Unrelated: '#8b949e' };
-  const origColors = { Implementation: '#bc8cff', Logic: '#f85149', Unknown: '#8b949e' };
-  const protoColor = '#58a6ff';
-
-  charts.innerHTML = `
-    <div class="chart-card">
-      <h3>By Protocol</h3>
-      <div class="bar-chart">
-        ${Object.entries(protoCounts).sort((a,b) => b[1]-a[1]).map(([p, c]) => `
-          <div class="bar-row">
-            <span class="bar-label">${p}</span>
-            <div class="bar-track"><div class="bar-fill" style="width:${(c/maxProto*100)}%;background:${protoColor}"></div></div>
-            <span class="bar-count">${c.toLocaleString()}</span>
-          </div>
-        `).join('')}
-      </div>
-    </div>
-    <div class="chart-card">
-      <h3>By Relationship</h3>
-      <div class="bar-chart">
-        ${Object.entries(relCounts).map(([r, c]) => `
-          <div class="bar-row">
-            <span class="bar-label">${r}</span>
-            <div class="bar-track"><div class="bar-fill" style="width:${(c/Math.max(...Object.values(relCounts),1)*100)}%;background:${relColors[r]}"></div></div>
-            <span class="bar-count">${c.toLocaleString()}</span>
-          </div>
-        `).join('')}
-      </div>
-    </div>
-    <div class="chart-card">
-      <h3>By Origin</h3>
-      <div class="bar-chart">
-        ${Object.entries(origCounts).map(([o, c]) => `
-          <div class="bar-row">
-            <span class="bar-label">${o}</span>
-            <div class="bar-track"><div class="bar-fill" style="width:${(c/Math.max(...Object.values(origCounts),1)*100)}%;background:${origColors[o]}"></div></div>
-            <span class="bar-count">${c.toLocaleString()}</span>
-          </div>
-        `).join('')}
-      </div>
-    </div>
-  `;
-}
-
 function relationTag(rel) {
-  const cls = { Related: 'tag-related', Dependent: 'tag-dependent', Unrelated: 'tag-unrelated' }[rel] || 'tag-unknown';
+  const cls = { 'Directly Related': 'tag-related', 'Dependent': 'tag-dependent', Unrelated: 'tag-unrelated' }[rel] || 'tag-unknown';
   return `<span class="tag ${cls}">${rel}</span>`;
 }
 
@@ -726,27 +809,44 @@ function severityClass(sev) {
   return { CRITICAL: 'severity-critical', HIGH: 'severity-high', MEDIUM: 'severity-medium', LOW: 'severity-low' }[sev] || '';
 }
 
+function formatPV(pv) {
+  if (!pv) return '—';
+  // Parse PV:1.0/DNS:DR.IM&HTTP:DP.LG format
+  const match = pv.match(/^PV:[\d.]+\/(.+)$/);
+  if (!match) return pv;
+
+  const entries = match[1].split('&');
+  return entries.map(entry => {
+    const [proto, codes] = entry.split(':');
+    if (!codes) return `<span class="tag tag-protocol">${proto}</span>`;
+    const [rel, ori] = codes.split('.');
+    const relClass = rel === 'DR' ? 'tag-related' : rel === 'DP' ? 'tag-dependent' : 'tag-unknown';
+    const oriClass = ori === 'LG' ? 'tag-logic' : ori === 'IM' ? 'tag-implementation' : 'tag-unknown';
+    const relLabel = rel === 'DR' ? 'Direct' : rel === 'DP' ? 'Dependent' : rel;
+    const oriLabel = ori === 'LG' ? 'Logic' : ori === 'IM' ? 'Impl' : ori;
+    return `<span class="tag tag-protocol">${proto}</span><span class="tag ${relClass}">${relLabel}</span><span class="tag ${oriClass}">${oriLabel}</span>`;
+  }).join(' <span class="pv-op">&</span> ');
+}
+
 function renderTable() {
   const tbody = document.getElementById('table-body');
   const start = (currentPage - 1) * pageSize;
   const page = filteredData.slice(start, start + pageSize);
 
   if (page.length === 0) {
-    tbody.innerHTML = '<tr><td colspan="9" class="loading">No matching CVEs found.</td></tr>';
+    tbody.innerHTML = '<tr><td colspan="7" class="loading">No matching CVEs found.</td></tr>';
     return;
   }
 
   tbody.innerHTML = page.map((d, i) => `
     <tr onclick="showReasoning(${start + i})" style="cursor:pointer">
       <td class="cve-id"><a href="https://nvd.nist.gov/vuln/detail/${d.cve_id}" target="_blank" onclick="event.stopPropagation()">${d.cve_id}</a></td>
-      <td><span class="tag tag-protocol">${d.protocol}</span></td>
-      <td>${relationTag(d.predicted_relation)}</td>
-      <td>${originTag(d.predicted_origin)}</td>
+      <td class="pv-cell">${formatPV(d.protocol_vector)}</td>
       <td class="${severityClass(d.severity)}">${d.severity || '—'}</td>
       <td>${d.cvss_score != null ? d.cvss_score : '—'}</td>
-      <td>${d.vendor && d.vendor !== 'n/a' ? d.vendor : '—'}</td>
-      <td>${d.product && d.product !== 'n/a' ? d.product : '—'}</td>
-      <td class="desc-cell" title="${escapeHtml(d.description)}">${escapeHtml(d.description)}</td>
+      <td class="vendor-cell" title="${escapeHtml(d.vendor || '')}">${d.vendor && d.vendor !== 'n/a' ? d.vendor : '—'}</td>
+      <td class="product-cell" title="${escapeHtml(d.product || '')}">${d.product && d.product !== 'n/a' ? d.product : '—'}</td>
+      <td class="desc-cell" title="${escapeHtml(d.description || '')}">${escapeHtml(d.description || '') || '—'}</td>
     </tr>
   `).join('');
 }
@@ -761,19 +861,16 @@ function showReasoning(index) {
   const d = filteredData[index];
   document.getElementById('modal-cve-id').textContent = d.cve_id;
   document.getElementById('modal-meta').innerHTML = `
-    <strong>Protocol:</strong> ${d.protocol} &nbsp;|&nbsp;
-    <strong>Relation:</strong> ${relationTag(d.predicted_relation)} &nbsp;|&nbsp;
-    <strong>Origin:</strong> ${originTag(d.predicted_origin)} &nbsp;|&nbsp;
-    <strong>Severity:</strong> <span class="${severityClass(d.severity)}">${d.severity || 'N/A'}</span>
-    ${d.cvss_score != null ? `(${d.cvss_score})` : ''}
+    <strong>Protocol Vector:</strong> <code>${d.protocol_vector || 'N/A'}</code>
     <br>
+    <strong>Formatted:</strong> ${formatPV(d.protocol_vector)}
+    <br><br>
+    <strong>Severity:</strong> <span class="${severityClass(d.severity)}">${d.severity || 'N/A'}</span>
+    ${d.cvss_score != null ? `(${d.cvss_score})` : ''} &nbsp;|&nbsp;
     <strong>Vendor:</strong> ${d.vendor || 'N/A'} &nbsp;|&nbsp;
     <strong>Product:</strong> ${d.product || 'N/A'} &nbsp;|&nbsp;
     <strong>CWE:</strong> ${d.cwe_id || 'N/A'}
-    ${d.predicted_protocols && d.predicted_protocols.length > 0
-      ? `<br><strong>Detected Protocols:</strong> ${d.predicted_protocols.map(p => `<span class="tag tag-protocol">${p}</span>`).join(' ')}`
-      : ''}
-    <br><br><strong>Description:</strong><br>${escapeHtml(d.description)}
+    <br><br><strong>Description:</strong><br>${escapeHtml(d.description || 'N/A')}
   `;
   document.getElementById('modal-reasoning').innerHTML = d.reasoning
     ? `<strong>LLM Reasoning:</strong><br>${escapeHtml(d.reasoning)}`
@@ -814,12 +911,11 @@ function goPage(n) {
 }
 
 function resetFilters() {
-  document.getElementById('filter-protocol').value = '';
-  document.getElementById('filter-relation').value = '';
-  document.getElementById('filter-origin').value = '';
-  document.getElementById('filter-severity').value = '';
-  document.getElementById('filter-vendor').value = '';
+  selectedProtocols = [];
+  renderSelectedProtocols();
+  document.querySelectorAll('.pill.active').forEach(p => p.classList.remove('active'));
   document.getElementById('filter-search').value = '';
+  document.getElementById('protocol-search').value = '';
   currentPage = 1;
   applyFilters();
 }
