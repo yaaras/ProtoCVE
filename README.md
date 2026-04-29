@@ -209,33 +209,6 @@ uv run src/pass2_classify.py --input output/pass1/pass1_results.csv --model gpt-
 | IM | Implementation flaw |
 | LG | Logic (specification) flaw |
 
-## Dashboard
-
-Interactive web dashboard for exploring corpus classification results:
-
-**Live**: https://yaaras.github.io/ProtoCVE/
-
-The dashboard is served from `docs/` via GitHub Pages:
-- `docs/index.html` — Single-page app with filters and charts
-- `docs/classifications.json` — Classification results
-
-### Generate Dashboard Data
-
-After running the corpus pipeline, generate the dashboard JSON:
-
-```bash
-python scripts/generate_dashboard_json.py \
-    --pass1 output/pass1/pass1_results.csv \
-    --pass2 output/pass2/pass2_results.csv \
-    --input output/input/all_cves.csv \
-    --yearly --docs-dir docs
-```
-
-This generates:
-- `docs/classifications.json` — Full dataset for stats page
-- `docs/data/cves_YYYY.json` — Yearly files for explorer
-- `docs/index.json` — Year index for lazy loading
-
 ## Baselines
 
 The `baselines/` directory contains keyword-based methods for comparison:
