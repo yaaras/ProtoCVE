@@ -267,7 +267,6 @@
 <nav>
   <a href="index.html">CVE Explorer</a>
   <a href="stats.html" class="active">Statistics</a>
-  <a href="shodan.html">Shodan Experiment</a>
 </nav>
 
 <header>
@@ -343,14 +342,28 @@ const COLORS = [
 
 async function loadData() {
   try {
-    const [cveResp, kevResp] = await Promise.all([fetch('classifications.json'), fetch('kev.json')]);
-    data = await cveResp.json();
+    // Load index and KEV in parallel
+    const [indexResp, kevResp] = await Promise.all([fetch('index.json'), fetch('kev.json')]);
+    const index = await indexResp.json();
     const kevData = await kevResp.json();
     kevSet = new Set(kevData.vulnerabilities.map(v => v.cveID));
+
+    // Update header to show loading
+    document.getElementById('header-subtitle').textContent = 'Loading yearly data...';
+
+    // Load all yearly files
+    data = [];
+    for (const yearInfo of index.years) {
+      const resp = await fetch(yearInfo.file);
+      const yearData = await resp.json();
+      data = data.concat(yearData);
+      document.getElementById('header-subtitle').textContent = `Loading... ${data.length.toLocaleString()} CVEs`;
+    }
+
     renderStats();
   } catch (e) {
     console.error(e);
-    document.querySelector('.content').innerHTML = '<div class="loading">Failed to load data.</div>';
+    document.getElementById('header-subtitle').textContent = 'Failed to load data';
   }
 }
 

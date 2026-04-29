@@ -1,9 +1,28 @@
+# OS
 .DS_Store
+
+# Python
 __pycache__/
 *.pyc
 .venv/
 *.egg-info/
 .env
 
-# Large corpus output (regenerate with run_full_corpus.py)
+# ignore
+output/
 corpus/output/
+
+docs/classifications.json
+docs/classifications_full.json
+evaluation/output/
+experiments/
+cvelistV5/
+cv_results*.csv
+results.csv
+results.json
+nvd_classifications.json
+protocol_detector.py
+figures/
+paper/figures/*.png
+paper/figures/*.pdf
+paper/figures/*.html

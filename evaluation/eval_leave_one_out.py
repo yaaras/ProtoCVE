@@ -22,7 +22,7 @@ from llm_classifier import LLMClassifier
 from utils import log
 
 DATASET_PATH = Path(__file__).parent.parent / "data" / "cve_protocol_dataset_paper.csv"
-OUTPUT_DIR = Path(__file__).parent.parent / "output_eval_lopo"
+OUTPUT_DIR = Path(__file__).parent / "output"
 
 
 def load_annotated_dataset():
@@ -76,8 +76,8 @@ def main():
     dataset = [r for r in dataset if r["cve_id"] not in few_shot_cve_ids]
     log(f"Evaluation set: {len(dataset)} CVEs")
 
-    # Get protocols in eval set
-    eval_protocols = set(r["protocol"] for r in dataset)
+    # Get protocols in eval set (normalized to match pool)
+    eval_protocols = set(normalize_protocol(r["protocol"]) for r in dataset)
     log(f"Protocols in eval set: {eval_protocols}")
 
     # Only test protocols that have both examples AND test CVEs

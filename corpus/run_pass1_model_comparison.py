@@ -18,7 +18,7 @@ import numpy as np
 # Paths
 DATASET_PATH = Path(__file__).parent.parent.parent / "cve_protocol_dataset_paper.csv"
 PROMPTS_DIR = Path(__file__).parent.parent.parent / "prompts"
-OUTPUT_DIR = Path(__file__).parent.parent / "output_eval"
+OUTPUT_DIR = Path(__file__).parent.parent / "evaluation" / "output"
 FIG_OUTPUT = Path(__file__).parent.parent.parent / "paper" / "figures" / "fig_pass1_model_comparison.pdf"
 
 MODELS = ["gpt-4o-mini", "gpt-4o", "o3-mini"]

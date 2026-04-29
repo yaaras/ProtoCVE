@@ -1,50 +1,50 @@
 {
   "Related": [
     {
-      "CVE_ID": "CVE-2008-4609",
-      "Description": "The ARP implementation in multiple operating systems allows remote attackers to cause a denial of service via a flood of ARP requests, which causes the ARP table to fill up and prevents legitimate traffic from being forwarded.",
-      "ARP_Related": "Related",
-      "Origin": "Logic",
-      "Explanation": "This CVE is classified as 'Related' because it directly exploits the ARP protocol's table management mechanism. ARP table exhaustion through request flooding is a fundamental protocol-level issue — the ARP specification requires maintaining entries for each resolved address. The origin is 'Logic' because the vulnerability is inherent in ARP's design: the protocol has no built-in limit on table size or rate of entry creation."
-    },
-    {
-      "CVE_ID": "CVE-2004-0815",
-      "Description": "The ARP handler in multiple Linux kernel versions allows remote attackers to cause a denial of service (CPU consumption and kernel panic) via a large number of ARP requests with random source MAC addresses.",
+      "CVE_ID": "CVE-2002-0884",
+      "Description": "Multiple format string vulnerabilities in in.rarpd (ARP server) on Solaris, Caldera UnixWare and Open UNIX, and possibly other operating systems, allows remote attackers to execute arbitrary code via format strings that are not properly handled in the functions (1) syserr and (2) error.",
       "ARP_Related": "Related",
       "Origin": "Implementation",
-      "Explanation": "This CVE is classified as 'Related' because it involves the kernel's ARP request processing — a core ARP protocol operation. Random source MAC addresses in ARP requests cause excessive CPU usage and kernel panic. The origin is 'Implementation' because the kernel fails to implement proper rate limiting or garbage collection for ARP table entries."
+      "Explanation": "This CVE is classified as Related to ARP because it involves vulnerabilities in the in.rarpd service, which is responsible for Reverse ARP operations. The exploitation of format string vulnerabilities directly impacts the functionality of the ARP protocol by allowing remote code execution, thereby compromising the integrity of ARP communications. The origin label Implementation is appropriate as the vulnerabilities stem from flaws in the implementation of the ARP server software on specific operating systems."
+    },
+    {
+      "CVE_ID": "CVE-2007-4011",
+      "Description": "Cisco 4100 and 4400, Airespace 4000, and Catalyst 6500 and 3750 Wireless LAN Controller (WLC) software before 3.2 20070727, 4.0 before 20070727, and 4.1 before 4.1.180.0 allows remote attackers to cause a denial of service (traffic amplification or ARP storm) via a crafted unicast ARP request that (1) has a destination MAC address unknown to the Layer-2 infrastructure, aka CSCsj69233; or (2) occurs during Layer-3 roaming across IP subnets, aka CSCsj70841.",
+      "ARP_Related": "Related",
+      "Origin": "Implementation",
+      "Explanation": "This CVE is classified as Related to the ARP protocol because it specifically involves vulnerabilities that exploit ARP requests to create denial of service conditions, such as traffic amplification and ARP storms. The origin is marked as Implementation since the issue arises from the software's handling of ARP requests in the affected Cisco devices, indicating a flaw in the implementation of the protocol within those systems. The nature of the vulnerabilities directly ties to how ARP operates, making it relevant to the ARP protocol classification."
     }
   ],
   "Dependent": [
     {
-      "CVE_ID": "CVE-2003-0001",
-      "Description": "Multiple ethernet Network Interface Card (NIC) device drivers do not pad frames with null bytes, which allows remote attackers to obtain information from previous packets or kernel memory by using malformed packets, as demonstrated by Etherleak.",
+      "CVE_ID": "CVE-2008-5230",
+      "Description": "The Temporal Key Integrity Protocol (TKIP) implementation in unspecified Cisco products and other vendors' products, as used in WPA and WPA2 on Wi-Fi networks, has insufficient countermeasures against certain crafted and replayed packets, which makes it easier for remote attackers to decrypt packets from an access point (AP) to a client and spoof packets from an AP to a client, and conduct ARP poisoning attacks or other attacks, as demonstrated by tkiptun-ng.",
       "ARP_Related": "Dependent",
       "Origin": "Implementation",
-      "Explanation": "This CVE is classified as 'Dependent' because the Etherleak vulnerability affects Ethernet frame padding at the NIC driver level, which can leak data from ARP and other protocol frames. ARP packets are affected because they are typically shorter than the minimum Ethernet frame size and require padding, but the bug is in the NIC driver's frame padding logic, not in ARP. The origin is 'Implementation' because drivers fail to zero-fill padding bytes."
+      "Explanation": "CVE-2008-5230 is classified as Dependent because the vulnerability in the TKIP implementation affects the integrity of ARP packets, allowing for ARP poisoning attacks. The exploitation of this vulnerability relies on the underlying ARP protocol to manipulate network traffic between devices. The origin is labeled as Implementation since the issue arises from the specific way TKIP is implemented in various products, leading to insufficient protection against crafted packets."
     }
   ],
   "Unrelated": [
     {
-      "CVE_ID": "CVE-2025-30142",
-      "Description": "An issue was discovered on G-Net Dashcam BB GONX devices. Bypassing of Device Pairing can occur. It uses MAC address verification as the sole mechanism for recognizing paired devices, allowing attackers to bypass authentication. By capturing the MAC address of an already-paired device through ARP scanning or other means, an attacker can spoof the MAC address and connect to the dashcam without going through the normal pairing process.",
+      "CVE_ID": "CVE-2019-0033",
+      "Description": "A firewall bypass vulnerability in the proxy ARP service of Juniper Networks Junos OS allows an attacker to cause a high CPU condition leading to a Denial of Service (DoS). This issue affects only IPv4.",
       "ARP_Related": "Unrelated",
       "Origin": "Implementation",
-      "Explanation": "This CVE is classified as 'Unrelated' because ARP scanning is mentioned only as the reconnaissance technique for discovering MAC addresses. The actual vulnerability is in the dashcam's device pairing mechanism that relies solely on MAC address verification — a fundamentally weak authentication scheme. ARP functions correctly; it's just used as a tool for gathering the information needed to exploit the real bug. The origin is 'Implementation' because the vendor chose MAC-only authentication."
+      "Explanation": "CVE-2019-0033 is classified as Unrelated because the vulnerability does not exploit the ARP protocol directly; instead, it involves a misconfiguration in the proxy ARP service that leads to a denial of service. The origin label Implementation is appropriate as the issue arises from the specific implementation of the proxy ARP feature in Juniper Networks Junos OS, rather than a flaw in the ARP protocol itself. Thus, while ARP is involved in the context, the core issue is tied to the implementation details rather than the protocol's inherent characteristics."
     },
     {
-      "CVE_ID": "CVE-2023-44181",
-      "Description": "An Improperly Implemented Security Check for Standard vulnerability in storm control of Juniper Networks Junos OS QFX5k devices allows packets to be punted to ARP queue causing a L2 loop resulting in DDOS violations and DDOS syslog. This issue is triggered when Storm control is enabled and ICMPv6 packets are present on device.",
+      "CVE_ID": "CVE-2017-11194",
+      "Description": "Pulse Connect Secure 8.3R1 has Reflected XSS in adminservercacertdetails.cgi. In the admin panel, the certid parameter of adminservercacertdetails.cgi is reflected in the application response and is not properly sanitized, allowing an attacker to inject tags. An attacker could come up with clever payloads to make the system run commands such as ping, ping6, traceroute, nslookup, arp, etc.",
       "ARP_Related": "Unrelated",
       "Origin": "Implementation",
-      "Explanation": "This CVE is classified as 'Unrelated' because the ARP queue is mentioned only as an internal device mechanism where misclassified packets end up. The actual vulnerability is in the storm control implementation on QFX5k switches — ICMPv6 packets are incorrectly punted to the ARP queue, causing L2 loops. ARP is not the protocol being attacked; the ARP queue is an internal data structure misused due to a storm control bug. The origin is 'Implementation' because the packet classification error is a coding bug."
+      "Explanation": "This CVE does not pertain to the ARP protocol as it primarily involves a reflected XSS vulnerability in a web application, which is unrelated to ARP's functionality of mapping IP addresses to MAC addresses. The exploitation of this vulnerability does not leverage ARP in any way, as it focuses on web application security rather than network layer protocols. The origin label \"Implementation\" is appropriate since the issue arises from the specific implementation of the web application rather than a flaw in the ARP protocol itself."
     },
     {
-      "CVE_ID": "CVE-2022-27481",
-      "Description": "A vulnerability has been identified in SCALANCE W1788-1 M12 and SCALANCE W1788-2 M12 (All versions < V3.0.0). Affected devices do not properly handle resources of ARP requests. This could allow an attacker to cause a race condition that leads to a crash of the entire device.",
+      "CVE_ID": "CVE-2024-57974",
+      "Description": "In the Linux kernel, the following vulnerability has been resolved: udp: Deal with race between UDP socket address change and rehash. If a UDP socket changes its local address while it's receiving datagrams, as a result of connect(), there is a period during which a lookup operation might fail to find it.",
       "ARP_Related": "Unrelated",
       "Origin": "Implementation",
-      "Explanation": "This CVE could be confused as ARP-related because ARP requests trigger the crash. However, it is 'Unrelated' because the vulnerability is a race condition in the SCALANCE Wi-Fi device's resource management code. ARP requests are merely the trigger that exposes a firmware concurrency bug — any high-volume network traffic could potentially trigger the same race condition. The bug is in device firmware resource handling, not in how ARP is processed. The origin is 'Implementation' because race conditions are concurrency coding errors."
+      "Explanation": "This CVE pertains to a vulnerability in the UDP protocol, which is not directly related to ARP. The issue arises from a race condition in the handling of UDP socket addresses, indicating that it does not impact the ARP protocol's functionality or security. The origin label of Implementation is appropriate as the vulnerability is rooted in the Linux kernel's implementation of UDP, rather than a flaw in the ARP protocol itself."
     }
   ]
 }

@@ -39,7 +39,7 @@ from utils import log
 
 # Paths
 CVELIST_DIR = Path(__file__).parent.parent.parent / "cvelistV5" / "cves"
-OUTPUT_DIR = Path(__file__).parent.parent / "output_full_corpus"
+OUTPUT_DIR = Path(__file__).parent.parent / "output"
 INPUT_DIR = OUTPUT_DIR / "input"
 PASS1_DIR = OUTPUT_DIR / "pass1"
 PASS2_DIR = OUTPUT_DIR / "pass2"
@@ -157,15 +157,19 @@ def save_input_csv(cves: list[dict], path: Path):
     log(f"Saved {len(cves)} CVEs to {path}")
 
 
-def load_checkpoint(path: Path) -> dict:
-    """Load existing checkpoint as {cve_id: row}."""
+def load_checkpoint(path: Path, key_field: str = "cve_id") -> dict:
+    """Load existing checkpoint as {key: row}."""
     if not path.exists():
         return {}
     results = {}
     with open(path, encoding="utf-8") as f:
         reader = csv.DictReader(f)
         for row in reader:
-            results[row["cve_id"]] = row
+            if key_field == "cve_id|protocol":
+                key = f"{row['cve_id']}|{row['protocol']}"
+            else:
+                key = row[key_field]
+            results[key] = row
     return results
 
 
@@ -295,15 +299,11 @@ def run_pass2(cves: list[dict], pass1_results: list[dict], checkpoint_path: Path
 
     log(f"CVEs with protocols: {len(protocol_cves)}")
 
-    existing = load_checkpoint(checkpoint_path)
+    existing = load_checkpoint(checkpoint_path, key_field="cve_id|protocol")
     log(f"Checkpoint: {len(existing)} already processed")
 
-    # Filter to unprocessed (key by cve_id + protocol)
-    def make_key(cve_id, proto):
-        return f"{cve_id}|{proto}"
-
-    existing_keys = {make_key(r["cve_id"], r["protocol"]) for r in existing.values()}
-    to_process = [c for c in protocol_cves if make_key(c["cve_id"], c["protocol"]) not in existing_keys]
+    # Filter to unprocessed
+    to_process = [c for c in protocol_cves if f"{c['cve_id']}|{c['protocol']}" not in existing]
     log(f"Remaining: {len(to_process)} CVE-protocol pairs")
 
     if not to_process:

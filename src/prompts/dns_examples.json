@@ -29,13 +29,6 @@
       "Explanation": "This CVE is classified as 'Related' because it exploits an inherent characteristic of the DNS protocol. By sending small, spoofed UDP DNS queries, attackers can trigger significantly larger DNS responses to be sent to the victim (amplification). This reflects a known design weakness in UDP-based DNS, whereby the protocol can be used as a vector for traffic amplification attacks. The origin is 'Logic' because the amplification is inherent in the DNS protocol's design \u2014 small queries legitimately produce large responses, and UDP's lack of handshake allows source address spoofing."
     },
     {
-      "CVE_ID": "CVE-2002-0400",
-      "Description": "ISC BIND 9 before 9.2.1 allows remote attackers to cause a denial of service (shutdown) via a malformed DNS packet that triggers an error condition that is not properly handled when the rdataset parameter to the dns_message_findtype() function in message.c is not NULL, aka DoS_findtype.",
-      "DNS_Related": "Related",
-      "Origin": "Implementation",
-      "Explanation": "This CVE is classified as 'Related' because it involves a denial-of-service vulnerability in ISC BIND 9's DNS packet processing. The flaw arises from BIND's handling of malformed DNS packets in the dns_message_findtype() function, causing an unhandled error condition and leading to a server shutdown. Since the vulnerability is in the core DNS message parsing code, it directly affects DNS protocol operation. The origin is 'Implementation' because the unhandled error condition is a coding error in BIND, not a flaw in the DNS specification."
-    },
-    {
       "CVE_ID": "CVE-2013-5661",
       "Description": "Cache Poisoning issue exists in DNS Response Rate Limiting.",
       "DNS_Related": "Related",
@@ -71,20 +64,21 @@
       "Explanation": "This CVE is classified as 'Dependent' because the vulnerability involves Apache HTTP Server's reliance on DNS reverse lookups for logging. Attackers exploit crafted DNS responses to inject arbitrary text (e.g., XSS sequences) into the logs. The core issue lies in Apache's handling and sanitization of DNS data rather than a flaw in the DNS protocol itself. The origin is 'Implementation' because the failure to sanitize DNS lookup results before writing to logs is a coding error."
     },
     {
-      "CVE_ID": "CVE-1999-0011",
-      "Description": "Denial of Service vulnerabilities in BIND 4.9 and BIND 8 Releases via CNAME record and zone transfer.",
-      "Origin": "",
-      "Explanation": "This CVE is Related to DNS."
+      "CVE_ID": "CVE-1999-0837",
+      "Description": "Denial of service in BIND by improperly closing TCP sessions via so_linger.",
+      "DNS_Related": "Related",
+      "Origin": "Implementation",
+      "Explanation": "This CVE is classified as 'Related' because it addresses a Denial of Service vulnerability in BIND, a widely used DNS server implementation. The issue arises from the improper handling of TCP sessions, specifically the misuse of the so_linger option, which can lead to resource exhaustion. The origin is 'Implementation' because the flaw lies within the BIND software's handling of TCP connections, directly impacting the DNS protocol's ability to manage session states effectively."
+    },
+    {
+      "CVE_ID": "CVE-2021-34494",
+      "Description": "Windows DNS Server Remote Code Execution Vulnerability This CVE ID is unique from CVE-2021-33746, CVE-2021-33754, CVE-2021-33780, CVE-2021-34525.",
+      "DNS_Related": "Related",
+      "Origin": "Implementation",
+      "Explanation": "This CVE is classified as 'Related' because it pertains to a remote code execution vulnerability in the Windows DNS Server, which is a critical component of the DNS protocol. The flaw allows attackers to exploit the server's implementation, potentially leading to unauthorized code execution. The origin is 'Implementation' since the vulnerability arises from the way the Windows DNS Server processes requests, indicating a failure in adhering to secure coding practices within the DNS protocol's implementation."
     }
   ],
   "Dependent": [
-    {
-      "CVE_ID": "CVE-1999-1222",
-      "Description": "A denial-of-service vulnerability occurs in the Netbt.sys driver in Windows NT 4.0 when processing DNS responses with an IP address of 0.0.0.0.",
-      "DNS_Related": "Dependent",
-      "Origin": "Implementation",
-      "Explanation": "This CVE is classified as 'Dependent' because it involves the Netbt.sys driver in Windows NT 4.0, which relies on DNS for host name lookups. The vulnerability occurs when a remote malicious DNS server returns an IP address of 0.0.0.0, leading to a denial of service (crash). While the issue exploits DNS responses, the flaw is not within the DNS protocol itself but rather in how the Netbt.sys driver processes those responses. The origin is 'Implementation' because the crash on a specific IP address value is a coding error in the driver."
-    },
     {
       "CVE_ID": "CVE-2019-5464",
       "Description": "A flaw in GitLab's DNS rebinding protection mechanism allows attackers to bypass restrictions and perform Server-Side Request Forgery (SSRF).",
@@ -100,13 +94,6 @@
       "Explanation": "This CVE is classified as 'Dependent' because it involves a DNS rebinding attack exploiting GUPnP's UPnP services. While DNS is a key part of the attack vector, the core flaw lies in how GUPnP services are accessible through improperly restricted requests (i.e., no robust checks against DNS-rebound hosts). The vulnerability is not a direct flaw in the DNS protocol, but rather a misuse of it leading to unauthorized actions on the local network. The origin is 'Implementation' because the missing Host header validation is a coding oversight."
     },
     {
-      "CVE_ID": "CVE-2002-0163",
-      "Description": "Heap-based buffer overflow in Squid before 2.4 STABLE4, and Squid 2.5 and 2.6 until March 12, 2002 distributions, allows remote attackers to cause a denial of service, and possibly execute arbitrary code, via compressed DNS responses.",
-      "DNS_Related": "Dependent",
-      "Origin": "Implementation",
-      "Explanation": "This CVE is classified as 'Dependent' because the vulnerability is in Squid, a caching proxy that relies on DNS for name resolution. The issue arises due to a heap-based buffer overflow when handling compressed DNS responses, leading to potential denial of service or remote code execution. Although DNS responses serve as the attack vector, the core flaw lies in Squid's implementation of DNS resolution rather than a weakness in the DNS protocol itself. The origin is 'Implementation' because heap-based buffer overflows are coding errors."
-    },
-    {
       "CVE_ID": "CVE-2021-33195",
       "Description": "Go before 1.15.13 and 1.16.x before 1.16.5 has functions for DNS lookups that do not validate replies from DNS servers, and thus a return value may contain an unsafe injection (e.g., XSS) that does not comply with the DNS protocol.",
       "DNS_Related": "Dependent",
@@ -119,30 +106,23 @@
       "DNS_Related": "Related",
       "Origin": "Implementation",
       "Explanation": "This CVE is classified as 'Related' because it involves Knot Resolver's handling of NSEC3 records \u2014 an integral part of DNSSEC. The assertion failure is triggered by a specific DNSSEC scenario (an excessive NSEC3 iteration count for a wildcard proof), indicating a flaw in how the resolver implements DNS protocol security features. The origin is 'Implementation' because the DNSSEC specification allows high iteration counts \u2014 the bug is the resolver's failure to handle this edge case gracefully."
+    },
+    {
+      "CVE_ID": "CVE-2021-36968",
+      "Description": "Windows DNS Elevation of Privilege Vulnerability",
+      "DNS_Related": "Dependent",
+      "Origin": "Implementation",
+      "Explanation": "This CVE is classified as 'Dependent' because it pertains to an elevation of privilege vulnerability within the Windows DNS service. The issue arises from the implementation of the DNS server in Windows, which allows attackers to exploit certain conditions to gain higher privileges. While DNS is involved, the vulnerability does not stem from the protocol itself but rather from the specific coding and configuration in the Windows environment. The origin is 'Implementation' because the flaw is rooted in the way the Windows DNS service is designed and executed."
+    },
+    {
+      "CVE_ID": "CVE-2021-39894",
+      "Description": "In all versions of GitLab CE/EE since version 8.0, a DNS rebinding vulnerability exists in Fogbugz importer which may be used by attackers to exploit Server Side Request Forgery attacks.",
+      "DNS_Related": "Dependent",
+      "Origin": "Implementation",
+      "Explanation": "This CVE is classified as 'Dependent' because it involves a DNS rebinding vulnerability within the Fogbugz importer of GitLab CE/EE. The issue arises from the implementation's failure to properly validate DNS responses, allowing attackers to leverage this weakness for Server-Side Request Forgery (SSRF) attacks. While DNS rebinding is central to the exploitation, the flaw is not in the DNS protocol itself but in the way GitLab handles incoming requests. The origin is 'Implementation' due to the coding error in the request handling logic that fails to mitigate the risk of such attacks."
     }
   ],
   "Unrelated": [
-    {
-      "CVE_ID": "CVE-2001-1125",
-      "Description": "Symantec LiveUpdate before 1.6 does not use cryptography to ensure the integrity of downloaded files, which allows remote attackers to execute arbitrary code via DNS spoofing of the update.symantec.com site.",
-      "DNS_Related": "Unrelated",
-      "Origin": "Implementation",
-      "Explanation": "This CVE is classified as 'Unrelated' because the core issue lies in Symantec LiveUpdate's failure to use cryptographic verification for the integrity of downloaded files. Although the attack leverages DNS spoofing to redirect requests, the vulnerability does not stem from the DNS protocol or its implementation. Instead, it is a problem with how LiveUpdate handles file verification, making it unrelated to the DNS protocol itself. The origin is 'Implementation' because the missing integrity verification is a coding/design error in LiveUpdate."
-    },
-    {
-      "CVE_ID": "CVE-2002-0702",
-      "Description": "Format string vulnerabilities in the logging routines for dynamic DNS code in ISC DHCP daemon (DHCPD) 3 to 3.0.1rc8, with the NSUPDATE option enabled, allow remote malicious DNS servers to execute arbitrary code via format strings in a DNS server response.",
-      "DNS_Related": "Unrelated",
-      "Origin": "Implementation",
-      "Explanation": "This CVE is classified as 'Unrelated' because the core issue lies in the logging routines of the ISC DHCP daemon (DHCPD) when handling dynamic DNS responses with the NSUPDATE option enabled. The vulnerability stems from improper handling of format strings in the logging code, which can be exploited by malicious DNS server responses. While DNS responses are part of the attack vector, the flaw is a format string vulnerability in DHCPD's logging \u2014 a coding error unrelated to the DNS protocol or its implementation. The origin is 'Implementation' because format string vulnerabilities are classic coding errors."
-    },
-    {
-      "CVE_ID": "CVE-2021-34207",
-      "Description": "Cross-site scripting in ddns.htm in TOTOLINK A3002R version V1.1.1-B20200824 (Important Update, new UI) allows attackers to execute arbitrary JavaScript by modifying the \"Domain Name\" field, \"Server Address\" field, \"User Name/Email\", or \"Password/Key\" field.",
-      "DNS_Related": "Unrelated",
-      "Origin": "Implementation",
-      "Explanation": "This CVE is classified as 'Unrelated' to the DNS protocol. Although the issue occurs on a 'ddns.htm' page within TOTOLINK's router interface, the underlying problem is improper input sanitization leading to XSS (cross-site scripting), not a flaw in DNS resolution or protocol logic. The mention of DDNS (Dynamic DNS) merely identifies the configuration page, but the vulnerability arises from how user input is handled on the web interface, making it unrelated to DNS protocol functionality. The origin is 'Implementation' because the missing input sanitization is a coding error in the web interface."
-    },
     {
       "CVE_ID": "CVE-2015-8960",
       "Description": "The TLS protocol 1.2 and earlier supports the rsa_fixed_dh, dss_fixed_dh, rsa_fixed_ecdh, and ecdsa_fixed_ecdh values for ClientCertificateType but does not directly document the ability to compute the master secret in certain situations, which makes it easier for man-in-the-middle attackers to spoof TLS servers by leveraging knowledge of the secret key for an arbitrary installed client X.509 certificate, aka the Key Compromise Impersonation (KCI) issue.",
@@ -156,6 +136,27 @@
       "DNS_Related": "Unrelated",
       "Origin": "Implementation",
       "Explanation": "This CVE is classified as 'Unrelated' to DNS because it pertains to X.509 certificate validation within the SSL/TLS framework. The flaw involves incorrect domain-name comparisons in certificates, enabling attackers to spoof SSL servers with similarly named domains (e.g., 'www.example.con' vs. 'www.example.com'). Since this issue arises from certificate handling rather than DNS protocol implementation, it is unrelated to DNS. The origin is 'Implementation' because the incorrect string comparison is a coding error in Apple's libsecurity."
+    },
+    {
+      "CVE_ID": "CVE-2022-28321",
+      "Description": "The Linux-PAM package before 1.5.2-6.1 for openSUSE Tumbleweed allows authentication bypass for SSH logins. The pam_access.so module doesn't correctly restrict login if a user tries to connect from an IP address that is not resolvable via DNS. In such conditions, a user with denied access to a machine can still get access.",
+      "DNS_Related": "Unrelated",
+      "Origin": "Implementation",
+      "Explanation": "This CVE is classified as 'Unrelated' to DNS because it involves an authentication bypass vulnerability in the Linux-PAM package, specifically related to SSH logins, rather than any DNS protocol functionality. The issue arises from the pam_access.so module's failure to restrict login access based on IP address resolution, which is independent of DNS operations. The origin is 'Implementation' since the flaw stems from the coding logic within the PAM module, not from any DNS-related processes."
+    },
+    {
+      "CVE_ID": "CVE-2025-31117",
+      "Description": "OpenEMR is a free and open source electronic health records and medical practice management application. An Out-of-Band Server-Side Request Forgery (OOB SSRF) vulnerability was identified in OpenEMR, allowing an attacker to force the server to make unauthorized requests to external or internal resources. This attack does not return a direct response but can be exploited through DNS or HTTP interactions to exfiltrate data.",
+      "DNS_Related": "Unrelated",
+      "Origin": "Implementation",
+      "Explanation": "This CVE is classified as 'Unrelated' to DNS because it involves an Out-of-Band Server-Side Request Forgery (OOB SSRF) vulnerability in OpenEMR, which allows unauthorized requests to be made by the server. While the attack may utilize DNS or HTTP interactions for data exfiltration, the core issue does not stem from the DNS protocol itself but rather from the application's handling of requests. The origin is 'Implementation' as the vulnerability arises from the way OpenEMR processes and validates server requests, indicating a flaw in the application's code rather than in the DNS protocol."
+    },
+    {
+      "CVE_ID": "CVE-2024-6119",
+      "Description": "Issue summary: Applications performing certificate name checks (e.g. TLS clients checking server certificates) may attempt to read an invalid memory address resulting in abnormal termination of the application process. Applications performing certificate name checks (e.g. TLS clients checking server certificates) may attempt to read an invalid memory address when comparing the expected name with an otherName subject alternative name of an X.509 certificate.",
+      "DNS_Related": "Unrelated",
+      "Origin": "Logic",
+      "Explanation": "This CVE is classified as 'Unrelated' to DNS because it addresses a vulnerability in the handling of X.509 certificate name checks within applications using TLS, rather than any aspect of the DNS protocol itself. The issue arises from the application's attempt to read an invalid memory address during the certificate validation process, which is a problem specific to the implementation of certificate handling rather than DNS resolution or functionality. The origin is 'Logic' because the flaw is rooted in the logical handling of certificate names in the application, not in the DNS protocol or its implementation."
     }
   ]
 }

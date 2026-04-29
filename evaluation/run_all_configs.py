@@ -16,7 +16,7 @@ from concurrent.futures import ThreadPoolExecutor, as_completed
 import argparse
 
 DATASET_PATH = Path(__file__).parent.parent / "data" / "cve_protocol_dataset_paper.csv"
-OUTPUT_DIR = Path(__file__).parent.parent / "output_all_configs"
+OUTPUT_DIR = Path(__file__).parent / "output"
 
 
 def log(msg):

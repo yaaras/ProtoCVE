@@ -149,18 +149,22 @@ uv run evaluation/eval_4proto_generalization.py
 
 ### Run on Full Corpus
 
+The corpus pipeline uses `3-shot-cot-cpe-diff` (cross-protocol examples) for better generalization across diverse protocols.
+
 ```bash
 cd ProtoCVE
 
-# Requires cvelistV5 clone
-uv run corpus/run_full_corpus.py --cve-path /path/to/cvelistV5 --model gpt-4o-mini
+# Run full corpus (requires cvelistV5 clone)
+PYTHONPATH=src:. python corpus/run_full_corpus.py
 
 # With worker parallelism
-uv run corpus/run_full_corpus.py --cve-path /path/to/cvelistV5 --workers 10
+PYTHONPATH=src:. python corpus/run_full_corpus.py --workers 10
 
 # Limit for testing
-uv run corpus/run_full_corpus.py --cve-path /path/to/cvelistV5 --limit 1000
+PYTHONPATH=src:. python corpus/run_full_corpus.py --limit 1000
 ```
+
+Output is saved to `output/` with checkpointing for resume capability.
 
 ### Run Individual Passes
 
@@ -169,7 +173,7 @@ uv run corpus/run_full_corpus.py --cve-path /path/to/cvelistV5 --limit 1000
 uv run src/pass1_detect.py --input data/cve_protocol_dataset_paper.csv --model gpt-4o-mini
 
 # Pass 2: Classification only (requires Pass 1 output)
-uv run src/pass2_classify.py --input output/pass1_results.csv --model gpt-4o-mini
+uv run src/pass2_classify.py --input output/pass1/pass1_results.csv --model gpt-4o-mini
 ```
 
 ## Output Format
@@ -209,7 +213,7 @@ uv run src/pass2_classify.py --input output/pass1_results.csv --model gpt-4o-min
 
 Interactive web dashboard for exploring corpus classification results:
 
-**Live**: https://yaaras.github.io/cvep/
+**Live**: https://yaaras.github.io/ProtoCVE/
 
 The dashboard is served from `docs/` via GitHub Pages:
 - `docs/index.html` — Single-page app with filters and charts
@@ -221,10 +225,16 @@ After running the corpus pipeline, generate the dashboard JSON:
 
 ```bash
 python scripts/generate_dashboard_json.py \
-    --pass1 output/pass1_results.csv \
-    --pass2 output/pass2_results.csv \
-    --output docs/classifications.json
+    --pass1 output/pass1/pass1_results.csv \
+    --pass2 output/pass2/pass2_results.csv \
+    --input output/input/all_cves.csv \
+    --yearly --docs-dir docs
 ```
+
+This generates:
+- `docs/classifications.json` — Full dataset for stats page
+- `docs/data/cves_YYYY.json` — Yearly files for explorer
+- `docs/index.json` — Year index for lazy loading
 
 ## Baselines
 

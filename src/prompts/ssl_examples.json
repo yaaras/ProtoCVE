@@ -1,41 +1,41 @@
 {
   "Related": [
     {
-      "CVE_ID": "CVE-2014-0160",
-      "Description": "The TLS and DTLS implementations in OpenSSL 1.0.1 before 1.0.1g do not properly handle Heartbeat Extension packets, which allows remote attackers to obtain sensitive information from process memory via crafted packets that trigger a buffer over-read, as demonstrated by reading private keys, aka the Heartbleed bug.",
-      "SSL_Related": "Related",
-      "Origin": "Implementation",
-      "Explanation": "This CVE is classified as 'Related' because the Heartbleed vulnerability is directly in the TLS/DTLS Heartbeat Extension processing — a core SSL/TLS protocol mechanism. The buffer over-read allows extraction of private keys and session data from server memory. The origin is 'Implementation' because the specification correctly defines heartbeat messages; the bug is in OpenSSL's failure to validate the payload length before copying memory."
-    },
-    {
-      "CVE_ID": "CVE-2014-3566",
-      "Description": "The SSL protocol 3.0, as used in OpenSSL through 1.0.1i and other products, uses nondeterministic CBC padding, which makes it easier for man-in-the-middle attackers to obtain cleartext data via a padding-oracle attack, aka the POODLE attack.",
+      "CVE_ID": "CVE-2015-0535",
+      "Description": "EMC RSA BSAFE Micro Edition Suite (MES) 4.0.x before 4.0.8 and 4.1.x before 4.1.3 and RSA BSAFE SSL-C 2.8.9 and earlier do not properly restrict TLS state transitions, which makes it easier for remote attackers to conduct cipher-downgrade attacks to EXPORT_RSA ciphers via crafted TLS traffic, related to the \"FREAK\" issue, a similar issue to CVE-2015-0204.",
       "SSL_Related": "Related",
       "Origin": "Logic",
-      "Explanation": "This CVE is classified as 'Related' because POODLE is a fundamental flaw in the SSL 3.0 protocol specification itself. The nondeterministic CBC padding in SSL 3.0 creates a padding oracle that allows plaintext recovery. The origin is 'Logic' because the vulnerability is in the protocol's design — SSL 3.0's padding scheme was inherently insecure by specification, not due to any particular implementation error."
+      "Explanation": "CVE-2015-0535 is classified as Related under the SSL protocol because it involves vulnerabilities in the TLS state transitions that can lead to cipher-downgrade attacks, which are directly associated with SSL/TLS security mechanisms. The origin label Logic fits as the issue stems from improper handling of state transitions within the protocol's logic, allowing attackers to exploit this flaw to force the use of weaker ciphers, similar to the FREAK vulnerability. This demonstrates a logical flaw in the implementation of the protocol that can be exploited by remote attackers."
     },
     {
-      "CVE_ID": "CVE-2015-0204",
-      "Description": "The ssl3_get_key_exchange function in s3_clnt.c in OpenSSL before 0.9.8zd, 1.0.0 before 1.0.0p, and 1.0.1 before 1.0.1k allows remote SSL servers to conduct RSA-to-EXPORT_RSA downgrade attacks and facilitate brute-force decryption by offering a weak ephemeral RSA key in a noncompliant role, related to the FREAK issue.",
+      "CVE_ID": "CVE-2018-16869",
+      "Description": "A Bleichenbacher type side-channel based padding oracle attack was found in the way nettle handles endian conversion of RSA decrypted PKCS#1 v1.5 data. An attacker who is able to run a process on the same physical core as the victim process, could use this flaw extract plaintext or in some cases downgrade any TLS connections to a vulnerable server.",
       "SSL_Related": "Related",
       "Origin": "Implementation",
-      "Explanation": "This CVE is classified as 'Related' because FREAK exploits the SSL/TLS key exchange mechanism by downgrading to export-grade RSA keys. The vulnerability is in how the client accepts weak ephemeral RSA keys during the SSL handshake. The origin is 'Implementation' because the TLS specification does not require accepting export-grade keys in non-export cipher suites — the client incorrectly allows the downgrade."
+      "Explanation": "CVE-2018-16869 is classified as Related to SSL because it exploits a vulnerability in the handling of RSA decrypted data, which is integral to SSL/TLS protocols. The attack leverages a side-channel to extract plaintext, directly impacting the security of SSL connections. The Origin label Implementation is appropriate as the flaw arises from the specific way the nettle library processes data, indicating a weakness in the implementation of cryptographic functions rather than a flaw in the SSL protocol itself."
+    },
+    {
+      "CVE_ID": "CVE-2014-3570",
+      "Description": "The BN_sqr implementation in OpenSSL before 0.9.8zd, 1.0.0 before 1.0.0p, and 1.0.1 before 1.0.1k does not properly calculate the square of a BIGNUM value, which might make it easier for remote attackers to defeat cryptographic protection mechanisms via unspecified vectors, related to crypto/bn/asm/mips.pl, crypto/bn/asm/x86_64-gcc.c, and crypto/bn/bn_asm.c.",
+      "SSL_Related": "Related",
+      "Origin": "Implementation",
+      "Explanation": "This CVE is classified as related to the SSL protocol because it involves a vulnerability in the OpenSSL library, which is widely used to implement SSL/TLS protocols for secure communications. The flaw in the BN_sqr function can compromise the integrity of cryptographic operations, potentially allowing attackers to exploit the weakness in SSL implementations that rely on OpenSSL for secure data transmission. The origin label of implementation is appropriate as the issue arises from the specific code implementation within the OpenSSL library, affecting its cryptographic functionality."
     }
   ],
   "Dependent": [
     {
-      "CVE_ID": "CVE-2009-3555",
-      "Description": "The TLS protocol, and the SSL protocol 3.0 and possibly earlier, as used in Microsoft Internet Information Services (IIS) 7.0, mod_ssl in the Apache HTTP Server 2.2.14 and earlier, OpenSSL before 0.9.8l, GnuTLS 2.8.5 and earlier, and other products, does not properly associate renegotiation handshakes with an existing connection, which allows man-in-the-middle attackers to insert data into HTTPS sessions.",
+      "CVE_ID": "CVE-2012-0732",
+      "Description": "The Enterprise Console client in IBM Rational AppScan Enterprise 5.x and 8.x before 8.5.0.1 does not verify X.509 certificates from SSL servers, which allows man-in-the-middle attackers to spoof servers and obtain sensitive information via a crafted certificate.",
       "SSL_Related": "Dependent",
-      "Origin": "Logic",
-      "Explanation": "This CVE is classified as 'Dependent' because while the vulnerability involves TLS renegotiation, the actual attack targets HTTPS sessions by inserting data at the application layer. The TLS renegotiation mechanism works as specified — the problem is that HTTP applications cannot distinguish pre-renegotiation from post-renegotiation data. The origin is 'Logic' because the protocol's renegotiation design inherently lacked binding between handshake phases."
+      "Origin": "Implementation",
+      "Explanation": "CVE-2012-0732 is classified as Dependent because the vulnerability arises from the client\u2019s failure to properly verify SSL server certificates, which is a critical aspect of the SSL protocol. This lack of verification directly impacts the security of the SSL implementation, allowing attackers to exploit the weakness through man-in-the-middle attacks. The origin is labeled as Implementation since the issue stems from the specific way the IBM Rational AppScan Enterprise client handles SSL certificate validation, rather than a flaw in the SSL protocol itself."
     },
     {
-      "CVE_ID": "CVE-2016-0800",
-      "Description": "The SSLv2 protocol, as used in OpenSSL before 1.0.1s and 1.0.2 before 1.0.2g and other products, requires a server to send a ServerVerify message before establishing that a client possesses certain plaintext RSA data, which allows remote attackers to decrypt TLS ciphertext data by leveraging a Bleichenbacher RSA padding oracle, aka a DROWN attack.",
+      "CVE_ID": "CVE-2014-5652",
+      "Description": "The Kicksend Photo Prints (aka com.kicksend.android.print) application 1.0.7 for Android does not verify X.509 certificates from SSL servers, which allows man-in-the-middle attackers to spoof servers and obtain sensitive information via a crafted certificate.",
       "SSL_Related": "Dependent",
-      "Origin": "Logic",
-      "Explanation": "This CVE is classified as 'Dependent' because DROWN uses SSLv2 as a cross-protocol oracle to attack TLS connections. The vulnerability depends on the server supporting SSLv2, but the actual impact is on TLS session decryption. The origin is 'Logic' because the attack exploits a protocol-level design property — SSLv2's ServerVerify timing relative to RSA key verification creates an inherent oracle."
+      "Origin": "Implementation",
+      "Explanation": "This CVE is classified as Dependent because it relies on the SSL protocol for secure communication, and the vulnerability arises from the application's failure to properly validate X.509 certificates. The origin is labeled as Implementation since the issue stems from the way the Kicksend application implements SSL certificate verification, leading to potential exploitation by attackers. The lack of proper certificate validation directly impacts the security of SSL connections, making this a critical implementation flaw."
     }
   ],
   "Unrelated": [
@@ -44,14 +44,14 @@
       "Description": "The Secure flag is not set in the SSL Cookie of Kiwi Syslog Server 9.7.2 and previous versions. The Secure attribute tells the browser to only send the cookie if the request is being sent over a secure channel such as HTTPS.",
       "SSL_Related": "Unrelated",
       "Origin": "Implementation",
-      "Explanation": "This CVE is classified as 'Unrelated' because despite containing 'SSL Cookie' in its description, the vulnerability is about a missing HTTP cookie attribute (the Secure flag). The Secure flag is an HTTP cookie property that controls whether the cookie is sent over HTTPS — it has nothing to do with the SSL/TLS protocol itself. The term 'SSL Cookie' is a colloquial misnomer. The origin is 'Implementation' because the developer failed to set the Secure flag on the cookie."
+      "Explanation": "This CVE is classified as 'Unrelated' because despite containing 'SSL Cookie' in its description, the vulnerability is about a missing HTTP cookie attribute (the Secure flag). The Secure flag is an HTTP cookie property that controls whether the cookie is sent over HTTPS \u2014 it has nothing to do with the SSL/TLS protocol itself. The term 'SSL Cookie' is a colloquial misnomer. The origin is 'Implementation' because the developer failed to set the Secure flag on the cookie."
     },
     {
       "CVE_ID": "CVE-2023-23130",
       "Description": "Connectwise Automate 2022.11 is vulnerable to Cleartext authentication. Authentication is being done via HTTP (cleartext) with SSL disabled.",
       "SSL_Related": "Unrelated",
       "Origin": "Implementation",
-      "Explanation": "This CVE is classified as 'Unrelated' because SSL is mentioned only to note its absence — 'SSL disabled' means the application is using HTTP instead of HTTPS. The vulnerability is cleartext credential transmission over HTTP, which is a web application configuration issue. The SSL/TLS protocol itself has no flaw; it simply isn't being used. The origin is 'Implementation' because the vendor shipped the product with SSL disabled by default."
+      "Explanation": "This CVE is classified as 'Unrelated' because SSL is mentioned only to note its absence \u2014 'SSL disabled' means the application is using HTTP instead of HTTPS. The vulnerability is cleartext credential transmission over HTTP, which is a web application configuration issue. The SSL/TLS protocol itself has no flaw; it simply isn't being used. The origin is 'Implementation' because the vendor shipped the product with SSL disabled by default."
     },
     {
       "CVE_ID": "CVE-2019-6143",

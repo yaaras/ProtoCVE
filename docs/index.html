@@ -513,11 +513,11 @@
   </style>
 </head>
 <body>
+<script src="protocols.js"></script>
 
 <nav>
   <a href="index.html" class="active">CVE Explorer</a>
   <a href="stats.html">Statistics</a>
-  <a href="shodan.html">Shodan Experiment</a>
 </nav>
 
 <header>
@@ -534,6 +534,15 @@
 </div>
 
 <div class="filters">
+  <div class="filter-group">
+    <label>Year Range</label>
+    <div style="display:flex;gap:0.5rem;align-items:center;">
+      <select id="year-start"></select>
+      <span style="color:var(--text-muted)">to</span>
+      <select id="year-end"></select>
+      <button class="reset-btn" onclick="loadYearRange()" style="padding:0.4rem 0.6rem;">Load</button>
+    </div>
+  </div>
   <div class="filter-group">
     <label>Protocols</label>
     <div class="protocol-dropdown">
@@ -613,29 +622,72 @@ let currentPage = 1;
 const pageSize = 100;
 let sortColumn = 'cve_id';
 let sortDir = 'desc';
+let yearIndex = null;
 
 async function loadData() {
   try {
-    const resp = await fetch('classifications.json');
-    allData = await resp.json();
-    // All records in the file are valid
-    initFilters();
-    applyFilters();
+    // Load year index first
+    const indexResp = await fetch('index.json');
+    yearIndex = await indexResp.json();
+
+    // Populate year selectors
+    const startSel = document.getElementById('year-start');
+    const endSel = document.getElementById('year-end');
+    yearIndex.years.forEach(y => {
+      startSel.innerHTML += `<option value="${y.year}">${y.year}</option>`;
+      endSel.innerHTML += `<option value="${y.year}">${y.year}</option>`;
+    });
+    // Default to full range (1999 to current)
+    const years = yearIndex.years.map(y => y.year);
+    startSel.value = years[0];  // First year (1999)
+    endSel.value = years[years.length - 1];  // Latest year
+
+    // Load default range
+    await loadYearRange();
   } catch (e) {
+    console.error(e);
     document.getElementById('table-body').innerHTML =
-      '<tr><td colspan="7" class="loading">Failed to load data. Make sure classifications.json is in the dashboard/ folder.</td></tr>';
+      '<tr><td colspan="7" class="loading">Failed to load index.json. Make sure data files are in docs/data/.</td></tr>';
   }
+}
+
+async function loadYearRange() {
+  const startYear = document.getElementById('year-start').value;
+  const endYear = document.getElementById('year-end').value;
+
+  document.getElementById('table-body').innerHTML =
+    '<tr><td colspan="7" class="loading">Loading data...</td></tr>';
+
+  const yearsToLoad = yearIndex.years.filter(y => y.year >= startYear && y.year <= endYear);
+
+  allData = [];
+  for (const y of yearsToLoad) {
+    try {
+      const resp = await fetch(y.file);
+      const data = await resp.json();
+      allData = allData.concat(data);
+      document.getElementById('table-body').innerHTML =
+        `<tr><td colspan="7" class="loading">Loading ${y.year}... (${allData.length.toLocaleString()} CVEs)</td></tr>`;
+    } catch (e) {
+      console.error(`Failed to load ${y.file}:`, e);
+    }
+  }
+
+  initFilters();
+  applyFilters();
 }
 
 let selectedProtocols = [];
 let availableProtocols = [];
 
 function initFilters() {
-  // Protocols - collect all unique protocols
+  // Protocols - collect unique protocols that are in the validated 97 network protocols list
   const allProtos = new Set();
   allData.forEach(d => {
-    if (d.all_protocols) d.all_protocols.forEach(p => allProtos.add(p));
-    else if (d.protocol) allProtos.add(d.protocol);
+    if (d.all_protocols) d.all_protocols.forEach(p => {
+      if (isValidatedProtocol(p)) allProtos.add(p);
+    });
+    else if (d.protocol && isValidatedProtocol(d.protocol)) allProtos.add(d.protocol);
   });
   availableProtocols = [...allProtos].sort();
 

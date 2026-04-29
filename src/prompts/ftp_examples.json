@@ -1,64 +1,64 @@
 {
   "Related": [
     {
-      "CVE_ID": "CVE-2015-3306",
-      "Description": "The mod_copy module in ProFTPD 1.3.5 allows remote attackers to read and write to arbitrary files via the site cpfr and site cpto commands.",
+      "CVE_ID": "CVE-2007-2587",
+      "Description": "The IOS FTP Server in Cisco IOS 11.3 through 12.4 allows remote authenticated users to cause a denial of service (IOS reload) via unspecified vectors involving transferring files (aka bug ID CSCse29244).",
       "FTP_Related": "Related",
       "Origin": "Implementation",
-      "Explanation": "This CVE is classified as 'Related' because the SITE CPFR/CPTO commands are FTP protocol extensions handled by the FTP server. The vulnerability allows arbitrary file read/write through these FTP commands without proper authentication checks. The origin is 'Implementation' because the FTP command handlers fail to enforce access controls."
+      "Explanation": "The vulnerability in CVE-2007-2587 is related to the FTP protocol as it specifically involves the IOS FTP Server, which utilizes FTP for file transfers. The issue arises from how the server handles file transfer requests, leading to a denial of service condition. The origin label \"Implementation\" is appropriate because the flaw is rooted in the way the FTP service is implemented within Cisco IOS, rather than being a fundamental flaw in the FTP protocol itself."
     },
     {
-      "CVE_ID": "CVE-2010-4221",
-      "Description": "Multiple stack-based buffer overflows in the pr_netio_telnet_gets function in netio.c in ProFTPD before 1.3.3c allow remote attackers to execute arbitrary code via vectors involving a TELNET IAC escape character in a FTP session.",
+      "CVE_ID": "CVE-1999-0911",
+      "Description": "Buffer overflow in ProFTPD, wu-ftpd, and beroftpd allows remote attackers to gain root access via a series of MKD and CWD commands that create nested directories.",
       "FTP_Related": "Related",
       "Origin": "Implementation",
-      "Explanation": "This CVE is classified as 'Related' because the vulnerability is in FTP session handling — specifically how the FTP server processes TELNET escape characters embedded in FTP commands (FTP uses TELNET conventions for its control connection). The origin is 'Implementation' because the stack buffer overflow is a coding error in parsing FTP control data."
+      "Explanation": "This CVE is classified as Related because it involves vulnerabilities in FTP server implementations that allow for unauthorized access through specific command sequences. The buffer overflow occurs in widely used FTP server software, indicating a direct impact on the FTP protocol's security. The Origin label is Implementation, as the flaw arises from the way these FTP servers handle commands, rather than from the FTP protocol itself."
     },
     {
-      "CVE_ID": "CVE-2015-5600",
-      "Description": "The FTP implementation in OpenSSH before 7.0 does not properly restrict the processing of requests, which allows remote attackers to cause excessive CPU consumption via crafted glob expressions.",
+      "CVE_ID": "CVE-1999-0017",
+      "Description": "FTP servers can allow an attacker to connect to arbitrary ports on machines other than the FTP client, aka FTP bounce.",
       "FTP_Related": "Related",
       "Origin": "Logic",
-      "Explanation": "This CVE is classified as 'Related' because it involves the FTP protocol's glob pattern matching mechanism. Crafted glob expressions cause algorithmic complexity attacks during FTP file listing operations. The origin is 'Logic' because the root cause is the algorithm chosen for glob expansion having exponential worst-case complexity — a design/algorithmic issue."
+      "Explanation": "CVE-1999-0017 is classified as Related because it involves the FTP protocol's inherent functionality that can be exploited to connect to arbitrary ports on other machines. This behavior is a direct consequence of how FTP handles data connections, allowing for unintended access. The origin is Logic, as the vulnerability arises from a logical flaw in the protocol's design, enabling attackers to leverage legitimate FTP commands for malicious purposes."
     }
   ],
   "Dependent": [
     {
-      "CVE_ID": "CVE-2009-3023",
-      "Description": "Buffer overflow in the FTP Service in Microsoft Internet Information Services (IIS) 5.0 through 6.0 allows remote authenticated users to execute arbitrary code via a crafted NLST (Name List) command that uses wildcards.",
+      "CVE_ID": "CVE-2023-27535",
+      "Description": "An authentication bypass vulnerability exists in libcurl <8.0.0 in the FTP connection reuse feature that can result in wrong credentials being used during subsequent transfers. Previously created connections are kept in a connection pool for reuse if they match the current setup. However, certain FTP settings such as CURLOPT_FTP_ACCOUNT and CURLOPT_USE_SSL were not included in the configuration match checks, causing them to match too easily. This could lead to libcurl using the wrong credentials when performing a transfer, potentially allowing unauthorized access to sensitive information.",
       "FTP_Related": "Dependent",
       "Origin": "Implementation",
-      "Explanation": "This CVE is classified as 'Dependent' because while the FTP NLST command is the trigger, the vulnerability is in IIS's internal wildcard expansion code that serves multiple IIS features. The FTP protocol correctly defines NLST; the buffer overflow is in how IIS processes wildcard patterns internally. The origin is 'Implementation' because it's a buffer overflow — a coding error."
+      "Explanation": "CVE-2023-27535 is classified as Dependent because the vulnerability arises from the interaction of FTP connection reuse with specific settings that were not properly validated. The issue is rooted in the implementation of libcurl, where certain FTP options were overlooked during the connection matching process, leading to potential credential misuse. This highlights a flaw in the library's handling of FTP connections, making it an implementation-originated vulnerability."
     },
     {
-      "CVE_ID": "CVE-2019-12815",
-      "Description": "An arbitrary file copy vulnerability in mod_copy in ProFTPD through 1.3.5b allows for remote code execution and information disclosure without authentication, a related issue to CVE-2015-3306.",
+      "CVE_ID": "CVE-1999-0200",
+      "Description": "Windows NT FTP server (WFTP) with the guest account enabled without a password allows an attacker to log into the FTP server using any username and password.",
       "FTP_Related": "Dependent",
-      "Origin": "Implementation",
-      "Explanation": "This CVE is classified as 'Dependent' because mod_copy is a ProFTPD extension module, not part of the core FTP protocol specification. The arbitrary file copy occurs through vendor-specific SITE commands that extend FTP's basic functionality. The origin is 'Implementation' because the module's access control logic is flawed."
+      "Origin": "Logic",
+      "Explanation": "This CVE is classified as Dependent because the vulnerability arises from the configuration of the FTP server, specifically the guest account settings, which are reliant on the logic of user authentication. The origin label is Logic since the flaw is rooted in the logical implementation of access controls, allowing unauthorized access through any username and password combination due to the lack of password protection for the guest account. This demonstrates a failure in the logical enforcement of security policies within the FTP protocol."
     }
   ],
   "Unrelated": [
     {
-      "CVE_ID": "CVE-2024-25617",
-      "Description": "Squid is an open source caching proxy for the Web supporting HTTP, HTTPS, FTP, and more. Due to a Collapse of Data into Unsafe Value bug, Squid may be vulnerable to a Denial of Service attack against HTTP header parsing. This problem allows a remote client or a remote server to perform Denial of Service when sending oversized headers in HTTP messages.",
+      "CVE_ID": "CVE-2023-49288",
+      "Description": "Squid is a caching proxy for the Web supporting HTTP, HTTPS, FTP, and more. Affected versions of squid are subject to a Use-After-Free bug which can lead to a Denial of Service attack via collapsed forwarding.",
       "FTP_Related": "Unrelated",
       "Origin": "Implementation",
-      "Explanation": "This CVE is classified as 'Unrelated' because FTP is mentioned only in Squid's product description boilerplate ('supporting HTTP, HTTPS, FTP, and more'). The actual vulnerability is in HTTP header parsing — oversized HTTP headers cause a DoS. FTP is not involved in the attack or the vulnerable code path. The origin is 'Implementation' because the unsafe data handling in the HTTP parser is a coding error."
+      "Explanation": "CVE-2023-49288 is classified as Unrelated to FTP because the vulnerability pertains specifically to the Squid caching proxy's handling of HTTP and HTTPS protocols, rather than FTP. The issue arises from a Use-After-Free bug that affects the proxy's functionality, which is not directly related to FTP operations. The origin label Implementation is appropriate as the vulnerability stems from the way the Squid software is coded and implemented, rather than from the FTP protocol itself."
     },
     {
-      "CVE_ID": "CVE-2019-6841",
-      "Description": "A CWE-755: Improper Handling of Exceptional Conditions vulnerability exists in Modicon M580 (firmware prior to V3.10), Modicon M340 (all firmware versions), and Modicon BMxCRA and 140CRA modules (all firmware versions), which could cause a Denial of Service attack on the PLC when upgrading the firmware with no firmware image inside the package using FTP protocol.",
+      "CVE_ID": "CVE-2023-46728",
+      "Description": "Squid is a caching proxy for the Web supporting HTTP, HTTPS, FTP, and more. Due to a NULL pointer dereference bug Squid is vulnerable to a Denial of Service attack against Squid's Gopher gateway.",
       "FTP_Related": "Unrelated",
       "Origin": "Implementation",
-      "Explanation": "This CVE is classified as 'Unrelated' because FTP is merely the transport protocol used to deliver firmware packages to the PLC. The vulnerability is in how the PLC handles empty firmware packages — it crashes instead of rejecting them gracefully. FTP correctly delivers the package; the bug is in the PLC's firmware upgrade validation logic. The origin is 'Implementation' because the missing validation for empty firmware images is a coding error."
+      "Explanation": "CVE-2023-46728 is classified as Unrelated to FTP because the vulnerability pertains to a Denial of Service attack affecting Squid's Gopher gateway, which is not part of the FTP protocol. The issue arises from a NULL pointer dereference, which does not involve FTP functionality or operations. The origin label Implementation is appropriate as the vulnerability is tied to the specific implementation of the Squid software rather than a flaw in the FTP protocol itself."
     },
     {
-      "CVE_ID": "CVE-2024-39562",
-      "Description": "A Missing Release of Resource after Effective Lifetime vulnerability in the xinetd process, responsible for spawning SSH daemon (sshd) instances, of Juniper Networks Junos OS Evolved allows an unauthenticated network-based attacker to cause a Denial of Service (DoS) by blocking SSH access for legitimate users.",
+      "CVE_ID": "CVE-2023-2062",
+      "Description": "Missing Password Field Masking vulnerability in Mitsubishi Electric Corporation EtherNet/IP configuration tools SW1DNN-EIPCT-BD and SW1DNN-EIPCTFX5-BD allows a remote unauthenticated attacker to know the password for MELSEC iQ-R Series EtherNet/IP module. This vulnerability allows the attacker to access the EtherNet/IP module via FTP.",
       "FTP_Related": "Unrelated",
       "Origin": "Implementation",
-      "Explanation": "This CVE is classified as 'Unrelated' because FTP is mentioned only as an example of a service managed by xinetd (alongside SSH and Telnet). The actual vulnerability is in xinetd's resource management when spawning SSH daemons — it fails to release resources after SSH sessions end. FTP is not involved in the attack. The origin is 'Implementation' because the resource leak is a coding error in xinetd."
+      "Explanation": "This CVE is classified as Unrelated because it pertains to vulnerabilities in EtherNet/IP configuration tools rather than FTP itself. While the attack vector involves accessing the EtherNet/IP module via FTP, the core issue lies in the implementation of the configuration tools, which is not directly related to the FTP protocol. The origin label of Implementation is appropriate as the vulnerability arises from the software's handling of password security, rather than a flaw in the FTP protocol itself."
     }
   ]
 }
