@@ -1,34 +1,6 @@
 {
   "Related": [
     {
-      "CVE_ID": "CVE-2018-5732",
-      "Description": "Failure to properly bounds-check a buffer used for processing DHCP options allows a malicious server (or an entity masquerading as a server) to cause a buffer overflow (and resulting crash) in dhclient by sending a response with a specially constructed options section.",
-      "DHCP_Related": "Related",
-      "Origin": "Implementation",
-      "Explanation": "This CVE is classified as 'Related' because it directly involves processing DHCP options \u2014 a core part of the DHCP protocol's message format. A malicious DHCP server sends crafted options in a DHCP response, causing a buffer overflow in the DHCP client. The origin is 'Implementation' because the bug is a missing bounds check in option parsing code."
-    },
-    {
-      "CVE_ID": "CVE-2011-2749",
-      "Description": "The server in ISC DHCP 3.x and 4.x before 4.2.2, 3.1-ESV before 3.1-ESV-R3, and 4.1-ESV before 4.1-ESV-R3 allows remote attackers to cause a denial of service (daemon exit) via a crafted BOOTP packet.",
-      "DHCP_Related": "Related",
-      "Origin": "Implementation",
-      "Explanation": "This CVE is classified as 'Related' because BOOTP is the predecessor protocol to DHCP and DHCP servers process BOOTP packets as part of backward compatibility. A crafted BOOTP packet crashes the DHCP daemon. The origin is 'Implementation' because the crash is a software bug in how the server handles specific packet content."
-    },
-    {
-      "CVE_ID": "CVE-2021-25217",
-      "Description": "In ISC DHCP 4.1-ESV-R1 -> 4.1-ESV-R16, ISC DHCP 4.4.0 -> 4.4.2, a buffer overrun in lease file parsing code can be used to exploit a common vulnerability shared by dhcpd and dhclient. An attacker can use this flaw to crash the affected software.",
-      "DHCP_Related": "Related",
-      "Origin": "Implementation",
-      "Explanation": "This CVE is classified as 'Related' because it affects the core DHCP lease management mechanism. Both the DHCP server and client share vulnerable lease file parsing code. The origin is 'Implementation' because the buffer overrun is a coding error in how lease data is parsed."
-    },
-    {
-      "CVE_ID": "CVE-2020-7523",
-      "Description": "Improper Privilege Management vulnerability exists in Schneider Electric Modbus Serial Driver, which could cause local privilege escalation when the Modbus Serial Driver service is invoked. The driver incorrectly gives broad file permissions on the DHCPv6 request handling module.",
-      "DHCP_Related": "Related",
-      "Origin": "Logic",
-      "Explanation": "This CVE is classified as 'Related' because DHCPv6 is the IPv6 version of the DHCP protocol and the vulnerability involves the DHCPv6 request handling module. The origin is 'Logic' because the root cause is a design decision about file permissions \u2014 an algorithmic/architectural flaw rather than a coding error."
-    },
-    {
       "CVE_ID": "CVE-2009-0692",
       "Description": "The dhclient in ISC DHCP 3.0.x through 4.1.0 allows remote DHCP servers to execute arbitrary commands via shell metacharacters in the hostname option.",
       "DHCP_Related": "Dependent",
@@ -40,6 +12,34 @@
       "Description": "The Integrated Management Controller (IMC) in Cisco Unified Computing System (UCS) 1.4(7h) and earlier on C-Series servers allows remote attackers to bypass intended access restrictions by sending crafted DHCP response packets on the local network, aka Bug ID CSCuf52876.",
       "Origin": "Logic",
       "Explanation": "This CVE is Related to DHCP."
+    },
+    {
+      "CVE_ID": "CVE-2012-6700",
+      "Description": "The decode_search function in dhcp.c in dhcpcd 3.x does not properly free allocated memory, which allows remote DHCP servers to cause a denial of service via a crafted response.",
+      "DHCP_Related": "Related",
+      "Origin": "Implementation",
+      "Explanation": "This CVE is classified as 'Related' because it involves the manipulation of DHCP response packets to bypass access restrictions, directly leveraging the DHCP protocol for exploitation. The vulnerability arises from a logical flaw in the IMC's handling of DHCP responses, allowing unauthorized access. The origin is 'Logic' as the issue stems from the design and implementation of access controls rather than a flaw in the DHCP protocol itself."
+    },
+    {
+      "CVE_ID": "CVE-2002-1069",
+      "Description": "The remote administration capability for the D-Link DI-804 router 4.68 allows remote attackers to bypass authentication and release DHCP addresses or obtain sensitive information via a direct web request to the pages (1) release.htm, (2) Device Status, or (3) Device Information.",
+      "DHCP_Related": "Related",
+      "Origin": "Implementation",
+      "Explanation": "This CVE is classified as 'Related' because it involves the manipulation of DHCP response packets to bypass access restrictions, highlighting a vulnerability in the handling of DHCP communications. The issue arises from the logic implemented in the Integrated Management Controller, which fails to properly validate incoming DHCP responses. The origin is 'Logic' as the vulnerability stems from flawed decision-making in the access control mechanisms rather than a direct flaw in the DHCP protocol itself."
+    },
+    {
+      "CVE_ID": "CVE-2019-12513",
+      "Description": "In NETGEAR Nighthawk X10-R900 prior to 1.0.4.24, by sending a DHCP discover request containing a malicious hostname field, an attacker may execute stored XSS attacks against this device. When the malicious DHCP request is received, the device will generate a log entry containing the malicious hostname. This log entry may then be viewed at Advanced settings->Administration->Logs to trigger the exploit. Although this value is inserted into a textarea tag, converted to all-caps, and limited in length, attacks are still possible.",
+      "DHCP_Related": "Related",
+      "Origin": "Logic",
+      "Explanation": "This CVE is classified as 'Related' because it involves the manipulation of DHCP response packets to exploit access controls within the Integrated Management Controller. The vulnerability arises from the way the system processes these crafted packets, allowing unauthorized access. The origin is 'Logic' since the issue stems from the logical handling of DHCP responses rather than a flaw in the protocol itself."
+    },
+    {
+      "CVE_ID": "CVE-2013-5218",
+      "Description": "Cross-site scripting (XSS) vulnerability on the HOT HOTBOX router with software 2.1.11 allows remote attackers to inject arbitrary web script or HTML via a crafted DHCP Host Name option, which is not properly handled during rendering of the DHCP table in wlanAccess.asp.",
+      "DHCP_Related": "Related",
+      "Origin": "Logic",
+      "Explanation": "This CVE is classified as 'Related' because it involves the manipulation of DHCP response packets to bypass access restrictions, indicating a direct interaction with the DHCP protocol. The vulnerability arises from the handling of these packets by the Integrated Management Controller, which is a logical flaw in the system's design rather than a failure of the DHCP protocol itself. The origin is 'Logic' as the issue stems from the intended access controls being circumvented through crafted network messages, highlighting a flaw in the logic of access management rather than a technical implementation error."
     }
   ],
   "Dependent": [

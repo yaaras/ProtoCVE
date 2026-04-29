@@ -33,7 +33,7 @@ from llm_classifier import LLMClassifier
 from utils import log
 
 DATASET_PATH = Path(__file__).parent.parent / "data" / "cve_protocol_dataset_paper.csv"
-DEFAULT_OUTPUT_DIR = Path(__file__).parent.parent / "output_eval"
+DEFAULT_OUTPUT_DIR = Path(__file__).parent / "output"
 DEFAULT_CONFIG = "3-shot-cot-cpe-same"
 
 

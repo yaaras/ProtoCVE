@@ -26,7 +26,7 @@ from llm_classifier import LLMClassifier
 from utils import log
 
 DATASET_PATH = Path(__file__).parent.parent / "data" / "cve_protocol_dataset_paper.csv"
-OUTPUT_DIR = Path(__file__).parent.parent / "output_eval_4proto"
+OUTPUT_DIR = Path(__file__).parent / "output"
 
 # Only use examples from these 4 protocols
 ALLOWED_PROTOCOLS = {"DNS", "SSL", "FTP", "ARP"}

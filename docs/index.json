@@ -1,0 +1,145 @@
+{
+  "years": [
+    {
+      "year": "1999",
+      "count": 544,
+      "file": "data/cves_1999.json"
+    },
+    {
+      "year": "2000",
+      "count": 536,
+      "file": "data/cves_2000.json"
+    },
+    {
+      "year": "2001",
+      "count": 719,
+      "file": "data/cves_2001.json"
+    },
+    {
+      "year": "2002",
+      "count": 1035,
+      "file": "data/cves_2002.json"
+    },
+    {
+      "year": "2003",
+      "count": 619,
+      "file": "data/cves_2003.json"
+    },
+    {
+      "year": "2004",
+      "count": 912,
+      "file": "data/cves_2004.json"
+    },
+    {
+      "year": "2005",
+      "count": 1095,
+      "file": "data/cves_2005.json"
+    },
+    {
+      "year": "2006",
+      "count": 1233,
+      "file": "data/cves_2006.json"
+    },
+    {
+      "year": "2007",
+      "count": 1478,
+      "file": "data/cves_2007.json"
+    },
+    {
+      "year": "2008",
+      "count": 1289,
+      "file": "data/cves_2008.json"
+    },
+    {
+      "year": "2009",
+      "count": 1136,
+      "file": "data/cves_2009.json"
+    },
+    {
+      "year": "2010",
+      "count": 1114,
+      "file": "data/cves_2010.json"
+    },
+    {
+      "year": "2011",
+      "count": 1114,
+      "file": "data/cves_2011.json"
+    },
+    {
+      "year": "2012",
+      "count": 1255,
+      "file": "data/cves_2012.json"
+    },
+    {
+      "year": "2013",
+      "count": 1619,
+      "file": "data/cves_2013.json"
+    },
+    {
+      "year": "2014",
+      "count": 3215,
+      "file": "data/cves_2014.json"
+    },
+    {
+      "year": "2015",
+      "count": 2000,
+      "file": "data/cves_2015.json"
+    },
+    {
+      "year": "2016",
+      "count": 2308,
+      "file": "data/cves_2016.json"
+    },
+    {
+      "year": "2017",
+      "count": 4093,
+      "file": "data/cves_2017.json"
+    },
+    {
+      "year": "2018",
+      "count": 4322,
+      "file": "data/cves_2018.json"
+    },
+    {
+      "year": "2019",
+      "count": 4955,
+      "file": "data/cves_2019.json"
+    },
+    {
+      "year": "2020",
+      "count": 5869,
+      "file": "data/cves_2020.json"
+    },
+    {
+      "year": "2021",
+      "count": 6495,
+      "file": "data/cves_2021.json"
+    },
+    {
+      "year": "2022",
+      "count": 6220,
+      "file": "data/cves_2022.json"
+    },
+    {
+      "year": "2023",
+      "count": 7778,
+      "file": "data/cves_2023.json"
+    },
+    {
+      "year": "2024",
+      "count": 10401,
+      "file": "data/cves_2024.json"
+    },
+    {
+      "year": "2025",
+      "count": 12122,
+      "file": "data/cves_2025.json"
+    },
+    {
+      "year": "2026",
+      "count": 5002,
+      "file": "data/cves_2026.json"
+    }
+  ],
+  "total_cves": 90478
+}

@@ -1,0 +1,374 @@
+cve_id,ground_truth_protocol,discovered_protocols,gt_found
+CVE-1999-0223,DNS,"[""DNS"", ""UDP""]",True
+CVE-1999-0128,ICMP,"[""ICMP""]",True
+CVE-1999-1085,SSH,"[""SSH"", ""TCP""]",True
+CVE-2018-6789,SMTP,"[""SMTP"", ""TCP""]",True
+CVE-1999-0875,DHCP,"[""DHCP"", ""ICMP""]",True
+CVE-1999-1563,ICMP,"[""ICMP""]",True
+CVE-1999-1157,ICMP,"[""ICMP""]",True
+CVE-1999-1592,SMTP,"[""SMTP"", ""TCP""]",True
+CVE-2000-0636,FTP,"[""FTP"", ""TCP""]",True
+CVE-2000-0990,SMTP,"[""SMTP"", ""TCP""]",True
+CVE-2000-1129,SMTP,"[""SMTP"", ""TCP""]",True
+CVE-2000-0619,ICMP,"[""ICMP"", ""UDP""]",True
+CVE-2000-0075,SMTP,"[""SMTP"", ""TCP""]",True
+CVE-2001-0872,SSH,[],False
+CVE-2001-0752,ICMP,"[""ICMP"", ""UDP""]",True
+CVE-2002-0639,SSH,"[""SSH"", ""TCP""]",True
+CVE-2002-0630,ICMP,"[""ICMP"", ""TCP"", ""TELNET""]",True
+CVE-2001-1382,SSH,"[""SSH"", ""TCP""]",True
+CVE-2002-0713,FTP,"[""TCP"", ""UDP"", ""HTTP"", ""FTP"", ""GOPHER""]",True
+CVE-2002-0840,DNS,"[""HTTP"", ""HTTPS"", ""DNS""]",True
+CVE-2002-1069,DHCP,"[""HTTP"", ""HTTPS"", ""TCP"", ""DHCP""]",True
+CVE-2002-1071,DHCP,"[""TCP"", ""TELNET"", ""FTP"", ""DHCP""]",True
+CVE-2002-1244,FTP,"[""FTP"", ""TCP""]",True
+CVE-2002-1416,POP3,"[""POP3"", ""TCP""]",True
+CVE-2002-2121,SMTP,"[""SMTP"", ""TCP""]",True
+CVE-2002-2315,ICMP,"[""ICMP"", ""UDP""]",True
+CVE-2003-0293,ICMP,"[""ICMP"", ""UDP""]",True
+CVE-2003-0714,SMTP,"[""SMTP"", ""TCP""]",True
+CVE-2003-1581,DNS,"[""HTTP"", ""DNS"", ""TCP"", ""UDP""]",True
+CVE-2004-0661,DHCP,"[""DHCP"", ""UDP""]",True
+CVE-2004-0790,ICMP,"[""TCP"", ""ICMP""]",True
+CVE-2004-1432,ICMP,"[""IP"", ""ICMP""]",True
+CVE-2003-1119,SSH,"[""SSH"", ""TCP""]",True
+CVE-2005-0328,ARP,"[""ICMP"", ""ARP""]",True
+CVE-2005-1781,SMTP,"[""SMTP"", ""TCP""]",True
+CVE-2005-1013,SMTP,"[""SMTP"", ""TCP""]",True
+CVE-2005-2316,DNS,"[""DNS"", ""UDP""]",True
+CVE-2005-3098,POP3,[],False
+CVE-2005-0033,DNS,"[""DNS"", ""UDP""]",True
+CVE-2005-4471,POP3,"[""POP3"", ""TCP""]",True
+CVE-2006-0054,ICMP,"[""ICMP"", ""UDP""]",True
+CVE-2006-2372,DHCP,"[""DHCP"", ""UDP""]",True
+CVE-2006-0475,ICMP,"[""ICMP""]",True
+CVE-2006-5551,SMTP,"[""SMTP"", ""TCP""]",True
+CVE-2006-4616,SMTP,"[""SMTP"", ""TCP""]",True
+CVE-2007-2587,FTP,"[""FTP"", ""TCP""]",True
+CVE-2007-0480,ICMP,"[""ICMP"", ""PIMV2"", ""PGM"", ""UDP""]",True
+CVE-2007-4011,ARP,"[""ARP"", ""ICMP""]",True
+CVE-2007-5094,SMTP,"[""SMTP"", ""TCP""]",True
+CVE-2007-4565,SMTP,"[""SMTP"", ""TCP""]",True
+CVE-2007-6424,DNS,"[""HTTP"", ""DNS"", ""UDP""]",True
+CVE-2008-0590,SSH,"[""SSH"", ""TCP""]",True
+CVE-2008-0915,SSL,"[""HTTPS"", ""TCP""]",True
+CVE-2007-5375,DNS,"[""HTTP"", ""DNS"", ""TCP"", ""UDP""]",True
+CVE-2008-1576,SMTP,"[""SMTP"", ""TCP"", ""IPV6""]",True
+CVE-2008-1654,DNS,"[""HTTP"", ""UDP"", ""DNS""]",True
+CVE-2008-5010,DHCP,"[""DHCP"", ""UDP""]",True
+CVE-2008-5230,ARP,"[""WPA"", ""WPA2"", ""ARP"", ""UDP""]",True
+CVE-2008-7074,SMTP,"[""SMTP"", ""TCP""]",True
+CVE-2009-1165,SSH,"[""SSH"", ""TCP""]",True
+CVE-2009-0692,DHCP,"[""DHCP"", ""UDP""]",True
+CVE-2009-1592,FTP,"[""FTP"", ""TCP""]",True
+CVE-2009-3710,SSH,"[""SSH"", ""TCP""]",True
+CVE-2009-4630,DNS,"[""DNS"", ""UDP""]",True
+CVE-2009-5131,SMTP,"[""SMTP"", ""TCP""]",True
+CVE-2010-0239,ICMP,"[""ICMP"", ""IPV6"", ""TCP""]",True
+CVE-2010-1802,SSL,"[""SSL/TLS"", ""TCP""]",True
+CVE-2010-3035,BGP,"[""BGP"", ""TCP""]",True
+CVE-2010-4478,SSH,"[""SSH"", ""TCP""]",True
+CVE-2010-1911,DNS,"[""DNS"", ""TCP"", ""UDP""]",True
+CVE-2008-3844,SSH,[],False
+CVE-2010-4526,ICMP,"[""ICMP""]",True
+CVE-2011-1613,ICMP,"[""ICMP""]",True
+CVE-2011-2059,ICMP,"[""ICMP"", ""IPV6""]",True
+CVE-2012-0732,SSL,"[""SSL/TLS"", ""TCP""]",True
+CVE-2012-3016,ICMP,"[""ICMP"", ""TCP""]",True
+CVE-2012-2532,FTP,"[""FTP"", ""TCP"", ""TLS""]",True
+CVE-2012-3570,DHCP,"[""DHCP"", ""UDP""]",True
+CVE-2012-3571,DHCP,"[""DHCP"", ""UDP""]",True
+CVE-2012-4561,SSH,"[""SSH"", ""TCP""]",True
+CVE-2012-5363,ICMP,"[""ICMP"", ""IPV6""]",True
+CVE-2012-5810,SSL,"[""TLS"", ""TCP"", ""HTTPS""]",True
+CVE-2012-6058,ICMP,"[""ICMP"", ""IPV6""]",True
+CVE-2012-6461,SSL,"[""HTTPS"", ""TLS"", ""TCP""]",True
+CVE-2009-3837,POP3,"[""POP3"", ""TCP""]",True
+CVE-2012-6700,DHCP,"[""DHCP"", ""UDP""]",True
+CVE-2011-4012,ICMP,"[""ICMP"", ""IPV6""]",True
+CVE-2013-3594,SSH,"[""SSH"", ""TCP""]",True
+CVE-2013-5661,DNS,"[""DNS"", ""UDP""]",True
+CVE-2013-5218,DHCP,"[""DHCP"", ""HTTP""]",True
+CVE-2013-5543,ICMP,"[""ICMP"", ""TCP"", ""UDP""]",True
+CVE-2014-2182,DHCP,"[""DHCP"", ""UDP""]",True
+CVE-2014-3570,SSL,"[""TLS"", ""TCP""]",True
+CVE-2014-3818,BGP,"[""BGP"", ""TCP""]",True
+CVE-2014-5652,SSL,"[""SSL/TLS"", ""TCP""]",True
+CVE-2014-5972,SSL,"[""SSL/TLS"", ""TCP""]",True
+CVE-2014-5702,SSL,"[""SSL/TLS"", ""TCP""]",True
+CVE-2014-6692,SSL,"[""SSL/TLS"", ""TCP""]",True
+CVE-2014-6766,SSL,"[""SSL/TLS"", ""TCP""]",True
+CVE-2014-6868,SSL,"[""SSL/TLS"", ""TCP""]",True
+CVE-2014-7321,SSL,"[""SSL/TLS"", ""TCP""]",True
+CVE-2014-7395,SSL,"[""SSL/TLS"", ""TCP""]",True
+CVE-2014-7454,SSL,"[""SSL/TLS"", ""TCP""]",True
+CVE-2014-7472,SSL,"[""SSL/TLS"", ""TCP""]",True
+CVE-2014-7777,SSL,"[""SSL/TLS"", ""TCP""]",True
+CVE-2014-7821,DNS,"[""DNS"", ""UDP""]",True
+CVE-2015-0535,SSL,"[""TLS"", ""TCP""]",True
+CVE-2014-6377,ICMP,"[""ICMP"", ""UDP""]",True
+CVE-2015-0667,SSH,"[""SSH"", ""TCP""]",True
+CVE-2015-1349,DNS,"[""DNS"", ""UDP""]",True
+CVE-2015-1781,DNS,"[""DNS"", ""UDP""]",True
+CVE-2015-1790,SSL,[],False
+CVE-2015-3170,SSH,[],False
+CVE-2015-2854,SSL,"[""HTTP"", ""HTTPS""]",True
+CVE-2015-7282,DNS,"[""DNS"", ""UDP""]",True
+CVE-2016-10142,ICMP,"[""ICMP"", ""IPV6""]",True
+CVE-2015-6297,DHCP,"[""DHCP"", ""UDP""]",True
+CVE-2016-10259,SSL,"[""SSL/TLS"", ""TCP""]",True
+CVE-2016-10586,SSL,"[""HTTP"", ""TCP""]",False
+CVE-2016-10719,DHCP,"[""DHCP"", ""UDP""]",True
+CVE-2016-10728,ICMP,"[""ICMP"", ""TCP""]",True
+CVE-2016-1367,DHCP,"[""DHCP"", ""UDP""]",True
+CVE-2015-0633,DHCP,"[""DHCP"", ""UDP""]",True
+CVE-2016-2774,DHCP,"[""TCP"", ""DHCP""]",True
+CVE-2016-3654,SSH,"[""SSH"", ""TCP""]",True
+CVE-2016-4927,SSH,"[""SSH"", ""TCP""]",True
+CVE-2017-13017,DHCP,"[""DHCP"", ""UDP""]",True
+CVE-2017-11779,DNS,"[""DNS"", ""UDP""]",True
+CVE-2017-16228,SSH,"[""SSH"", ""TCP""]",True
+CVE-2017-2348,DHCP,"[""DHCP"", ""UDP"", ""IPV6""]",True
+CVE-2017-2845,SMTP,"[""HTTP"", ""SMTP"", ""TCP""]",True
+CVE-2017-2846,SMTP,"[""HTTP"", ""TCP""]",False
+CVE-2017-5243,SSH,"[""SSH"", ""TCP""]",True
+CVE-2017-5259,SSL,"[""HTTP"", ""HTTPS"", ""TCP""]",True
+CVE-2017-6720,SSH,"[""SSH"", ""TCP""]",True
+CVE-2017-6767,SSH,"[""SSH"", ""TCP""]",True
+CVE-2017-7229,SMTP,"[""IMAP"", ""SMTP"", ""TCP""]",True
+CVE-2018-0057,DHCP,"[""DHCP"", ""UDP""]",True
+CVE-2018-0055,DHCP,"[""DHCP"", ""UDP""]",True
+CVE-2018-0174,DHCP,"[""DHCP"", ""UDP""]",True
+CVE-2018-0488,SSL,"[""TLS"", ""DTLS"", ""TCP""]",True
+CVE-2018-0500,SMTP,"[""SMTP"", ""TCP""]",True
+CVE-2018-0650,SSL,"[""TLS"", ""TCP"", ""HTTPS""]",True
+CVE-2018-10693,ICMP,"[""ICMP"", ""TCP""]",True
+CVE-2018-1000135,DNS,"[""DNS"", ""UDP""]",True
+CVE-2018-12066,BGP,"[""BGP"", ""TCP""]",True
+CVE-2018-14644,DNS,"[""DNS"", ""UDP""]",True
+CVE-2018-11315,DNS,"[""HTTP"", ""HTTPS"", ""DNS"", ""TCP"", ""UDP""]",True
+CVE-2018-15392,DHCP,"[""DHCP"", ""UDP""]",True
+CVE-2018-15473,SSH,"[""SSH"", ""TCP""]",True
+CVE-2018-16869,SSL,"[""TLS"", ""TCP""]",True
+CVE-2018-19978,DHCP,"[""HTTP"", ""TCP"", ""DHCP"", ""UDP""]",True
+CVE-2018-20373,DHCP,"[""DHCP"", ""UDP""]",True
+CVE-2018-5380,BGP,"[""BGP"", ""TCP""]",True
+CVE-2019-12264,DHCP,"[""DHCP"", ""UDP""]",True
+CVE-2019-10639,ICMP,"[""UDP"", ""ICMP""]",True
+CVE-2019-0726,DHCP,"[""DHCP"", ""UDP""]",True
+CVE-2019-12435,DNS,"[""TCP"", ""DNS"", ""RPC""]",True
+CVE-2019-15849,SSH,"[""SSH"", ""TCP""]",True
+CVE-2019-15989,BGP,"[""BGP"", ""TCP""]",True
+CVE-2019-12513,DHCP,"[""DHCP"", ""UDP""]",True
+CVE-2019-16651,DNS,"[""SNMP"", ""DNS"", ""UDP""]",True
+CVE-2019-1832,ICMP,"[""ICMP"", ""UDP""]",True
+CVE-2019-1859,SSH,"[""SSH"", ""TCP""]",True
+CVE-2019-1840,DHCP,"[""DHCP"", ""UDP""]",True
+CVE-2019-3979,DNS,"[""DNS"", ""UDP""]",True
+CVE-2019-3918,SSH,"[""TELNET"", ""SSH"", ""TCP""]",True
+CVE-2019-19215,SMTP,"[""SMTP"", ""TCP""]",True
+CVE-2019-5464,DNS,"[""DNS"", ""HTTP"", ""HTTPS""]",True
+CVE-2019-6110,SSH,"[""SSH"", ""TCP""]",True
+CVE-2019-5608,ICMP,"[""ICMP"", ""IPV6""]",True
+CVE-2019-6643,DHCP,"[""DHCP"", ""UDP""]",True
+CVE-2019-9747,DNS,"[""MDNS"", ""UDP""]",True
+CVE-2019-8981,SSL,"[""TLS"", ""TCP""]",True
+CVE-2020-10808,FTP,"[""FTP"", ""TCP""]",True
+CVE-2020-11543,SSH,"[""SSH"", ""TCP""]",True
+CVE-2020-15315,SSH,"[""SSH"", ""TCP""]",True
+CVE-2020-11003,DNS,"[""HTTP"", ""HTTPS"", ""DNS""]",True
+CVE-2020-15953,SSL,"[""IMAP"", ""SMTP"", ""POP3"", ""TLS"", ""TCP""]",True
+CVE-2020-1646,BGP,"[""BGP"", ""TCP""]",True
+CVE-2020-1672,DHCP,"[""DHCPV6"", ""UDP""]",True
+CVE-2020-2232,SMTP,"[""SMTP"", ""TCP""]",True
+CVE-2020-25109,DNS,"[""DNS"", ""UDP""]",True
+CVE-2020-25682,DNS,"[""DNS"", ""UDP""]",True
+CVE-2020-25687,DNS,"[""DNS"", ""UDP""]",True
+CVE-2020-25685,DNS,"[""DNS"", ""UDP""]",True
+CVE-2020-25705,ICMP,"[""ICMP"", ""UDP""]",True
+CVE-2020-27725,DNS,"[""DNS"", ""SNMP"", ""TCP"", ""UDP""]",True
+CVE-2020-27861,DHCP,"[""DHCP"", ""UDP""]",True
+CVE-2020-29055,SSH,"[""HTTP"", ""TELNET"", ""SNMP"", ""TCP""]",False
+CVE-2020-3510,DNS,"[""DNS"", ""UDP""]",True
+CVE-2020-5753,DNS,"[""DNS"", ""UDP""]",True
+CVE-2020-3174,ARP,"[""ARP"", ""ICMP""]",True
+CVE-2021-0217,DHCP,"[""DHCP"", ""UDP""]",True
+CVE-2021-27893,SSH,[],False
+CVE-2021-1419,SSH,"[""SSH"", ""TCP""]",True
+CVE-2021-31346,ICMP,"[""ICMP"", ""TCP"", ""UDP""]",True
+CVE-2021-21003,ICMP,"[""TCP"", ""HTTP"", ""SNMP"", ""ICMP""]",True
+CVE-2021-31352,SSH,"[""SSH"", ""TCP""]",True
+CVE-2021-31702,DNS,"[""HTTP"", ""DNS"", ""TCP"", ""UDP""]",True
+CVE-2021-31881,DHCP,"[""DHCP"", ""UDP""]",True
+CVE-2021-31895,DHCP,"[""DHCP"", ""UDP""]",True
+CVE-2021-31987,SMTP,"[""SMTP"", ""TCP""]",True
+CVE-2021-31988,SMTP,"[""SMTP"", ""TCP""]",True
+CVE-2021-32019,ICMP,"[""HTTP"", ""ICMP""]",True
+CVE-2021-34737,DHCP,"[""DHCP"", ""UDP""]",True
+CVE-2021-33011,ICMP,"[""ICMP""]",True
+CVE-2021-38189,SMTP,"[""SMTP"", ""TCP""]",True
+CVE-2021-40114,ICMP,"[""ICMP"", ""UDP""]",True
+CVE-2019-9512,HTTP/2,"[""HTTP/2"", ""TCP""]",True
+CVE-2019-9511,HTTP/2,"[""HTTP"", ""HTTP/2"", ""TCP""]",True
+CVE-2019-9513,HTTP/2,"[""HTTP"", ""HTTPS"", ""TCP""]",True
+CVE-2019-9514,HTTP/2,"[""HTTP"", ""TCP""]",True
+CVE-2019-9516,HTTP/2,"[""HTTP/2"", ""TCP""]",True
+CVE-2019-9517,HTTP/2,"[""HTTP"", ""TCP"", ""HTTP/2""]",True
+CVE-2019-9515,HTTP/2,"[""HTTP/2"", ""TCP""]",True
+CVE-2019-9518,HTTP/2,"[""HTTP/2"", ""TCP""]",True
+CVE-2021-43523,DNS,"[""DNS"", ""UDP""]",True
+CVE-2021-40083,DNS,"[""DNS"", ""UDP""]",True
+CVE-2021-40085,DNS,"[""DHCP"", ""UDP"", ""DNS""]",True
+CVE-2021-39894,DNS,"[""DNS"", ""HTTP"", ""HTTPS""]",True
+CVE-2021-36968,DNS,"[""DNS"", ""UDP""]",True
+CVE-2021-39867,DNS,"[""DNS"", ""HTTP"", ""HTTPS""]",True
+CVE-2021-3672,DNS,"[""DNS"", ""UDP""]",True
+CVE-2021-36754,DNS,"[""DNS"", ""UDP""]",True
+CVE-2021-34561,DNS,"[""DNS"", ""HTTP"", ""HTTPS""]",True
+CVE-2021-34525,DNS,"[""DNS"", ""UDP""]",True
+CVE-2021-34499,DNS,"[""DNS"", ""UDP""]",True
+CVE-2021-3448,DNS,"[""DNS"", ""UDP""]",True
+CVE-2021-34494,DNS,"[""DNS"", ""UDP""]",True
+CVE-2021-34444,DNS,"[""DNS"", ""UDP""]",True
+CVE-2021-34442,DNS,"[""DNS"", ""UDP""]",True
+CVE-2021-33833,DNS,"[""DNS"", ""UDP""]",True
+CVE-2021-33780,DNS,"[""DNS"", ""UDP""]",True
+CVE-2021-33756,DNS,"[""DNS"", ""UDP"", ""TCP""]",True
+CVE-2021-33752,DNS,"[""DNS"", ""TCP"", ""UDP""]",True
+CVE-2021-33754,DNS,"[""DNS"", ""UDP""]",True
+CVE-2021-33749,DNS,"[""DNS"", ""TCP"", ""UDP""]",True
+CVE-2021-33750,DNS,"[""DNS"", ""TCP"", ""UDP""]",True
+CVE-2021-33745,DNS,"[""DNS"", ""UDP""]",True
+CVE-2021-33746,DNS,"[""DNS"", ""UDP""]",True
+CVE-2021-33259,DNS,"[""HTTP"", ""HTTPS"", ""DNS""]",True
+CVE-2021-33491,DNS,"[""DNS"", ""HTTP"", ""HTTPS""]",True
+CVE-2021-33516,DNS,"[""HTTP"", ""HTTPS"", ""DNS"", ""TCP"", ""UDP""]",True
+CVE-2021-33195,DNS,"[""DNS"", ""UDP""]",True
+CVE-2021-32642,DNS,"[""DNS"", ""UDP"", ""RADIUS"", ""TLS""]",True
+CVE-2021-31718,DNS,"[""HTTP"", ""HTTPS"", ""DNS"", ""TCP""]",True
+CVE-2021-31228,DNS,"[""DNS"", ""UDP""]",True
+CVE-2021-29462,DNS,"[""DNS"", ""HTTP"", ""TCP""]",True
+CVE-2021-29448,DNS,"[""DNS"", ""UDP""]",True
+CVE-2021-28176,DNS,"[""HTTP"", ""HTTPS"", ""DNS"", ""TCP""]",True
+CVE-1999-0184,DNS,"[""DNS"", ""UDP""]",True
+CVE-2021-27393,DNS,"[""DNS"", ""UDP""]",True
+CVE-1999-0274,DNS,"[""DNS"", ""UDP""]",True
+CVE-1999-0275,DNS,"[""DNS"", ""UDP""]",True
+CVE-1999-0835,DNS,"[""DNS"", ""UDP""]",True
+CVE-1999-0837,DNS,"[""DNS"", ""TCP""]",True
+CVE-1999-0848,DNS,"[""DNS"", ""UDP""]",True
+CVE-1999-0849,DNS,"[""DNS"", ""UDP""]",True
+CVE-1999-0851,DNS,"[""DNS"", ""UDP""]",True
+CVE-1999-1379,DNS,"[""DNS"", ""UDP""]",True
+CVE-2002-0029,DNS,"[""DNS"", ""UDP""]",True
+CVE-2024-33655,DNS,"[""DNS"", ""UDP""]",True
+CVE-2002-0140,DNS,"[""DNS"", ""UDP""]",True
+CVE-2023-44487,HTTP,"[""HTTP"", ""TCP""]",True
+CVE-2021-27862,IPV6,"[""IPV6"", ""ICMP""]",True
+CVE-2021-27861,IPV6,"[""IPV6"", ""ICMP""]",True
+CVE-2021-27854,IPV6,"[""IPV6"", ""ICMP""]",True
+CVE-2021-27853,IPV6,"[""IPV6"", ""ARP""]",True
+CVE-2015-8960,TLS,"[""TLS"", ""TCP""]",True
+CVE-2007-2242,IPV6,"[""IPV6"", ""ICMP""]",True
+CVE-2018-5389,IKE,"[""IKE"", ""UDP""]",True
+CVE-2013-3464,ICMP,"[""ICMP"", ""UDP""]",True
+CVE-1999-0667,ARP,"[""ARP"", ""ICMP""]",True
+CVE-1999-0764,ARP,"[""ARP"", ""ICMP""]",True
+CVE-2024-3661,DHCP,"[""DHCP"", ""UDP""]",True
+CVE-1999-0444,ARP,"[""ARP"", ""ICMP""]",True
+CVE-1999-0763,ARP,"[""ARP"", ""ICMP""]",True
+CVE-2000-0612,ARP,"[""ARP"", ""ICMP""]",True
+CVE-2000-0914,ARP,"[""ARP"", ""ICMP""]",True
+CVE-2001-0115,ARP,[],False
+CVE-2002-0884,ARP,"[""ARP"", ""UDP""]",True
+CVE-2001-0650,BGP,"[""BGP"", ""TCP""]",True
+CVE-2002-0438,ARP,"[""ARP"", ""ICMP""]",True
+CVE-2004-0230,BGP,"[""TCP"", ""BGP""]",True
+CVE-2004-0589,BGP,"[""BGP"", ""TCP""]",True
+CVE-2005-0196,BGP,"[""BGP"", ""TCP""]",True
+CVE-2005-1279,BGP,"[""BGP"", ""LDP"", ""TCP""]",True
+CVE-2002-1355,BGP,"[""BGP"", ""TCP""]",True
+CVE-2005-1267,BGP,"[""BGP"", ""TCP""]",True
+CVE-2003-0858,BGP,[],False
+CVE-2001-0895,ARP,"[""ARP"", ""ICMP""]",True
+CVE-2002-1350,BGP,"[""BGP"", ""TCP""]",True
+CVE-2006-2224,BGP,"[""RIP"", ""UDP""]",False
+CVE-1999-0006,POP3,"[""POP3"", ""TCP""]",True
+CVE-1999-0822,POP3,"[""POP3"", ""TCP""]",True
+CVE-1999-1190,POP3,"[""POP3"", ""TCP""]",True
+CVE-1999-0494,POP3,"[""POP3"", ""TCP""]",True
+CVE-2000-0096,POP3,[],False
+CVE-1999-1511,POP3,"[""POP3"", ""SMTP"", ""TCP""]",True
+CVE-2000-0960,POP3,"[""POP3"", ""TCP""]",True
+CVE-1999-0673,POP3,"[""POP3"", ""TCP""]",True
+CVE-1999-0242,POP3,"[""POP3"", ""TCP""]",True
+CVE-1999-1366,POP3,[],False
+CVE-1999-0368,FTP,"[""FTP"", ""TCP""]",True
+CVE-1999-0076,FTP,"[""FTP"", ""TCP""]",True
+CVE-1999-0017,FTP,"[""FTP"", ""TCP""]",True
+CVE-1999-0950,FTP,"[""FTP"", ""TCP""]",True
+CVE-1999-0200,FTP,"[""FTP"", ""TCP""]",True
+CVE-1999-0349,FTP,"[""FTP"", ""TCP""]",True
+CVE-1999-0878,FTP,"[""FTP"", ""TCP""]",True
+CVE-1999-0527,FTP,"[""FTP"", ""TCP""]",True
+CVE-1999-0997,FTP,"[""FTP"", ""TCP""]",True
+CVE-2016-6817,HTTP/2,"[""HTTP"", ""TCP""]",True
+CVE-2016-1546,HTTP/2,"[""HTTP"", ""HTTPS"", ""TCP""]",True
+CVE-2024-27316,HTTP/2,"[""HTTP"", ""TCP""]",True
+CVE-2016-7153,HTTP/2,"[""HTTP"", ""HTTPS"", ""TCP""]",True
+CVE-2016-6581,HTTP/2,"[""HTTP"", ""TCP""]",True
+CVE-1999-0911,FTP,"[""FTP"", ""TCP""]",True
+CVE-2012-4930,HTTP/2,"[""HTTP"", ""HTTPS"", ""TLS"", ""TCP""]",True
+CVE-2018-11763,HTTP/2,"[""HTTP"", ""HTTPS"", ""TCP""]",True
+CVE-2019-10079,HTTP/2,"[""HTTP/2"", ""TCP""]",True
+CVE-2016-5396,HTTP/2,"[""HTTP"", ""TCP""]",True
+CVE-2020-11767,HTTP/2,"[""HTTPS"", ""TCP""]",False
+CVE-2016-6580,HTTP/2,"[""HTTP/2"", ""TCP""]",True
+CVE-2014-0133,HTTP/2,"[""HTTP"", ""TCP""]",True
+CVE-2015-3249,HTTP/2,"[""HTTP"", ""TCP""]",True
+CVE-2016-8740,HTTP/2,"[""HTTP"", ""HTTPS"", ""TCP""]",True
+CVE-2015-7218,HTTP/2,"[""HTTP"", ""TCP""]",True
+CVE-2016-4979,HTTP/2,"[""HTTP"", ""HTTPS"", ""TLS"", ""TCP""]",True
+CVE-2020-13943,HTTP/2,"[""HTTP"", ""HTTP/2"", ""TCP""]",True
+CVE-2016-2525,HTTP/2,"[""HTTP/2"", ""TCP""]",True
+CVE-2017-12270,HTTP/2,"[""HTTP/2"", ""TCP""]",True
+CVE-2014-1582,HTTP/2,"[""HTTP"", ""HTTPS"", ""TLS"", ""TCP""]",True
+CVE-2021-21295,HTTP/2,"[""HTTP"", ""HTTP/2"", ""TCP""]",True
+CVE-2014-3166,HTTP/2,"[""HTTP"", ""HTTPS"", ""TCP""]",True
+CVE-2022-28321,DNS,"[""SSH"", ""TCP"", ""DNS"", ""UDP""]",True
+CVE-2024-6119,DNS,"[""TLS"", ""TCP""]",False
+CVE-2025-31117,DNS,"[""HTTP"", ""DNS"", ""TCP"", ""UDP""]",True
+CVE-2022-31087,DHCP,"[""HTTP"", ""HTTPS"", ""LDAP"", ""TCP""]",False
+CVE-2021-31378,DHCP,"[""RADIUS"", ""UDP"", ""DHCP"", ""TCP""]",True
+CVE-2019-19941,DHCP,"[""DHCP"", ""DNS"", ""UDP""]",True
+CVE-2024-20906,ICMP,"[""ICMP""]",True
+CVE-2020-3190,ICMP,"[""ICMP"", ""IPSEC"", ""UDP""]",True
+CVE-2021-35236,SSL,"[""HTTPS"", ""TLS""]",True
+CVE-2023-23130,SSL,"[""HTTP"", ""TCP""]",False
+CVE-2023-22391,ICMP,"[""BGP"", ""ICMP"", ""ICMPV6"", ""UDP"", ""TCP""]",True
+CVE-2019-6143,SSL,"[""LDAP"", ""IPSEC"", ""SSL"", ""TCP"", ""HTTPS""]",True
+CVE-2022-31084,DHCP,"[""HTTP"", ""HTTPS"", ""LDAP"", ""TCP""]",False
+CVE-2021-28363,SSL,"[""HTTPS"", ""TLS"", ""TCP""]",True
+CVE-2022-31085,DHCP,"[""LDAP"", ""HTTP"", ""HTTPS""]",False
+CVE-2019-1010206,SSL,"[""HTTPS"", ""TLS"", ""TCP""]",True
+CVE-2022-24766,SSL,"[""HTTP"", ""HTTPS"", ""TLS"", ""TCP""]",True
+CVE-2023-49288,FTP,"[""HTTP"", ""HTTPS"", ""FTP"", ""TCP""]",True
+CVE-2023-49285,FTP,"[""HTTP"", ""HTTPS"", ""TCP""]",False
+CVE-2023-46728,FTP,"[""HTTP"", ""HTTPS"", ""FTP"", ""TCP""]",True
+CVE-2019-0033,ARP,"[""ARP"", ""ICMP"", ""IPV4""]",True
+CVE-2014-8428,SSH,"[""SSH"", ""TCP""]",True
+CVE-2018-5413,SSH,"[""SSH"", ""TCP""]",True
+CVE-2023-25804,SSH,"[""HTTP"", ""HTTPS"", ""SSH"", ""TCP""]",True
+CVE-2024-57974,ARP,"[""UDP""]",False
+CVE-2024-28112,BGP,"[""HTTP"", ""HTTPS"", ""BGP"", ""TCP""]",True
+CVE-2022-2351,SMTP,[],False
+CVE-2023-1090,SMTP,"[""HTTP"", ""HTTPS"", ""SMTP""]",True
+CVE-2023-2472,SMTP,"[""HTTP"", ""HTTPS"", ""SMTP""]",True
+CVE-2023-2062,FTP,"[""FTP"", ""TCP""]",True
+CVE-2023-27535,FTP,"[""FTP"", ""TCP""]",True
+CVE-2017-11194,ARP,"[""HTTP"", ""HTTPS"", ""TCP""]",False
+CVE-2021-22946,POP3,"[""IMAP"", ""POP3"", ""FTP"", ""TLS"", ""TCP""]",True
+CVE-2023-51719,ICMP,"[""HTTP"", ""HTTPS"", ""TCP""]",False
+CVE-2023-23566,POP3,"[""IMAP"", ""POP3"", ""TCP""]",True
+CVE-2024-28114,BGP,"[""BGP"", ""TCP""]",True
+CVE-2024-24568,HTTP/2,"[""HTTP"", ""TCP""]",True

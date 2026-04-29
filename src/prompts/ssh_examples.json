@@ -15,13 +15,6 @@
       "Explanation": "This CVE is classified as 'Related' because it involves SSH key validation, a core component of the SSH protocol's host authentication mechanism. Insufficient validation of SSH keys allows man-in-the-middle attacks during SSH sessions between Junos Space and managed devices, directly undermining the protocol's security model. The origin is 'Implementation' because the SSH specification requires proper key verification \u2014 the flaw is in Junos Space's failure to implement it correctly."
     },
     {
-      "CVE_ID": "CVE-2023-48795",
-      "Description": "The SSH transport protocol with certain OpenSSH extensions allows remote attackers to bypass integrity checks such that some packets are omitted from the extension negotiation message, and a client and server may consequently end up with a connection for which some security features have been downgraded or disabled, aka a Terrapin attack.",
-      "SSH_Related": "Related",
-      "Origin": "Logic",
-      "Explanation": "This CVE is classified as 'Related' because it is a flaw in the SSH Binary Packet Protocol (BPP) itself \u2014 specifically in how the handshake phase uses sequence numbers during extension negotiation. The Terrapin attack allows an attacker to manipulate the sequence numbers to delete packets during the handshake, downgrading or disabling security features like keystroke timing obfuscation. The origin is 'Logic' because the vulnerability is inherent in the protocol's design \u2014 the way sequence numbers interact with extension negotiation creates a window for prefix truncation, which is an algorithmic/design flaw in the SSH specification rather than a coding error."
-    },
-    {
       "CVE_ID": "CVE-2001-0872",
       "Description": "OpenSSH 3.0.1 and earlier with UseLogin enabled does not properly cleanse critical environment variables such as LD_PRELOAD, which allows local users to gain root privileges.",
       "Origin": "Implementation",
@@ -38,6 +31,13 @@
       "Description": "A vulnerability in the SSH management feature of multiple Cisco Access Points (APs) platforms could allow a local, authenticated user to modify files on the affected device and possibly gain escalated privileges. The vulnerability is due to improper checking on file operations within the SSH management interface. A network administrator user could exploit this vulnerability by accessing an affected device through SSH management to make a configuration change. A successful exploit could allow the attacker to gain privileges equivalent to the root user.",
       "Origin": "Implementation",
       "Explanation": "This CVE is Related to SSH."
+    },
+    {
+      "CVE_ID": "CVE-2001-1382",
+      "Description": "The \"echo simulation\" traffic analysis countermeasure in OpenSSH before 2.9.9p2 sends an additional echo packet after the password and carriage return is entered, which could allow remote attackers to determine that the countermeasure is being used.",
+      "SSH_Related": "Related",
+      "Origin": "Implementation",
+      "Explanation": "This CVE is classified as 'Related' because it highlights a flaw in the implementation of the echo simulation countermeasure in OpenSSH, which is designed to enhance security during password entry. The additional echo packet sent after the password could inadvertently reveal to an attacker that the countermeasure is active, thus compromising the intended security benefit of the protocol. The origin is 'Implementation' because the issue arises from how OpenSSH has implemented the countermeasure, rather than a flaw in the SSH protocol itself."
     }
   ],
   "Dependent": [
