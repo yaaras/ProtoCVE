@@ -19,9 +19,18 @@ DEFAULT_OUTPUT_DIR = Path(__file__).parent.parent / "output"
 # Protocol Vector encoding (paper format)
 # Only include Directly Related (DR) and Dependent (DP) - Unrelated protocols are filtered out
 REL_CODES = {"Related": "DR", "Directly Related": "DR", "Dependent": "DP"}
-REL_LABELS = {"Related": "Directly Related", "Directly Related": "Directly Related", "Dependent": "Dependent"}
+REL_LABELS = {
+    "Related": "Directly Related",
+    "Directly Related": "Directly Related",
+    "Dependent": "Dependent",
+}
 ORIGIN_CODES = {"Implementation": "IM", "Logic": "LG", "Unknown": "UC", "Unclear": "UC"}
-ORIGIN_LABELS = {"Implementation": "Implementation", "Logic": "Logic", "Unknown": "Unclear", "Unclear": "Unclear"}
+ORIGIN_LABELS = {
+    "Implementation": "Implementation",
+    "Logic": "Logic",
+    "Unknown": "Unclear",
+    "Unclear": "Unclear",
+}
 
 
 def analyze_pass1(pass1_file: Path):
@@ -50,10 +59,14 @@ def analyze_pass1(pass1_file: Path):
     stats = {
         "total_cves": total_cves,
         "cves_with_protocols": cves_with_protocols,
-        "pct_with_protocols": 100 * cves_with_protocols / total_cves if total_cves else 0,
+        "pct_with_protocols": 100 * cves_with_protocols / total_cves
+        if total_cves
+        else 0,
         "unique_protocols": len(protocol_counts),
         "top_protocols": protocol_counts.most_common(30),
-        "avg_protocols_per_cve": sum(protocols_per_cve) / len(protocols_per_cve) if protocols_per_cve else 0,
+        "avg_protocols_per_cve": sum(protocols_per_cve) / len(protocols_per_cve)
+        if protocols_per_cve
+        else 0,
     }
 
     return stats
@@ -104,9 +117,7 @@ def analyze_pass2(pass2_file: Path):
 
     # Sort by total count
     sorted_protocols = sorted(
-        protocol_stats.items(),
-        key=lambda x: x[1]["total"],
-        reverse=True
+        protocol_stats.items(), key=lambda x: x[1]["total"], reverse=True
     )
 
     stats = {
@@ -155,15 +166,17 @@ def generate_protocol_vectors(pass2_file: Path, pv_file: Path):
             rel_label = REL_LABELS.get(relationship, relationship)
             orig_label = ORIGIN_LABELS.get(origin, origin)
 
-            cve_protocols[cve_id].append({
-                "protocol": protocol,
-                "relationship": relationship,
-                "origin": origin,
-                "rel_code": rel_code,
-                "orig_code": orig_code,
-                "rel_label": rel_label,
-                "orig_label": orig_label,
-            })
+            cve_protocols[cve_id].append(
+                {
+                    "protocol": protocol,
+                    "relationship": relationship,
+                    "origin": origin,
+                    "rel_code": rel_code,
+                    "orig_code": orig_code,
+                    "rel_label": rel_label,
+                    "orig_label": orig_label,
+                }
+            )
 
             if cve_id not in cve_descriptions:
                 cve_descriptions[cve_id] = row.get("description", "")[:200]
@@ -175,23 +188,38 @@ def generate_protocol_vectors(pass2_file: Path, pv_file: Path):
             continue
 
         # Sort: Directly Related first, then Dependent; alphabetically within each
-        protocols.sort(key=lambda x: (0 if x["relationship"] in ["Related", "Directly Related"] else 1, x["protocol"]))
+        protocols.sort(
+            key=lambda x: (
+                0 if x["relationship"] in ["Related", "Directly Related"] else 1,
+                x["protocol"],
+            )
+        )
 
         # Build compact PV string: PV:1.0/HTTP:DR.IM/TLS:D.IM
-        pv_parts = [f"{p['protocol']}:{p['rel_code']}.{p['orig_code']}" for p in protocols]
+        pv_parts = [
+            f"{p['protocol']}:{p['rel_code']}.{p['orig_code']}" for p in protocols
+        ]
         pv_compact = "PV:1.0/" + "/".join(pv_parts)
 
         # Build human-readable: HTTP (Implementation, Directly Related) | TLS (Implementation, Dependent)
         # Group by relationship type using &, separate groups with |
-        related_protos = [p for p in protocols if p["relationship"] in ["Related", "Directly Related"]]
+        related_protos = [
+            p for p in protocols if p["relationship"] in ["Related", "Directly Related"]
+        ]
         dependent_protos = [p for p in protocols if p["relationship"] == "Dependent"]
 
         human_parts = []
         if related_protos:
-            related_strs = [f"{p['protocol']} ({p['orig_label']}, {p['rel_label']})" for p in related_protos]
+            related_strs = [
+                f"{p['protocol']} ({p['orig_label']}, {p['rel_label']})"
+                for p in related_protos
+            ]
             human_parts.append(" & ".join(related_strs))
         if dependent_protos:
-            dep_strs = [f"{p['protocol']} ({p['orig_label']}, {p['rel_label']})" for p in dependent_protos]
+            dep_strs = [
+                f"{p['protocol']} ({p['orig_label']}, {p['rel_label']})"
+                for p in dependent_protos
+            ]
             human_parts.append(" & ".join(dep_strs))
 
         pv_human = " | ".join(human_parts)
@@ -200,20 +228,30 @@ def generate_protocol_vectors(pass2_file: Path, pv_file: Path):
         related_count = len(related_protos)
         dependent_count = len(dependent_protos)
 
-        results.append({
-            "cve_id": cve_id,
-            "protocol_vector": pv_compact,
-            "protocol_vector_human": pv_human,
-            "protocol_count": len(protocols),
-            "related_count": related_count,
-            "dependent_count": dependent_count,
-            "protocols": json.dumps([p["protocol"] for p in protocols]),
-            "description": cve_descriptions.get(cve_id, ""),
-        })
+        results.append(
+            {
+                "cve_id": cve_id,
+                "protocol_vector": pv_compact,
+                "protocol_vector_human": pv_human,
+                "protocol_count": len(protocols),
+                "related_count": related_count,
+                "dependent_count": dependent_count,
+                "protocols": json.dumps([p["protocol"] for p in protocols]),
+                "description": cve_descriptions.get(cve_id, ""),
+            }
+        )
 
     # Save to CSV
-    fieldnames = ["cve_id", "protocol_vector", "protocol_vector_human", "protocol_count",
-                  "related_count", "dependent_count", "protocols", "description"]
+    fieldnames = [
+        "cve_id",
+        "protocol_vector",
+        "protocol_vector_human",
+        "protocol_count",
+        "related_count",
+        "dependent_count",
+        "protocols",
+        "description",
+    ]
 
     with open(pv_file, "w", newline="") as f:
         writer = csv.DictWriter(f, fieldnames=fieldnames)
@@ -242,10 +280,12 @@ def print_summary(pass1_stats, pass2_stats):
     if pass1_stats:
         print("\n--- Pass 1: Protocol Detection ---")
         print(f"Total CVEs analyzed:        {pass1_stats['total_cves']:,}")
-        print(f"CVEs with protocols:        {pass1_stats['cves_with_protocols']:,} ({pass1_stats['pct_with_protocols']:.1f}%)")
+        print(
+            f"CVEs with protocols:        {pass1_stats['cves_with_protocols']:,} ({pass1_stats['pct_with_protocols']:.1f}%)"
+        )
         print(f"Unique protocols found:     {pass1_stats['unique_protocols']}")
         print(f"Avg protocols per CVE:      {pass1_stats['avg_protocols_per_cve']:.2f}")
-        print(f"\nTop 15 protocols:")
+        print("\nTop 15 protocols:")
         for proto, count in pass1_stats["top_protocols"][:15]:
             print(f"  {proto:<20} {count:>6,}")
 
@@ -253,30 +293,36 @@ def print_summary(pass1_stats, pass2_stats):
         print("\n--- Pass 2: Classification ---")
         print(f"Total classifications:      {pass2_stats['total_classifications']:,}")
 
-        print(f"\nRelationship distribution:")
+        print("\nRelationship distribution:")
         for rel, count in sorted(pass2_stats["relationship_distribution"].items()):
             pct = 100 * count / pass2_stats["total_classifications"]
             print(f"  {rel:<15} {count:>6,} ({pct:.1f}%)")
 
-        print(f"\nOrigin distribution:")
+        print("\nOrigin distribution:")
         for orig, count in sorted(pass2_stats["origin_distribution"].items()):
             pct = 100 * count / pass2_stats["total_classifications"]
             print(f"  {orig:<15} {count:>6,} ({pct:.1f}%)")
 
-        print(f"\nTop 15 protocols by classification count:")
-        print(f"{'Protocol':<15} {'Total':>7} {'Related':>8} {'Dependent':>10} {'Unrelated':>10} {'Logic%':>8}")
+        print("\nTop 15 protocols by classification count:")
+        print(
+            f"{'Protocol':<15} {'Total':>7} {'Related':>8} {'Dependent':>10} {'Unrelated':>10} {'Logic%':>8}"
+        )
         print("-" * 65)
         for proto, stats in pass2_stats["top_protocols"][:15]:
-            print(f"{proto:<15} {stats['total']:>7,} {stats['related']:>8,} "
-                  f"{stats['dependent']:>10,} {stats['unrelated']:>10,} "
-                  f"{stats['pct_logic']:>7.1f}%")
+            print(
+                f"{proto:<15} {stats['total']:>7,} {stats['related']:>8,} "
+                f"{stats['dependent']:>10,} {stats['unrelated']:>10,} "
+                f"{stats['pct_logic']:>7.1f}%"
+            )
 
     print("\n" + "=" * 70)
 
 
 def main():
     parser = argparse.ArgumentParser(description="Analyze ProtoCVE results")
-    parser.add_argument("--output-dir", default=str(DEFAULT_OUTPUT_DIR), help="Output directory")
+    parser.add_argument(
+        "--output-dir", default=str(DEFAULT_OUTPUT_DIR), help="Output directory"
+    )
     args = parser.parse_args()
 
     output_dir = Path(args.output_dir)

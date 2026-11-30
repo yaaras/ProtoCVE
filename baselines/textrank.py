@@ -45,9 +45,9 @@ def _tokenize(text: str) -> list[list[str]]:
         words = word_tokenize(sent.lower())
         tagged = nltk.pos_tag(words)
         filtered = [
-            w for w, pos in tagged
-            if w.isalpha() and len(w) > 2 and w not in STOP_WORDS
-            and pos in ALLOWED_POS
+            w
+            for w, pos in tagged
+            if w.isalpha() and len(w) > 2 and w not in STOP_WORDS and pos in ALLOWED_POS
         ]
         result.append(filtered)
     return result
@@ -89,7 +89,7 @@ def extract_keywords(
         scores = nx.pagerank(graph, weight="weight")
         ranked = sorted(scores.items(), key=lambda x: x[1], reverse=True)
         # Over-generate candidates, then filter
-        candidates = [word for word, _ in ranked[:n * 5]]
+        candidates = [word for word, _ in ranked[: n * 5]]
         results[proto] = filter_keywords(candidates, proto, n * 3)
 
     return results

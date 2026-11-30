@@ -1,0 +1,50 @@
+{
+ "CVE-2001-0872": {
+  "vuln": 346,
+  "exposed": 205,
+  "aliyun": 4,
+  "aliyun_ssh_module": 2
+ },
+ "CVE-2001-1382": {
+  "vuln": 228,
+  "exposed": 112,
+  "aliyun": 2,
+  "aliyun_ssh_module": 0
+ },
+ "CVE-2002-0639": {
+  "vuln": 556,
+  "exposed": 420,
+  "aliyun": 23,
+  "aliyun_ssh_module": 22
+ },
+ "CVE-2008-3844": {
+  "vuln": 19934557,
+  "exposed": 3413804,
+  "aliyun": 16160462,
+  "aliyun_ssh_module": 492705
+ },
+ "CVE-2010-4478": {
+  "vuln": 1256983,
+  "exposed": 148094,
+  "aliyun": 1070449,
+  "aliyun_ssh_module": 12151
+ },
+ "CVE-2016-3654": {
+  "vuln": 4,
+  "exposed": 0,
+  "aliyun": 0,
+  "aliyun_ssh_module": 0
+ },
+ "CVE-2018-15473": {
+  "vuln": 15578017,
+  "exposed": 1080427,
+  "aliyun": 14182092,
+  "aliyun_ssh_module": 211928
+ },
+ "CVE-2019-6110": {
+  "vuln": 16259268,
+  "exposed": 1132207,
+  "aliyun": 14791789,
+  "aliyun_ssh_module": 213872
+ }
+}

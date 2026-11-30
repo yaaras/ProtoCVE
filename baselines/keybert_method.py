@@ -60,8 +60,12 @@ def extract_keywords(
         # Use protocol-related seed keywords to guide toward security terms
         full_name = WIKI_QUERIES.get(proto, proto)
         seed = [
-            "vulnerability", "exploit", "attack", "security",
-            full_name.lower(), proto.lower(),
+            "vulnerability",
+            "exploit",
+            "attack",
+            "security",
+            full_name.lower(),
+            proto.lower(),
         ]
 
         # Over-generate candidates, then filter

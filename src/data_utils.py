@@ -8,7 +8,7 @@ and provides stratified sampling for few-shot prompt construction.
 import csv
 import json
 import random
-from dataclasses import dataclass, field
+from dataclasses import dataclass
 from pathlib import Path
 
 RELATION_CLASSES = ("Directly Related", "Dependent", "Unrelated")
@@ -19,11 +19,17 @@ EXAMPLES_DIR = Path(__file__).parent / "prompts"
 
 # Canonical protocol name mapping for matching variants.
 _PROTOCOL_ALIASES: dict[str, str] = {
-    "TLS": "SSL", "SSL/TLS": "SSL", "TLS/SSL": "SSL",
+    "TLS": "SSL",
+    "SSL/TLS": "SSL",
+    "TLS/SSL": "SSL",
     "DHCPV6": "DHCP",
-    "HTTP/2": "HTTP", "HTTP2": "HTTP", "HTTP/1.1": "HTTP",
+    "HTTP/2": "HTTP",
+    "HTTP2": "HTTP",
+    "HTTP/1.1": "HTTP",
     "ICMPV6": "ICMP",
-    "SSHV2": "SSH", "SSH-2": "SSH", "SSH2": "SSH",
+    "SSHV2": "SSH",
+    "SSH-2": "SSH",
+    "SSH2": "SSH",
     "DNSSEC": "DNS",
 }
 
@@ -90,30 +96,31 @@ def load_dataset(path: Path = DATA_PATH) -> list[CVERecord]:
     with open(path, newline="", encoding="utf-8") as f:
         reader = csv.DictReader(f)
         for row in reader:
-            records.append(CVERecord(
-                cve_id=row["CVE-ID"].strip(),
-                description=row["Description"].strip(),
-                protocol=row.get("Protocol", "").strip(),
-                origin=normalize_origin(row.get("Origin", "")),
-                relation=normalize_relation(row.get("Relation", "")),
-                is_protocol=row.get("isProtocol", "").strip().lower() == "true",
-                cwe_id=row.get("CWE-ID", "").strip(),
-                severity=row.get("Severity", "").strip(),
-                raw_origin=row.get("Origin", "").strip(),
-                raw_relation=row.get("Relation", "").strip(),
-                vendor=row.get("Vendor", "").strip(),
-                software=row.get("Software", "").strip(),
-            ))
+            records.append(
+                CVERecord(
+                    cve_id=row["CVE-ID"].strip(),
+                    description=row["Description"].strip(),
+                    protocol=row.get("Protocol", "").strip(),
+                    origin=normalize_origin(row.get("Origin", "")),
+                    relation=normalize_relation(row.get("Relation", "")),
+                    is_protocol=row.get("isProtocol", "").strip().lower() == "true",
+                    cwe_id=row.get("CWE-ID", "").strip(),
+                    severity=row.get("Severity", "").strip(),
+                    raw_origin=row.get("Origin", "").strip(),
+                    raw_relation=row.get("Relation", "").strip(),
+                    vendor=row.get("Vendor", "").strip(),
+                    software=row.get("Software", "").strip(),
+                )
+            )
     return records
 
 
 def get_labeled_records(records: list[CVERecord]) -> list[CVERecord]:
     """Filter to records that have protocol, relation, AND origin labels."""
     return [
-        r for r in records
-        if r.protocol
-        and r.relation in RELATION_CLASSES
-        and r.origin in ORIGIN_CLASSES
+        r
+        for r in records
+        if r.protocol and r.relation in RELATION_CLASSES and r.origin in ORIGIN_CLASSES
     ]
 
 
@@ -186,7 +193,9 @@ def _detect_protocol_from_filename(path: Path) -> str:
 
 
 def _parse_example_entry(
-    entry: dict, protocol: str, relation: str,
+    entry: dict,
+    protocol: str,
+    relation: str,
 ) -> CVERecord:
     """Parse a single JSON example entry into a CVERecord with reasoning."""
     # Origin field may be absent (e.g., DNS examples don't have it)

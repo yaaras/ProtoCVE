@@ -4,7 +4,6 @@ Shared utilities for ProtoCVE pipeline.
 
 import json
 import csv
-import os
 from pathlib import Path
 from datetime import datetime
 from typing import Iterator

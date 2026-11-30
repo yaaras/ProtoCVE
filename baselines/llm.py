@@ -100,13 +100,17 @@ def extract_keywords(
                 {
                     "role": "system",
                     "content": SYSTEM_PROMPT.format(
-                        n=n, protocol=proto, protocol_list=protocol_list,
+                        n=n,
+                        protocol=proto,
+                        protocol_list=protocol_list,
                     ),
                 },
                 {
                     "role": "user",
                     "content": USER_PROMPT.format(
-                        protocol=proto, n=n, other_protocols=other_str,
+                        protocol=proto,
+                        n=n,
+                        other_protocols=other_str,
                     ),
                 },
             ],

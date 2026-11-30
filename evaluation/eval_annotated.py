@@ -27,7 +27,11 @@ sys.path.insert(0, str(Path(__file__).parent.parent.parent))  # cvep
 from openai import OpenAI
 
 from prompts.templates import SYSTEM_PROMPT_DISCOVERY, USER_PROMPT_DISCOVERY
-from data_utils import load_few_shot_pool, sample_few_shot_examples, get_few_shot_cve_ids
+from data_utils import (
+    load_few_shot_pool,
+    sample_few_shot_examples,
+    get_few_shot_cve_ids,
+)
 from prompts import CONFIG_BY_NAME, get_config
 from llm_classifier import LLMClassifier
 from utils import log
@@ -43,28 +47,35 @@ def load_annotated_dataset():
     with open(DATASET_PATH) as f:
         reader = csv.DictReader(f)
         for row in reader:
-            rows.append({
-                "cve_id": row["CVE-ID"],
-                "description": row["Description"],
-                "protocol": row["Protocol"].upper(),
-                "relation": row["Relation"],
-                "origin": row["Origin"],
-                "vendor": row.get("Vendor", ""),
-                "software": row.get("Software", ""),
-            })
+            rows.append(
+                {
+                    "cve_id": row["CVE-ID"],
+                    "description": row["Description"],
+                    "protocol": row["Protocol"].upper(),
+                    "relation": row["Relation"],
+                    "origin": row["Origin"],
+                    "vendor": row.get("Vendor", ""),
+                    "software": row.get("Software", ""),
+                }
+            )
     return rows
 
 
-def discover_protocols(client: OpenAI, cve_id: str, description: str, model: str) -> list[str]:
+def discover_protocols(
+    client: OpenAI, cve_id: str, description: str, model: str
+) -> list[str]:
     """Pass 1: Discover protocols."""
     try:
         response = client.chat.completions.create(
             model=model,
             messages=[
                 {"role": "system", "content": SYSTEM_PROMPT_DISCOVERY},
-                {"role": "user", "content": USER_PROMPT_DISCOVERY.format(
-                    cve_id=cve_id, description=description
-                )},
+                {
+                    "role": "user",
+                    "content": USER_PROMPT_DISCOVERY.format(
+                        cve_id=cve_id, description=description
+                    ),
+                },
             ],
             temperature=0,
             max_tokens=256,
@@ -96,10 +107,20 @@ def main():
     parser.add_argument("--model", default="gpt-4o-mini", help="Model to use")
     parser.add_argument("--config", default=DEFAULT_CONFIG, help="Prompt config name")
     parser.add_argument("--workers", type=int, default=5, help="Concurrent workers")
-    parser.add_argument("--output-dir", default=str(DEFAULT_OUTPUT_DIR), help="Output directory")
-    parser.add_argument("--seed", type=int, default=42, help="Random seed for few-shot sampling")
-    parser.add_argument("--skip-pass1", action="store_true", help="Skip Pass 1 (protocol detection)")
-    parser.add_argument("--exclude-fewshot", action="store_true", help="Exclude few-shot examples from evaluation")
+    parser.add_argument(
+        "--output-dir", default=str(DEFAULT_OUTPUT_DIR), help="Output directory"
+    )
+    parser.add_argument(
+        "--seed", type=int, default=42, help="Random seed for few-shot sampling"
+    )
+    parser.add_argument(
+        "--skip-pass1", action="store_true", help="Skip Pass 1 (protocol detection)"
+    )
+    parser.add_argument(
+        "--exclude-fewshot",
+        action="store_true",
+        help="Exclude few-shot examples from evaluation",
+    )
     args = parser.parse_args()
 
     output_dir = Path(args.output_dir)
@@ -110,7 +131,9 @@ def main():
         log(f"Unknown config: {args.config}. Available: {list(CONFIG_BY_NAME.keys())}")
         sys.exit(1)
     config = get_config(args.config)
-    log(f"Using config: {args.config} ({config.shot_count}-shot, CoT={config.use_cot}, CPE={config.include_cpe})")
+    log(
+        f"Using config: {args.config} ({config.shot_count}-shot, CoT={config.use_cot}, CPE={config.include_cpe})"
+    )
 
     # Load few-shot pool
     few_shot_pool = load_few_shot_pool()
@@ -127,7 +150,7 @@ def main():
         log(f"Excluded {original_count - len(dataset)} few-shot examples")
 
     if args.limit:
-        dataset = dataset[:args.limit]
+        dataset = dataset[: args.limit]
     log(f"Loaded {len(dataset)} CVEs from annotated dataset")
 
     client = OpenAI()
@@ -155,7 +178,9 @@ def main():
             return p.replace("/", "")
 
         def run_pass1(row):
-            protocols = discover_protocols(client, row["cve_id"], row["description"], args.model)
+            protocols = discover_protocols(
+                client, row["cve_id"], row["description"], args.model
+            )
             gt_protocol = row["protocol"]
             gt_norm = normalize_protocol_name(gt_protocol)
             discovered_norm = {normalize_protocol_name(p) for p in protocols}
@@ -165,7 +190,8 @@ def main():
                 gt_found = False
             else:
                 gt_found = (
-                    gt_norm in discovered_norm or
+                    gt_norm in discovered_norm
+                    or
                     # HTTP/2 also matches if HTTP found
                     (gt_norm == "HTTP/2" and "HTTP" in discovered_norm)
                 )
@@ -186,8 +212,10 @@ def main():
 
         # Pass 1 metrics
         gt_found_count = sum(1 for r in pass1_results if r["gt_found"])
-        log(f"\nPass 1 Results:")
-        log(f"  Ground truth protocol found: {gt_found_count}/{len(pass1_results)} ({100*gt_found_count/len(pass1_results):.1f}%)")
+        log("\nPass 1 Results:")
+        log(
+            f"  Ground truth protocol found: {gt_found_count}/{len(pass1_results)} ({100 * gt_found_count / len(pass1_results):.1f}%)"
+        )
 
         # Count discovered protocols
         all_discovered = Counter()
@@ -198,15 +226,25 @@ def main():
 
         # Save Pass 1 results
         with open(output_dir / "pass1_eval.csv", "w", newline="") as f:
-            writer = csv.DictWriter(f, fieldnames=["cve_id", "ground_truth_protocol", "discovered_protocols", "gt_found"])
+            writer = csv.DictWriter(
+                f,
+                fieldnames=[
+                    "cve_id",
+                    "ground_truth_protocol",
+                    "discovered_protocols",
+                    "gt_found",
+                ],
+            )
             writer.writeheader()
             for r in pass1_results:
-                writer.writerow({
-                    "cve_id": r["cve_id"],
-                    "ground_truth_protocol": r["ground_truth_protocol"],
-                    "discovered_protocols": json.dumps(r["discovered_protocols"]),
-                    "gt_found": r["gt_found"],
-                })
+                writer.writerow(
+                    {
+                        "cve_id": r["cve_id"],
+                        "ground_truth_protocol": r["ground_truth_protocol"],
+                        "discovered_protocols": json.dumps(r["discovered_protocols"]),
+                        "gt_found": r["gt_found"],
+                    }
+                )
 
     # Pass 2: Classification using LLMClassifier with few-shot examples
     log(f"\nRunning Pass 2: Classification ({args.config})...")
@@ -266,30 +304,42 @@ def main():
     # Pass 2 metrics
     rel_correct = sum(1 for r in pass2_results if r["relation_correct"])
     orig_correct = sum(1 for r in pass2_results if r["origin_correct"])
-    both_correct = sum(1 for r in pass2_results if r["relation_correct"] and r["origin_correct"])
+    both_correct = sum(
+        1 for r in pass2_results if r["relation_correct"] and r["origin_correct"]
+    )
 
     log(f"\nPass 2 Results ({args.config}):")
-    log(f"  Relation accuracy: {rel_correct}/{len(pass2_results)} ({100*rel_correct/len(pass2_results):.1f}%)")
-    log(f"  Origin accuracy:   {orig_correct}/{len(pass2_results)} ({100*orig_correct/len(pass2_results):.1f}%)")
-    log(f"  Both correct:      {both_correct}/{len(pass2_results)} ({100*both_correct/len(pass2_results):.1f}%)")
+    log(
+        f"  Relation accuracy: {rel_correct}/{len(pass2_results)} ({100 * rel_correct / len(pass2_results):.1f}%)"
+    )
+    log(
+        f"  Origin accuracy:   {orig_correct}/{len(pass2_results)} ({100 * orig_correct / len(pass2_results):.1f}%)"
+    )
+    log(
+        f"  Both correct:      {both_correct}/{len(pass2_results)} ({100 * both_correct / len(pass2_results):.1f}%)"
+    )
 
     # Confusion matrix for relation
     rel_confusion = defaultdict(Counter)
     for r in pass2_results:
         rel_confusion[r["gt_relation"]][r["pred_relation"]] += 1
 
-    log(f"\nRelation confusion matrix:")
-    log(f"  {'GT \\ Pred':<20} {'Directly Related':>18} {'Dependent':>12} {'Unrelated':>12}")
+    log("\nRelation confusion matrix:")
+    log(
+        f"  {'GT \\ Pred':<20} {'Directly Related':>18} {'Dependent':>12} {'Unrelated':>12}"
+    )
     for gt in ["Directly Related", "Dependent", "Unrelated"]:
         row = rel_confusion[gt]
-        log(f"  {gt:<20} {row.get('Directly Related', 0):>18} {row.get('Dependent', 0):>12} {row.get('Unrelated', 0):>12}")
+        log(
+            f"  {gt:<20} {row.get('Directly Related', 0):>18} {row.get('Dependent', 0):>12} {row.get('Unrelated', 0):>12}"
+        )
 
     # Origin confusion matrix
     orig_confusion = defaultdict(Counter)
     for r in pass2_results:
         orig_confusion[r["gt_origin"]][r["pred_origin"]] += 1
 
-    log(f"\nOrigin confusion matrix:")
+    log("\nOrigin confusion matrix:")
     log(f"  {'GT \\ Pred':<15} {'Implementation':>15} {'Logic':>10}")
     for gt in ["Implementation", "Logic"]:
         row = orig_confusion[gt]
@@ -297,10 +347,20 @@ def main():
 
     # Save Pass 2 results
     with open(output_dir / "pass2_eval.csv", "w", newline="") as f:
-        writer = csv.DictWriter(f, fieldnames=[
-            "cve_id", "protocol", "gt_relation", "pred_relation", "relation_correct",
-            "gt_origin", "pred_origin", "origin_correct", "reasoning"
-        ])
+        writer = csv.DictWriter(
+            f,
+            fieldnames=[
+                "cve_id",
+                "protocol",
+                "gt_relation",
+                "pred_relation",
+                "relation_correct",
+                "gt_origin",
+                "pred_origin",
+                "origin_correct",
+                "reasoning",
+            ],
+        )
         writer.writeheader()
         writer.writerows(pass2_results)
 

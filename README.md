@@ -147,6 +147,21 @@ uv run evaluation/eval_leave_one_out.py
 uv run evaluation/eval_4proto_generalization.py
 ```
 
+Scripts behind the numbers in the NOMS 2027 version of the paper (255-CVE eval set = 373 labeled minus the few-shot pool):
+
+```bash
+uv run evaluation/phase1_model_comparison.py   # Phase 1 P/R/F1 per model
+uv run evaluation/phase1_lopo.py               # held-out-protocol recall
+uv run evaluation/phase2_all_configs.py        # all 34 Phase-2 configurations (resumable)
+uv run evaluation/phase2_paper_rederive.py     # per-class, n=373, GPT-4o, one-phase vs two-phase
+uv run evaluation/cross_family_comparison.py   # Claude and Gemini via Vertex AI (needs ANTHROPIC_VERTEX_PROJECT_ID + gcloud ADC)
+uv run analysis/eval_famous_2025_2026.py       # post-cutoff 2025/2026 CVEs (data/famous_2025_2026_cves.csv)
+```
+
+### Shodan Reachability Experiment
+
+See [`shodan/README.md`](shodan/README.md).
+
 ### Run on Full Corpus
 
 The corpus pipeline uses `3-shot-cot-cpe-diff` (cross-protocol examples) for better generalization across diverse protocols.
@@ -208,33 +223,6 @@ uv run src/pass2_classify.py --input output/pass1/pass1_results.csv --model gpt-
 | DP | Dependent-Related |
 | IM | Implementation flaw |
 | LG | Logic (specification) flaw |
-
-## Dashboard
-
-Interactive web dashboard for exploring corpus classification results:
-
-**Live**: https://yaaras.github.io/ProtoCVE/
-
-The dashboard is served from `docs/` via GitHub Pages:
-- `docs/index.html` — Single-page app with filters and charts
-- `docs/classifications.json` — Classification results
-
-### Generate Dashboard Data
-
-After running the corpus pipeline, generate the dashboard JSON:
-
-```bash
-python scripts/generate_dashboard_json.py \
-    --pass1 output/pass1/pass1_results.csv \
-    --pass2 output/pass2/pass2_results.csv \
-    --input output/input/all_cves.csv \
-    --yearly --docs-dir docs
-```
-
-This generates:
-- `docs/classifications.json` — Full dataset for stats page
-- `docs/data/cves_YYYY.json` — Yearly files for explorer
-- `docs/index.json` — Year index for lazy loading
 
 ## Baselines
 

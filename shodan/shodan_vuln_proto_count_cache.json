@@ -1,0 +1,1252 @@
+{
+  "CVE-2018-6789": {
+    "vuln_proto_count": 19713,
+    "proto_filter": "shodan.module:smtp",
+    "error": null
+  },
+  "CVE-1999-0223": {
+    "vuln_proto_count": 0,
+    "proto_filter": "shodan.module:dns-udp,dns-tcp",
+    "error": null
+  },
+  "CVE-1999-1085": {
+    "vuln_proto_count": 0,
+    "proto_filter": "shodan.module:ssh",
+    "error": null
+  },
+  "CVE-1999-1592": {
+    "vuln_proto_count": 0,
+    "proto_filter": "shodan.module:smtp",
+    "error": null
+  },
+  "CVE-2000-0075": {
+    "vuln_proto_count": 0,
+    "proto_filter": "shodan.module:smtp",
+    "error": null
+  },
+  "CVE-2000-0636": {
+    "vuln_proto_count": 0,
+    "proto_filter": "shodan.module:ftp",
+    "error": null
+  },
+  "CVE-2000-0990": {
+    "vuln_proto_count": 0,
+    "proto_filter": "shodan.module:smtp",
+    "error": null
+  },
+  "CVE-2000-1129": {
+    "vuln_proto_count": 0,
+    "proto_filter": "shodan.module:smtp",
+    "error": null
+  },
+  "CVE-2001-0872": {
+    "vuln_proto_count": 205,
+    "proto_filter": "shodan.module:ssh",
+    "error": null
+  },
+  "CVE-2001-1382": {
+    "vuln_proto_count": 112,
+    "proto_filter": "shodan.module:ssh",
+    "error": null
+  },
+  "CVE-2002-0639": {
+    "vuln_proto_count": 420,
+    "proto_filter": "shodan.module:ssh",
+    "error": null
+  },
+  "CVE-2002-0713": {
+    "vuln_proto_count": 0,
+    "proto_filter": "shodan.module:ftp",
+    "error": null
+  },
+  "CVE-2002-0840": {
+    "vuln_proto_count": 0,
+    "proto_filter": "shodan.module:dns-udp,dns-tcp",
+    "error": null
+  },
+  "CVE-2002-1244": {
+    "vuln_proto_count": 0,
+    "proto_filter": "shodan.module:ftp",
+    "error": null
+  },
+  "CVE-2002-1416": {
+    "vuln_proto_count": 0,
+    "proto_filter": "shodan.module:pop3",
+    "error": null
+  },
+  "CVE-2002-2121": {
+    "vuln_proto_count": 0,
+    "proto_filter": "shodan.module:smtp",
+    "error": null
+  },
+  "CVE-2003-0714": {
+    "vuln_proto_count": 0,
+    "proto_filter": "shodan.module:smtp",
+    "error": null
+  },
+  "CVE-2003-1119": {
+    "vuln_proto_count": 0,
+    "proto_filter": "shodan.module:ssh",
+    "error": null
+  },
+  "CVE-2003-1581": {
+    "vuln_proto_count": 0,
+    "proto_filter": "shodan.module:dns-udp,dns-tcp",
+    "error": null
+  },
+  "CVE-2005-0033": {
+    "vuln_proto_count": 0,
+    "proto_filter": "shodan.module:dns-udp,dns-tcp",
+    "error": null
+  },
+  "CVE-2005-1013": {
+    "vuln_proto_count": 0,
+    "proto_filter": "shodan.module:smtp",
+    "error": null
+  },
+  "CVE-2005-1781": {
+    "vuln_proto_count": 0,
+    "proto_filter": "shodan.module:smtp",
+    "error": null
+  },
+  "CVE-2005-2316": {
+    "vuln_proto_count": 0,
+    "proto_filter": "shodan.module:dns-udp,dns-tcp",
+    "error": null
+  },
+  "CVE-2005-3098": {
+    "vuln_proto_count": 0,
+    "proto_filter": "shodan.module:pop3",
+    "error": null
+  },
+  "CVE-2005-4471": {
+    "vuln_proto_count": 0,
+    "proto_filter": "shodan.module:pop3",
+    "error": null
+  },
+  "CVE-2006-4616": {
+    "vuln_proto_count": 0,
+    "proto_filter": "shodan.module:smtp",
+    "error": null
+  },
+  "CVE-2006-5551": {
+    "vuln_proto_count": 0,
+    "proto_filter": "shodan.module:smtp",
+    "error": null
+  },
+  "CVE-2007-2587": {
+    "vuln_proto_count": 0,
+    "proto_filter": "shodan.module:ftp",
+    "error": null
+  },
+  "CVE-2007-4565": {
+    "vuln_proto_count": 0,
+    "proto_filter": "shodan.module:smtp",
+    "error": null
+  },
+  "CVE-2007-5094": {
+    "vuln_proto_count": 0,
+    "proto_filter": "shodan.module:smtp",
+    "error": null
+  },
+  "CVE-2007-5375": {
+    "vuln_proto_count": 0,
+    "proto_filter": "shodan.module:dns-udp,dns-tcp",
+    "error": null
+  },
+  "CVE-2007-6424": {
+    "vuln_proto_count": 0,
+    "proto_filter": "shodan.module:dns-udp,dns-tcp",
+    "error": null
+  },
+  "CVE-2008-0590": {
+    "vuln_proto_count": 0,
+    "proto_filter": "shodan.module:ssh",
+    "error": null
+  },
+  "CVE-2008-0915": {
+    "vuln_proto_count": 0,
+    "proto_filter": "has_ssl:true",
+    "error": null
+  },
+  "CVE-2008-1576": {
+    "vuln_proto_count": 0,
+    "proto_filter": "shodan.module:smtp",
+    "error": null
+  },
+  "CVE-2008-1654": {
+    "vuln_proto_count": 0,
+    "proto_filter": "shodan.module:dns-udp,dns-tcp",
+    "error": null
+  },
+  "CVE-2008-3844": {
+    "vuln_proto_count": 3413804,
+    "proto_filter": "shodan.module:ssh",
+    "error": null
+  },
+  "CVE-2008-7074": {
+    "vuln_proto_count": 0,
+    "proto_filter": "shodan.module:smtp",
+    "error": null
+  },
+  "CVE-2009-1165": {
+    "vuln_proto_count": 0,
+    "proto_filter": "shodan.module:ssh",
+    "error": null
+  },
+  "CVE-2009-1592": {
+    "vuln_proto_count": 0,
+    "proto_filter": "shodan.module:ftp",
+    "error": null
+  },
+  "CVE-2009-3710": {
+    "vuln_proto_count": 0,
+    "proto_filter": "shodan.module:ssh",
+    "error": null
+  },
+  "CVE-2009-3837": {
+    "vuln_proto_count": 0,
+    "proto_filter": "shodan.module:pop3",
+    "error": null
+  },
+  "CVE-2009-4630": {
+    "vuln_proto_count": 0,
+    "proto_filter": "shodan.module:dns-udp,dns-tcp",
+    "error": null
+  },
+  "CVE-2009-5131": {
+    "vuln_proto_count": 0,
+    "proto_filter": "shodan.module:smtp",
+    "error": null
+  },
+  "CVE-2010-1802": {
+    "vuln_proto_count": 0,
+    "proto_filter": "has_ssl:true",
+    "error": null
+  },
+  "CVE-2010-1911": {
+    "vuln_proto_count": 0,
+    "proto_filter": "shodan.module:dns-udp,dns-tcp",
+    "error": null
+  },
+  "CVE-2010-4478": {
+    "vuln_proto_count": 148094,
+    "proto_filter": "shodan.module:ssh",
+    "error": null
+  },
+  "CVE-2012-0732": {
+    "vuln_proto_count": 0,
+    "proto_filter": "has_ssl:true",
+    "error": null
+  },
+  "CVE-2012-2532": {
+    "vuln_proto_count": 0,
+    "proto_filter": "shodan.module:ftp",
+    "error": null
+  },
+  "CVE-2012-4561": {
+    "vuln_proto_count": 0,
+    "proto_filter": "shodan.module:ssh",
+    "error": null
+  },
+  "CVE-2012-5810": {
+    "vuln_proto_count": 0,
+    "proto_filter": "has_ssl:true",
+    "error": null
+  },
+  "CVE-2012-6461": {
+    "vuln_proto_count": 0,
+    "proto_filter": "has_ssl:true",
+    "error": null
+  },
+  "CVE-2013-3594": {
+    "vuln_proto_count": 0,
+    "proto_filter": "shodan.module:ssh",
+    "error": null
+  },
+  "CVE-2013-5661": {
+    "vuln_proto_count": 3960,
+    "proto_filter": "shodan.module:dns-udp,dns-tcp",
+    "error": null
+  },
+  "CVE-2014-3570": {
+    "vuln_proto_count": 38016,
+    "proto_filter": "has_ssl:true",
+    "error": null
+  },
+  "CVE-2014-5652": {
+    "vuln_proto_count": 0,
+    "proto_filter": "has_ssl:true",
+    "error": null
+  },
+  "CVE-2014-5702": {
+    "vuln_proto_count": 0,
+    "proto_filter": "has_ssl:true",
+    "error": null
+  },
+  "CVE-2014-5972": {
+    "vuln_proto_count": 0,
+    "proto_filter": "has_ssl:true",
+    "error": null
+  },
+  "CVE-2014-6692": {
+    "vuln_proto_count": 0,
+    "proto_filter": "has_ssl:true",
+    "error": null
+  },
+  "CVE-2014-6766": {
+    "vuln_proto_count": 0,
+    "proto_filter": "has_ssl:true",
+    "error": null
+  },
+  "CVE-2014-6868": {
+    "vuln_proto_count": 0,
+    "proto_filter": "has_ssl:true",
+    "error": null
+  },
+  "CVE-2014-7321": {
+    "vuln_proto_count": 0,
+    "proto_filter": "has_ssl:true",
+    "error": null
+  },
+  "CVE-2014-7395": {
+    "vuln_proto_count": 0,
+    "proto_filter": "has_ssl:true",
+    "error": null
+  },
+  "CVE-2014-7454": {
+    "vuln_proto_count": 0,
+    "proto_filter": "has_ssl:true",
+    "error": null
+  },
+  "CVE-2014-7472": {
+    "vuln_proto_count": 0,
+    "proto_filter": "has_ssl:true",
+    "error": null
+  },
+  "CVE-2014-7777": {
+    "vuln_proto_count": 0,
+    "proto_filter": "has_ssl:true",
+    "error": null
+  },
+  "CVE-2014-7821": {
+    "vuln_proto_count": 0,
+    "proto_filter": "shodan.module:dns-udp,dns-tcp",
+    "error": null
+  },
+  "CVE-2015-0535": {
+    "vuln_proto_count": 0,
+    "proto_filter": "has_ssl:true",
+    "error": null
+  },
+  "CVE-2015-0667": {
+    "vuln_proto_count": 0,
+    "proto_filter": "shodan.module:ssh",
+    "error": null
+  },
+  "CVE-2015-1349": {
+    "vuln_proto_count": 21771,
+    "proto_filter": "shodan.module:dns-udp,dns-tcp",
+    "error": null
+  },
+  "CVE-2015-1781": {
+    "vuln_proto_count": 0,
+    "proto_filter": "shodan.module:dns-udp,dns-tcp",
+    "error": null
+  },
+  "CVE-2015-1790": {
+    "vuln_proto_count": 43128,
+    "proto_filter": "has_ssl:true",
+    "error": null
+  },
+  "CVE-2015-2854": {
+    "vuln_proto_count": 0,
+    "proto_filter": "has_ssl:true",
+    "error": null
+  },
+  "CVE-2015-3170": {
+    "vuln_proto_count": 0,
+    "proto_filter": "shodan.module:ssh",
+    "error": null
+  },
+  "CVE-2015-7282": {
+    "vuln_proto_count": 0,
+    "proto_filter": "shodan.module:dns-udp,dns-tcp",
+    "error": null
+  },
+  "CVE-2016-10259": {
+    "vuln_proto_count": 0,
+    "proto_filter": "has_ssl:true",
+    "error": null
+  },
+  "CVE-2016-10586": {
+    "vuln_proto_count": 0,
+    "proto_filter": "has_ssl:true",
+    "error": null
+  },
+  "CVE-2016-3654": {
+    "vuln_proto_count": 0,
+    "proto_filter": "shodan.module:ssh",
+    "error": null
+  },
+  "CVE-2016-4927": {
+    "vuln_proto_count": 0,
+    "proto_filter": "shodan.module:ssh",
+    "error": null
+  },
+  "CVE-2017-11779": {
+    "vuln_proto_count": 0,
+    "proto_filter": "shodan.module:dns-udp,dns-tcp",
+    "error": null
+  },
+  "CVE-2017-16228": {
+    "vuln_proto_count": 0,
+    "proto_filter": "shodan.module:ssh",
+    "error": null
+  },
+  "CVE-2017-2845": {
+    "vuln_proto_count": 0,
+    "proto_filter": "shodan.module:smtp",
+    "error": null
+  },
+  "CVE-2017-2846": {
+    "vuln_proto_count": 0,
+    "proto_filter": "shodan.module:smtp",
+    "error": null
+  },
+  "CVE-2017-5243": {
+    "vuln_proto_count": 0,
+    "proto_filter": "shodan.module:ssh",
+    "error": null
+  },
+  "CVE-2017-5259": {
+    "vuln_proto_count": 0,
+    "proto_filter": "has_ssl:true",
+    "error": null
+  },
+  "CVE-2017-6720": {
+    "vuln_proto_count": 0,
+    "proto_filter": "shodan.module:ssh",
+    "error": null
+  },
+  "CVE-2017-6767": {
+    "vuln_proto_count": 0,
+    "proto_filter": "shodan.module:ssh",
+    "error": null
+  },
+  "CVE-2017-7229": {
+    "vuln_proto_count": 0,
+    "proto_filter": "shodan.module:smtp",
+    "error": null
+  },
+  "CVE-2018-0488": {
+    "vuln_proto_count": 0,
+    "proto_filter": "has_ssl:true",
+    "error": null
+  },
+  "CVE-2018-0500": {
+    "vuln_proto_count": 0,
+    "proto_filter": "shodan.module:smtp",
+    "error": null
+  },
+  "CVE-2018-0650": {
+    "vuln_proto_count": 0,
+    "proto_filter": "has_ssl:true",
+    "error": null
+  },
+  "CVE-2018-1000135": {
+    "vuln_proto_count": 0,
+    "proto_filter": "shodan.module:dns-udp,dns-tcp",
+    "error": null
+  },
+  "CVE-2018-11315": {
+    "vuln_proto_count": 0,
+    "proto_filter": "shodan.module:dns-udp,dns-tcp",
+    "error": null
+  },
+  "CVE-2018-14644": {
+    "vuln_proto_count": 212,
+    "proto_filter": "shodan.module:dns-udp,dns-tcp",
+    "error": null
+  },
+  "CVE-2018-15473": {
+    "vuln_proto_count": 1080427,
+    "proto_filter": "shodan.module:ssh",
+    "error": null
+  },
+  "CVE-2018-16869": {
+    "vuln_proto_count": 0,
+    "proto_filter": "has_ssl:true",
+    "error": null
+  },
+  "CVE-2019-12435": {
+    "vuln_proto_count": 0,
+    "proto_filter": "shodan.module:dns-udp,dns-tcp",
+    "error": null
+  },
+  "CVE-2019-15849": {
+    "vuln_proto_count": 0,
+    "proto_filter": "shodan.module:ssh",
+    "error": null
+  },
+  "CVE-2019-16651": {
+    "vuln_proto_count": 0,
+    "proto_filter": "shodan.module:dns-udp,dns-tcp",
+    "error": null
+  },
+  "CVE-2019-1859": {
+    "vuln_proto_count": 0,
+    "proto_filter": "shodan.module:ssh",
+    "error": null
+  },
+  "CVE-2019-19215": {
+    "vuln_proto_count": 0,
+    "proto_filter": "shodan.module:smtp",
+    "error": null
+  },
+  "CVE-2019-3918": {
+    "vuln_proto_count": 0,
+    "proto_filter": "shodan.module:ssh",
+    "error": null
+  },
+  "CVE-2019-3979": {
+    "vuln_proto_count": 0,
+    "proto_filter": "shodan.module:dns-udp,dns-tcp",
+    "error": null
+  },
+  "CVE-2019-5464": {
+    "vuln_proto_count": 0,
+    "proto_filter": "shodan.module:dns-udp,dns-tcp",
+    "error": null
+  },
+  "CVE-2019-6110": {
+    "vuln_proto_count": 1132207,
+    "proto_filter": "shodan.module:ssh",
+    "error": null
+  },
+  "CVE-2019-8981": {
+    "vuln_proto_count": 0,
+    "proto_filter": "has_ssl:true",
+    "error": null
+  },
+  "CVE-2019-9747": {
+    "vuln_proto_count": 0,
+    "proto_filter": "shodan.module:dns-udp,dns-tcp",
+    "error": null
+  },
+  "CVE-2020-10808": {
+    "vuln_proto_count": 0,
+    "proto_filter": "shodan.module:ftp",
+    "error": null
+  },
+  "CVE-2020-11003": {
+    "vuln_proto_count": 0,
+    "proto_filter": "shodan.module:dns-udp,dns-tcp",
+    "error": null
+  },
+  "CVE-2020-11543": {
+    "vuln_proto_count": 0,
+    "proto_filter": "shodan.module:ssh",
+    "error": null
+  },
+  "CVE-2020-15315": {
+    "vuln_proto_count": 0,
+    "proto_filter": "shodan.module:ssh",
+    "error": null
+  },
+  "CVE-2020-15953": {
+    "vuln_proto_count": 0,
+    "proto_filter": "has_ssl:true",
+    "error": null
+  },
+  "CVE-2020-2232": {
+    "vuln_proto_count": 0,
+    "proto_filter": "shodan.module:smtp",
+    "error": null
+  },
+  "CVE-2020-25109": {
+    "vuln_proto_count": 0,
+    "proto_filter": "shodan.module:dns-udp,dns-tcp",
+    "error": null
+  },
+  "CVE-2020-25682": {
+    "vuln_proto_count": 109733,
+    "proto_filter": "shodan.module:dns-udp,dns-tcp",
+    "error": null
+  },
+  "CVE-2020-25685": {
+    "vuln_proto_count": 109731,
+    "proto_filter": "shodan.module:dns-udp,dns-tcp",
+    "error": null
+  },
+  "CVE-2020-25687": {
+    "vuln_proto_count": 109726,
+    "proto_filter": "shodan.module:dns-udp,dns-tcp",
+    "error": null
+  },
+  "CVE-2020-27725": {
+    "vuln_proto_count": 0,
+    "proto_filter": "shodan.module:dns-udp,dns-tcp",
+    "error": null
+  },
+  "CVE-2020-29055": {
+    "vuln_proto_count": 0,
+    "proto_filter": "shodan.module:ssh",
+    "error": null
+  },
+  "CVE-2020-3510": {
+    "vuln_proto_count": 0,
+    "proto_filter": "shodan.module:dns-udp,dns-tcp",
+    "error": null
+  },
+  "CVE-2020-5753": {
+    "vuln_proto_count": 0,
+    "proto_filter": "shodan.module:dns-udp,dns-tcp",
+    "error": null
+  },
+  "CVE-2021-1419": {
+    "vuln_proto_count": 0,
+    "proto_filter": "shodan.module:ssh",
+    "error": null
+  },
+  "CVE-2021-27893": {
+    "vuln_proto_count": 0,
+    "proto_filter": "shodan.module:ssh",
+    "error": null
+  },
+  "CVE-2021-31352": {
+    "vuln_proto_count": 0,
+    "proto_filter": "shodan.module:ssh",
+    "error": null
+  },
+  "CVE-2021-31702": {
+    "vuln_proto_count": 0,
+    "proto_filter": "shodan.module:dns-udp,dns-tcp",
+    "error": null
+  },
+  "CVE-2021-31987": {
+    "vuln_proto_count": 0,
+    "proto_filter": "shodan.module:smtp",
+    "error": null
+  },
+  "CVE-2021-31988": {
+    "vuln_proto_count": 0,
+    "proto_filter": "shodan.module:smtp",
+    "error": null
+  },
+  "CVE-2021-38189": {
+    "vuln_proto_count": 0,
+    "proto_filter": "shodan.module:smtp",
+    "error": null
+  },
+  "CVE-2019-9511": {
+    "vuln_proto_count": 127083,
+    "proto_filter": "ssl.alpn:h2",
+    "error": null
+  },
+  "CVE-2019-9512": {
+    "vuln_proto_count": 11,
+    "proto_filter": "ssl.alpn:h2",
+    "error": null
+  },
+  "CVE-2019-9513": {
+    "vuln_proto_count": 127078,
+    "proto_filter": "ssl.alpn:h2",
+    "error": null
+  },
+  "CVE-2019-9514": {
+    "vuln_proto_count": 11,
+    "proto_filter": "ssl.alpn:h2",
+    "error": null
+  },
+  "CVE-2019-9515": {
+    "vuln_proto_count": 11,
+    "proto_filter": "ssl.alpn:h2",
+    "error": null
+  },
+  "CVE-2019-9516": {
+    "vuln_proto_count": 127086,
+    "proto_filter": "ssl.alpn:h2",
+    "error": null
+  },
+  "CVE-2019-9517": {
+    "vuln_proto_count": 9673,
+    "proto_filter": "ssl.alpn:h2",
+    "error": null
+  },
+  "CVE-2019-9518": {
+    "vuln_proto_count": 11,
+    "proto_filter": "ssl.alpn:h2",
+    "error": null
+  },
+  "CVE-2021-43523": {
+    "vuln_proto_count": 0,
+    "proto_filter": "shodan.module:dns-udp,dns-tcp",
+    "error": null
+  },
+  "CVE-2021-40085": {
+    "vuln_proto_count": 0,
+    "proto_filter": "shodan.module:dns-udp,dns-tcp",
+    "error": null
+  },
+  "CVE-2021-40083": {
+    "vuln_proto_count": 0,
+    "proto_filter": "shodan.module:dns-udp,dns-tcp",
+    "error": null
+  },
+  "CVE-2021-39894": {
+    "vuln_proto_count": 0,
+    "proto_filter": "shodan.module:dns-udp,dns-tcp",
+    "error": null
+  },
+  "CVE-2021-39867": {
+    "vuln_proto_count": 0,
+    "proto_filter": "shodan.module:dns-udp,dns-tcp",
+    "error": null
+  },
+  "CVE-2021-36968": {
+    "vuln_proto_count": 0,
+    "proto_filter": "shodan.module:dns-udp,dns-tcp",
+    "error": null
+  },
+  "CVE-2021-36754": {
+    "vuln_proto_count": 29,
+    "proto_filter": "shodan.module:dns-udp,dns-tcp",
+    "error": null
+  },
+  "CVE-2021-3672": {
+    "vuln_proto_count": 0,
+    "proto_filter": "shodan.module:dns-udp,dns-tcp",
+    "error": null
+  },
+  "CVE-2021-34561": {
+    "vuln_proto_count": 0,
+    "proto_filter": "shodan.module:dns-udp,dns-tcp",
+    "error": null
+  },
+  "CVE-2021-34525": {
+    "vuln_proto_count": 0,
+    "proto_filter": "shodan.module:dns-udp,dns-tcp",
+    "error": null
+  },
+  "CVE-2021-34499": {
+    "vuln_proto_count": 0,
+    "proto_filter": "shodan.module:dns-udp,dns-tcp",
+    "error": null
+  },
+  "CVE-2021-34494": {
+    "vuln_proto_count": 0,
+    "proto_filter": "shodan.module:dns-udp,dns-tcp",
+    "error": null
+  },
+  "CVE-2021-3448": {
+    "vuln_proto_count": 118591,
+    "proto_filter": "shodan.module:dns-udp,dns-tcp",
+    "error": null
+  },
+  "CVE-2021-34444": {
+    "vuln_proto_count": 0,
+    "proto_filter": "shodan.module:dns-udp,dns-tcp",
+    "error": null
+  },
+  "CVE-2021-34442": {
+    "vuln_proto_count": 0,
+    "proto_filter": "shodan.module:dns-udp,dns-tcp",
+    "error": null
+  },
+  "CVE-2021-33833": {
+    "vuln_proto_count": 0,
+    "proto_filter": "shodan.module:dns-udp,dns-tcp",
+    "error": null
+  },
+  "CVE-2021-33780": {
+    "vuln_proto_count": 0,
+    "proto_filter": "shodan.module:dns-udp,dns-tcp",
+    "error": null
+  },
+  "CVE-2021-33756": {
+    "vuln_proto_count": 0,
+    "proto_filter": "shodan.module:dns-udp,dns-tcp",
+    "error": null
+  },
+  "CVE-2021-33754": {
+    "vuln_proto_count": 0,
+    "proto_filter": "shodan.module:dns-udp,dns-tcp",
+    "error": null
+  },
+  "CVE-2021-33752": {
+    "vuln_proto_count": 0,
+    "proto_filter": "shodan.module:dns-udp,dns-tcp",
+    "error": null
+  },
+  "CVE-2021-33750": {
+    "vuln_proto_count": 0,
+    "proto_filter": "shodan.module:dns-udp,dns-tcp",
+    "error": null
+  },
+  "CVE-2021-33749": {
+    "vuln_proto_count": 0,
+    "proto_filter": "shodan.module:dns-udp,dns-tcp",
+    "error": null
+  },
+  "CVE-2021-33746": {
+    "vuln_proto_count": 0,
+    "proto_filter": "shodan.module:dns-udp,dns-tcp",
+    "error": null
+  },
+  "CVE-2021-33745": {
+    "vuln_proto_count": 0,
+    "proto_filter": "shodan.module:dns-udp,dns-tcp",
+    "error": null
+  },
+  "CVE-2021-33516": {
+    "vuln_proto_count": 0,
+    "proto_filter": "shodan.module:dns-udp,dns-tcp",
+    "error": null
+  },
+  "CVE-2021-33491": {
+    "vuln_proto_count": 0,
+    "proto_filter": "shodan.module:dns-udp,dns-tcp",
+    "error": null
+  },
+  "CVE-2021-33259": {
+    "vuln_proto_count": 0,
+    "proto_filter": "shodan.module:dns-udp,dns-tcp",
+    "error": null
+  },
+  "CVE-2021-33195": {
+    "vuln_proto_count": 0,
+    "proto_filter": "shodan.module:dns-udp,dns-tcp",
+    "error": null
+  },
+  "CVE-2021-32642": {
+    "vuln_proto_count": 0,
+    "proto_filter": "shodan.module:dns-udp,dns-tcp",
+    "error": null
+  },
+  "CVE-2021-31718": {
+    "vuln_proto_count": 0,
+    "proto_filter": "shodan.module:dns-udp,dns-tcp",
+    "error": null
+  },
+  "CVE-2021-31228": {
+    "vuln_proto_count": 0,
+    "proto_filter": "shodan.module:dns-udp,dns-tcp",
+    "error": null
+  },
+  "CVE-2021-29462": {
+    "vuln_proto_count": 0,
+    "proto_filter": "shodan.module:dns-udp,dns-tcp",
+    "error": null
+  },
+  "CVE-2021-29448": {
+    "vuln_proto_count": 0,
+    "proto_filter": "shodan.module:dns-udp,dns-tcp",
+    "error": null
+  },
+  "CVE-2021-28176": {
+    "vuln_proto_count": 0,
+    "proto_filter": "shodan.module:dns-udp,dns-tcp",
+    "error": null
+  },
+  "CVE-2021-27393": {
+    "vuln_proto_count": 0,
+    "proto_filter": "shodan.module:dns-udp,dns-tcp",
+    "error": null
+  },
+  "CVE-1999-0184": {
+    "vuln_proto_count": 8,
+    "proto_filter": "shodan.module:dns-udp,dns-tcp",
+    "error": null
+  },
+  "CVE-1999-0274": {
+    "vuln_proto_count": 0,
+    "proto_filter": "shodan.module:dns-udp,dns-tcp",
+    "error": null
+  },
+  "CVE-1999-0275": {
+    "vuln_proto_count": 0,
+    "proto_filter": "shodan.module:dns-udp,dns-tcp",
+    "error": null
+  },
+  "CVE-1999-0835": {
+    "vuln_proto_count": 0,
+    "proto_filter": "shodan.module:dns-udp,dns-tcp",
+    "error": null
+  },
+  "CVE-1999-0837": {
+    "vuln_proto_count": 0,
+    "proto_filter": "shodan.module:dns-udp,dns-tcp",
+    "error": null
+  },
+  "CVE-1999-0848": {
+    "vuln_proto_count": 0,
+    "proto_filter": "shodan.module:dns-udp,dns-tcp",
+    "error": null
+  },
+  "CVE-1999-0849": {
+    "vuln_proto_count": 0,
+    "proto_filter": "shodan.module:dns-udp,dns-tcp",
+    "error": null
+  },
+  "CVE-1999-0851": {
+    "vuln_proto_count": 0,
+    "proto_filter": "shodan.module:dns-udp,dns-tcp",
+    "error": null
+  },
+  "CVE-1999-1379": {
+    "vuln_proto_count": 0,
+    "proto_filter": "shodan.module:dns-udp,dns-tcp",
+    "error": null
+  },
+  "CVE-2002-0029": {
+    "vuln_proto_count": 2,
+    "proto_filter": "shodan.module:dns-udp,dns-tcp",
+    "error": null
+  },
+  "CVE-2002-0140": {
+    "vuln_proto_count": 0,
+    "proto_filter": "shodan.module:dns-udp,dns-tcp",
+    "error": null
+  },
+  "CVE-2024-33655": {
+    "vuln_proto_count": 0,
+    "proto_filter": "shodan.module:dns-udp,dns-tcp",
+    "error": null
+  },
+  "CVE-2023-44487": {
+    "vuln_proto_count": 6215683,
+    "proto_filter": "http.status:200",
+    "error": null
+  },
+  "CVE-2015-8960": {
+    "vuln_proto_count": 0,
+    "proto_filter": "has_ssl:true",
+    "error": null
+  },
+  "CVE-1999-0006": {
+    "vuln_proto_count": 0,
+    "proto_filter": "shodan.module:pop3",
+    "error": null
+  },
+  "CVE-1999-0822": {
+    "vuln_proto_count": 0,
+    "proto_filter": "shodan.module:pop3",
+    "error": null
+  },
+  "CVE-1999-0494": {
+    "vuln_proto_count": 0,
+    "proto_filter": "shodan.module:pop3",
+    "error": null
+  },
+  "CVE-1999-1190": {
+    "vuln_proto_count": 0,
+    "proto_filter": "shodan.module:pop3",
+    "error": null
+  },
+  "CVE-1999-1511": {
+    "vuln_proto_count": 0,
+    "proto_filter": "shodan.module:pop3",
+    "error": null
+  },
+  "CVE-2000-0096": {
+    "vuln_proto_count": 0,
+    "proto_filter": "shodan.module:pop3",
+    "error": null
+  },
+  "CVE-2000-0960": {
+    "vuln_proto_count": 0,
+    "proto_filter": "shodan.module:pop3",
+    "error": null
+  },
+  "CVE-1999-0242": {
+    "vuln_proto_count": 0,
+    "proto_filter": "shodan.module:pop3",
+    "error": null
+  },
+  "CVE-1999-0673": {
+    "vuln_proto_count": 0,
+    "proto_filter": "shodan.module:pop3",
+    "error": null
+  },
+  "CVE-1999-1366": {
+    "vuln_proto_count": 0,
+    "proto_filter": "shodan.module:pop3",
+    "error": null
+  },
+  "CVE-1999-0368": {
+    "vuln_proto_count": 0,
+    "proto_filter": "shodan.module:ftp",
+    "error": null
+  },
+  "CVE-1999-0017": {
+    "vuln_proto_count": 0,
+    "proto_filter": "shodan.module:ftp",
+    "error": null
+  },
+  "CVE-1999-0076": {
+    "vuln_proto_count": 0,
+    "proto_filter": "shodan.module:ftp",
+    "error": null
+  },
+  "CVE-1999-0950": {
+    "vuln_proto_count": 0,
+    "proto_filter": "shodan.module:ftp",
+    "error": null
+  },
+  "CVE-1999-0911": {
+    "vuln_proto_count": 0,
+    "proto_filter": "shodan.module:ftp",
+    "error": null
+  },
+  "CVE-1999-0878": {
+    "vuln_proto_count": 0,
+    "proto_filter": "shodan.module:ftp",
+    "error": null
+  },
+  "CVE-1999-0349": {
+    "vuln_proto_count": 0,
+    "proto_filter": "shodan.module:ftp",
+    "error": null
+  },
+  "CVE-1999-0200": {
+    "vuln_proto_count": 0,
+    "proto_filter": "shodan.module:ftp",
+    "error": null
+  },
+  "CVE-1999-0527": {
+    "vuln_proto_count": 0,
+    "proto_filter": "shodan.module:ftp",
+    "error": null
+  },
+  "CVE-1999-0997": {
+    "vuln_proto_count": 0,
+    "proto_filter": "shodan.module:ftp",
+    "error": null
+  },
+  "CVE-2016-1546": {
+    "vuln_proto_count": 2446,
+    "proto_filter": "ssl.alpn:h2",
+    "error": null
+  },
+  "CVE-2016-6817": {
+    "vuln_proto_count": 0,
+    "proto_filter": "ssl.alpn:h2",
+    "error": null
+  },
+  "CVE-2016-6581": {
+    "vuln_proto_count": 0,
+    "proto_filter": "ssl.alpn:h2",
+    "error": null
+  },
+  "CVE-2024-27316": {
+    "vuln_proto_count": 45612,
+    "proto_filter": "ssl.alpn:h2",
+    "error": null
+  },
+  "CVE-2016-7153": {
+    "vuln_proto_count": 0,
+    "proto_filter": "ssl.alpn:h2",
+    "error": null
+  },
+  "CVE-2012-4930": {
+    "vuln_proto_count": 0,
+    "proto_filter": "ssl.alpn:h2",
+    "error": null
+  },
+  "CVE-2018-11763": {
+    "vuln_proto_count": 8514,
+    "proto_filter": "ssl.alpn:h2",
+    "error": null
+  },
+  "CVE-2019-10079": {
+    "vuln_proto_count": 5,
+    "proto_filter": "ssl.alpn:h2",
+    "error": null
+  },
+  "CVE-2020-11767": {
+    "vuln_proto_count": 0,
+    "proto_filter": "ssl.alpn:h2",
+    "error": null
+  },
+  "CVE-2016-5396": {
+    "vuln_proto_count": 0,
+    "proto_filter": "ssl.alpn:h2",
+    "error": null
+  },
+  "CVE-2016-6580": {
+    "vuln_proto_count": 0,
+    "proto_filter": "ssl.alpn:h2",
+    "error": null
+  },
+  "CVE-2014-0133": {
+    "vuln_proto_count": 624,
+    "proto_filter": "ssl.alpn:h2",
+    "error": null
+  },
+  "CVE-2015-3249": {
+    "vuln_proto_count": 0,
+    "proto_filter": "ssl.alpn:h2",
+    "error": null
+  },
+  "CVE-2016-4979": {
+    "vuln_proto_count": 2448,
+    "proto_filter": "ssl.alpn:h2",
+    "error": null
+  },
+  "CVE-2016-8740": {
+    "vuln_proto_count": 2610,
+    "proto_filter": "ssl.alpn:h2",
+    "error": null
+  },
+  "CVE-2015-7218": {
+    "vuln_proto_count": 0,
+    "proto_filter": "ssl.alpn:h2",
+    "error": null
+  },
+  "CVE-2020-13943": {
+    "vuln_proto_count": 0,
+    "proto_filter": "ssl.alpn:h2",
+    "error": null
+  },
+  "CVE-2016-2525": {
+    "vuln_proto_count": 0,
+    "proto_filter": "ssl.alpn:h2",
+    "error": null
+  },
+  "CVE-2017-12270": {
+    "vuln_proto_count": 0,
+    "proto_filter": "ssl.alpn:h2",
+    "error": null
+  },
+  "CVE-2021-21295": {
+    "vuln_proto_count": 0,
+    "proto_filter": "ssl.alpn:h2",
+    "error": null
+  },
+  "CVE-2014-1582": {
+    "vuln_proto_count": 0,
+    "proto_filter": "ssl.alpn:h2",
+    "error": null
+  },
+  "CVE-2014-3166": {
+    "vuln_proto_count": 0,
+    "proto_filter": "ssl.alpn:h2",
+    "error": null
+  },
+  "CVE-2022-28321": {
+    "vuln_proto_count": 0,
+    "proto_filter": "shodan.module:dns-udp,dns-tcp",
+    "error": null
+  },
+  "CVE-2025-31117": {
+    "vuln_proto_count": 0,
+    "proto_filter": "shodan.module:dns-udp,dns-tcp",
+    "error": null
+  },
+  "CVE-2024-6119": {
+    "vuln_proto_count": 0,
+    "proto_filter": "shodan.module:dns-udp,dns-tcp",
+    "error": null
+  },
+  "CVE-2021-35236": {
+    "vuln_proto_count": 0,
+    "proto_filter": "has_ssl:true",
+    "error": null
+  },
+  "CVE-2023-23130": {
+    "vuln_proto_count": 0,
+    "proto_filter": "has_ssl:true",
+    "error": null
+  },
+  "CVE-2019-6143": {
+    "vuln_proto_count": 0,
+    "proto_filter": "has_ssl:true",
+    "error": null
+  },
+  "CVE-2021-28363": {
+    "vuln_proto_count": 0,
+    "proto_filter": "has_ssl:true",
+    "error": null
+  },
+  "CVE-2019-1010206": {
+    "vuln_proto_count": 0,
+    "proto_filter": "has_ssl:true",
+    "error": null
+  },
+  "CVE-2022-24766": {
+    "vuln_proto_count": 3,
+    "proto_filter": "has_ssl:true",
+    "error": null
+  },
+  "CVE-2023-49285": {
+    "vuln_proto_count": 0,
+    "proto_filter": "shodan.module:ftp",
+    "error": null
+  },
+  "CVE-2023-49288": {
+    "vuln_proto_count": 0,
+    "proto_filter": "shodan.module:ftp",
+    "error": null
+  },
+  "CVE-2023-46728": {
+    "vuln_proto_count": 0,
+    "proto_filter": "shodan.module:ftp",
+    "error": null
+  },
+  "CVE-2014-8428": {
+    "vuln_proto_count": 0,
+    "proto_filter": "shodan.module:ssh",
+    "error": null
+  },
+  "CVE-2018-5413": {
+    "vuln_proto_count": 0,
+    "proto_filter": "shodan.module:ssh",
+    "error": null
+  },
+  "CVE-2023-25804": {
+    "vuln_proto_count": 0,
+    "proto_filter": "shodan.module:ssh",
+    "error": null
+  },
+  "CVE-2023-1090": {
+    "vuln_proto_count": 0,
+    "proto_filter": "shodan.module:smtp",
+    "error": null
+  },
+  "CVE-2023-2472": {
+    "vuln_proto_count": 0,
+    "proto_filter": "shodan.module:smtp",
+    "error": null
+  },
+  "CVE-2022-2351": {
+    "vuln_proto_count": 0,
+    "proto_filter": "shodan.module:smtp",
+    "error": null
+  },
+  "CVE-2023-2062": {
+    "vuln_proto_count": 0,
+    "proto_filter": "shodan.module:ftp",
+    "error": null
+  },
+  "CVE-2023-27535": {
+    "vuln_proto_count": 0,
+    "proto_filter": "shodan.module:ftp",
+    "error": null
+  },
+  "CVE-2023-23566": {
+    "vuln_proto_count": 0,
+    "proto_filter": "shodan.module:pop3",
+    "error": null
+  },
+  "CVE-2021-22946": {
+    "vuln_proto_count": 0,
+    "proto_filter": "shodan.module:pop3",
+    "error": null
+  },
+  "CVE-2024-24568": {
+    "vuln_proto_count": 0,
+    "proto_filter": "ssl.alpn:h2",
+    "error": null
+  }
+}

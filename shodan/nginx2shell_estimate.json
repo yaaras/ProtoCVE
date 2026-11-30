@@ -1,0 +1,23 @@
+{
+ "all": {
+  "total": 57129197,
+  "versioned_in_facet": 13094934,
+  "parsable": 13047480,
+  "vulnerable_versions": 12751639,
+  "facet_size": 524
+ },
+ "tls": {
+  "total": 13781650,
+  "versioned_in_facet": 5153457,
+  "parsable": 5150630,
+  "vulnerable_versions": 5035053,
+  "facet_size": 426
+ },
+ "h2": {
+  "total": 743687,
+  "versioned_in_facet": 362424,
+  "parsable": 362376,
+  "vulnerable_versions": 359977,
+  "facet_size": 212
+ }
+}

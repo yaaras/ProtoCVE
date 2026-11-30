@@ -10,13 +10,17 @@ import argparse
 import csv
 import sys
 from pathlib import Path
-from collections import defaultdict
 from concurrent.futures import ThreadPoolExecutor, as_completed
 
 sys.path.insert(0, str(Path(__file__).parent.parent.parent))  # cvep
 sys.path.insert(0, str(Path(__file__).parent.parent))  # ProtoCVE
 
-from data_utils import load_few_shot_pool, sample_few_shot_examples, get_few_shot_cve_ids, normalize_protocol
+from data_utils import (
+    load_few_shot_pool,
+    sample_few_shot_examples,
+    get_few_shot_cve_ids,
+    normalize_protocol,
+)
 from prompts import get_config
 from llm_classifier import LLMClassifier
 from utils import log
@@ -31,15 +35,17 @@ def load_annotated_dataset():
         reader = csv.DictReader(f)
         for row in reader:
             if row["Protocol"].strip():  # Skip empty protocols
-                rows.append({
-                    "cve_id": row["CVE-ID"],
-                    "description": row["Description"],
-                    "protocol": row["Protocol"].upper(),
-                    "relation": row["Relation"],
-                    "origin": row["Origin"],
-                    "vendor": row.get("Vendor", ""),
-                    "software": row.get("Software", ""),
-                })
+                rows.append(
+                    {
+                        "cve_id": row["CVE-ID"],
+                        "description": row["Description"],
+                        "protocol": row["Protocol"].upper(),
+                        "relation": row["Relation"],
+                        "origin": row["Origin"],
+                        "vendor": row.get("Vendor", ""),
+                        "software": row.get("Software", ""),
+                    }
+                )
     return rows
 
 
@@ -60,7 +66,9 @@ def main():
     OUTPUT_DIR.mkdir(parents=True, exist_ok=True)
 
     config = get_config("3-shot-cot-cpe-diff")
-    log(f"Config: {config.shot_count}-shot, CoT={config.use_cot}, CPE={config.include_cpe}")
+    log(
+        f"Config: {config.shot_count}-shot, CoT={config.use_cot}, CPE={config.include_cpe}"
+    )
 
     # Load full few-shot pool
     full_pool = load_few_shot_pool()
@@ -93,12 +101,16 @@ def main():
         log(f"\n=== Holding out: {held_out_proto} ===")
 
         # Create pool excluding held-out protocol
-        train_pool = [r for r in full_pool if normalize_protocol(r.protocol) != held_out_proto]
+        train_pool = [
+            r for r in full_pool if normalize_protocol(r.protocol) != held_out_proto
+        ]
         train_protos = set(normalize_protocol(r.protocol) for r in train_pool)
         log(f"Training on {len(train_pool)} examples from {train_protos}")
 
         # Get test CVEs for held-out protocol
-        test_cves = [r for r in dataset if normalize_protocol(r["protocol"]) == held_out_proto]
+        test_cves = [
+            r for r in dataset if normalize_protocol(r["protocol"]) == held_out_proto
+        ]
         log(f"Testing on {len(test_cves)} CVEs")
 
         if not test_cves:
@@ -158,54 +170,71 @@ def main():
         rel_acc = rel_correct / len(results) * 100 if results else 0
         orig_acc = orig_correct / len(results) * 100 if results else 0
 
-        log(f"Results: Relation={rel_acc:.1f}%, Origin={orig_acc:.1f}% (n={len(results)})")
+        log(
+            f"Results: Relation={rel_acc:.1f}%, Origin={orig_acc:.1f}% (n={len(results)})"
+        )
 
-        lopo_summary.append({
-            "protocol": held_out_proto,
-            "n": len(results),
-            "relation_acc": rel_acc,
-            "origin_acc": orig_acc,
-        })
+        lopo_summary.append(
+            {
+                "protocol": held_out_proto,
+                "n": len(results),
+                "relation_acc": rel_acc,
+                "origin_acc": orig_acc,
+            }
+        )
 
         all_results.extend(results)
 
     # Overall summary
-    log(f"\n" + "="*60)
-    log(f"LEAVE-ONE-PROTOCOL-OUT SUMMARY")
-    log(f"="*60)
+    log("\n" + "=" * 60)
+    log("LEAVE-ONE-PROTOCOL-OUT SUMMARY")
+    log("=" * 60)
 
     total_n = len(all_results)
     total_rel = sum(1 for r in all_results if r["relation_correct"])
     total_orig = sum(1 for r in all_results if r["origin_correct"])
 
-    log(f"\nOverall (macro-averaged across protocols):")
+    log("\nOverall (macro-averaged across protocols):")
     macro_rel = sum(s["relation_acc"] for s in lopo_summary) / len(lopo_summary)
     macro_orig = sum(s["origin_acc"] for s in lopo_summary) / len(lopo_summary)
     log(f"  Macro Relation: {macro_rel:.1f}%")
     log(f"  Macro Origin: {macro_orig:.1f}%")
 
-    log(f"\nOverall (micro-averaged):")
-    log(f"  Micro Relation: {total_rel}/{total_n} ({total_rel/total_n*100:.1f}%)")
-    log(f"  Micro Origin: {total_orig}/{total_n} ({total_orig/total_n*100:.1f}%)")
+    log("\nOverall (micro-averaged):")
+    log(f"  Micro Relation: {total_rel}/{total_n} ({total_rel / total_n * 100:.1f}%)")
+    log(f"  Micro Origin: {total_orig}/{total_n} ({total_orig / total_n * 100:.1f}%)")
 
-    log(f"\nPer-protocol:")
+    log("\nPer-protocol:")
     log(f"{'Protocol':<10} {'N':>5} {'Relation':>10} {'Origin':>10}")
-    log(f"{'-'*10} {'-'*5} {'-'*10} {'-'*10}")
+    log(f"{'-' * 10} {'-' * 5} {'-' * 10} {'-' * 10}")
     for s in sorted(lopo_summary, key=lambda x: x["relation_acc"], reverse=True):
-        log(f"{s['protocol']:<10} {s['n']:>5} {s['relation_acc']:>9.1f}% {s['origin_acc']:>9.1f}%")
+        log(
+            f"{s['protocol']:<10} {s['n']:>5} {s['relation_acc']:>9.1f}% {s['origin_acc']:>9.1f}%"
+        )
 
     # Save results
     with open(OUTPUT_DIR / "lopo_results.csv", "w", newline="") as f:
-        writer = csv.DictWriter(f, fieldnames=[
-            "cve_id", "held_out_protocol", "protocol",
-            "gt_relation", "pred_relation", "relation_correct",
-            "gt_origin", "pred_origin", "origin_correct"
-        ])
+        writer = csv.DictWriter(
+            f,
+            fieldnames=[
+                "cve_id",
+                "held_out_protocol",
+                "protocol",
+                "gt_relation",
+                "pred_relation",
+                "relation_correct",
+                "gt_origin",
+                "pred_origin",
+                "origin_correct",
+            ],
+        )
         writer.writeheader()
         writer.writerows(all_results)
 
     with open(OUTPUT_DIR / "lopo_summary.csv", "w", newline="") as f:
-        writer = csv.DictWriter(f, fieldnames=["protocol", "n", "relation_acc", "origin_acc"])
+        writer = csv.DictWriter(
+            f, fieldnames=["protocol", "n", "relation_acc", "origin_acc"]
+        )
         writer.writeheader()
         writer.writerows(lopo_summary)
 

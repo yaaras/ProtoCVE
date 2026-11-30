@@ -20,21 +20,30 @@ from concurrent.futures import ThreadPoolExecutor, as_completed
 sys.path.insert(0, str(Path(__file__).parent.parent))  # ProtoCVE
 sys.path.insert(0, str(Path(__file__).parent.parent.parent))  # cvep
 
-from data_utils import CVERecord, load_few_shot_pool, sample_few_shot_examples
-from prompts import PromptConfig, CONFIG_BY_NAME, get_config
+from data_utils import load_few_shot_pool, sample_few_shot_examples
+from prompts import CONFIG_BY_NAME, get_config
 from llm_classifier import LLMClassifier
 
 DEFAULT_OUTPUT_DIR = Path(__file__).parent.parent / "output"
 DEFAULT_CONFIG = "3-shot-cot-vendor-same"
 
 FIELDNAMES = [
-    "cve_id", "protocol", "relationship", "origin", "reasoning",
-    "description", "vendor", "product", "model", "config"
+    "cve_id",
+    "protocol",
+    "relationship",
+    "origin",
+    "reasoning",
+    "description",
+    "vendor",
+    "product",
+    "model",
+    "config",
 ]
 
 
 def log(msg: str):
     from datetime import datetime
+
     print(f"[{datetime.now().strftime('%Y-%m-%d %H:%M:%S')}] {msg}")
 
 
@@ -49,13 +58,15 @@ def load_pass1_results(pass1_file: Path) -> list[dict]:
         for row in reader:
             protocols = json.loads(row.get("protocols", "[]"))
             if protocols:
-                results.append({
-                    "cve_id": row["cve_id"],
-                    "description": row["description"],
-                    "vendor": row.get("vendor", ""),
-                    "product": row.get("product", ""),
-                    "protocols": protocols,
-                })
+                results.append(
+                    {
+                        "cve_id": row["cve_id"],
+                        "description": row["description"],
+                        "vendor": row.get("vendor", ""),
+                        "product": row.get("product", ""),
+                        "protocols": protocols,
+                    }
+                )
     return results
 
 
@@ -88,7 +99,9 @@ def main():
     parser.add_argument("--model", default="gpt-4o-mini", help="Model to use")
     parser.add_argument("--config", default=DEFAULT_CONFIG, help="Prompt config name")
     parser.add_argument("--workers", type=int, default=5, help="Concurrent workers")
-    parser.add_argument("--output-dir", default=str(DEFAULT_OUTPUT_DIR), help="Output directory")
+    parser.add_argument(
+        "--output-dir", default=str(DEFAULT_OUTPUT_DIR), help="Output directory"
+    )
     parser.add_argument("--seed", type=int, default=42, help="Random seed")
     args = parser.parse_args()
 
@@ -125,16 +138,18 @@ def main():
     for cve in pass1_results:
         for protocol in cve["protocols"]:
             if (cve["cve_id"], protocol) not in processed:
-                to_classify.append({
-                    "cve_id": cve["cve_id"],
-                    "description": cve["description"],
-                    "vendor": cve["vendor"],
-                    "product": cve["product"],
-                    "protocol": protocol,
-                })
+                to_classify.append(
+                    {
+                        "cve_id": cve["cve_id"],
+                        "description": cve["description"],
+                        "vendor": cve["vendor"],
+                        "product": cve["product"],
+                        "protocol": protocol,
+                    }
+                )
 
     if args.limit:
-        to_classify = to_classify[:args.limit]
+        to_classify = to_classify[: args.limit]
 
     log(f"Classifications to perform: {len(to_classify)}")
     if not to_classify:
@@ -196,15 +211,19 @@ def main():
 
                 completed += 1
                 if completed % 50 == 0:
-                    log(f"Progress: {completed}/{len(to_classify)} | "
-                        f"R:{stats['Related']} D:{stats['Dependent']} U:{stats['Unrelated']}")
+                    log(
+                        f"Progress: {completed}/{len(to_classify)} | "
+                        f"R:{stats['Related']} D:{stats['Dependent']} U:{stats['Unrelated']}"
+                    )
 
             except Exception as e:
                 item = futures[future]
                 log(f"Failed: {item['cve_id']}/{item['protocol']}: {e}")
 
     log(f"Complete: {completed} classifications")
-    log(f"Related: {stats['Related']}, Dependent: {stats['Dependent']}, Unrelated: {stats['Unrelated']}")
+    log(
+        f"Related: {stats['Related']}, Dependent: {stats['Dependent']}, Unrelated: {stats['Unrelated']}"
+    )
     log(f"Results: {checkpoint_file}")
 
 

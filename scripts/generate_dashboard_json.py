@@ -56,10 +56,20 @@ def main():
     parser = argparse.ArgumentParser(description="Generate dashboard JSON")
     parser.add_argument("--pass1", required=True, help="Phase 1 results CSV")
     parser.add_argument("--pass2", required=True, help="Phase 2 results CSV")
-    parser.add_argument("--input", required=False, help="Input CVE metadata CSV (description, vendor, etc.)")
-    parser.add_argument("--output", default="docs/classifications.json", help="Output JSON path")
-    parser.add_argument("--yearly", action="store_true", help="Also generate yearly split files")
-    parser.add_argument("--docs-dir", default="docs", help="Docs directory for yearly files")
+    parser.add_argument(
+        "--input",
+        required=False,
+        help="Input CVE metadata CSV (description, vendor, etc.)",
+    )
+    parser.add_argument(
+        "--output", default="docs/classifications.json", help="Output JSON path"
+    )
+    parser.add_argument(
+        "--yearly", action="store_true", help="Also generate yearly split files"
+    )
+    parser.add_argument(
+        "--docs-dir", default="docs", help="Docs directory for yearly files"
+    )
     args = parser.parse_args()
 
     # Load CVE metadata from input file if provided
@@ -85,7 +95,9 @@ def main():
         reader = csv.DictReader(f)
         for row in reader:
             cve_id = row["cve_id"]
-            protocols = json.loads(row.get("protocols", "[]")) if row.get("protocols") else []
+            protocols = (
+                json.loads(row.get("protocols", "[]")) if row.get("protocols") else []
+            )
             # Merge with metadata if available
             meta = cve_metadata.get(cve_id, {})
             pass1_data[cve_id] = {
@@ -94,7 +106,9 @@ def main():
                 "vendor": meta.get("vendor", row.get("vendor", "")),
                 "product": meta.get("product", row.get("product", "")),
                 "severity": meta.get("severity", row.get("severity", "")),
-                "cvss_score": meta.get("cvss_score") if meta.get("cvss_score") is not None else (float(row["cvss_score"]) if row.get("cvss_score") else None),
+                "cvss_score": meta.get("cvss_score")
+                if meta.get("cvss_score") is not None
+                else (float(row["cvss_score"]) if row.get("cvss_score") else None),
                 "cwe_id": meta.get("cwe_id", row.get("cwe_id", "")),
             }
 
@@ -116,11 +130,13 @@ def main():
             origin = row.get("predicted_origin", row.get("origin", ""))
             reasoning = row.get("reasoning", "")
 
-            cve_protocols[cve_id].append({
-                "protocol": protocol,
-                "relation": relation,
-                "origin": origin,
-            })
+            cve_protocols[cve_id].append(
+                {
+                    "protocol": protocol,
+                    "relation": relation,
+                    "origin": origin,
+                }
+            )
 
             # Keep first non-empty reasoning
             if reasoning and cve_id not in cve_reasonings:
@@ -191,25 +207,28 @@ def main():
             year_file = data_dir / f"cves_{year}.json"
             with open(year_file, "w", encoding="utf-8") as f:
                 json.dump(year_records, f)
-            years_index.append({
-                "year": year,
-                "count": len(year_records),
-                "file": f"data/cves_{year}.json"
-            })
+            years_index.append(
+                {
+                    "year": year,
+                    "count": len(year_records),
+                    "file": f"data/cves_{year}.json",
+                }
+            )
             print(f"  {year}: {len(year_records)} CVEs")
 
         # Write index.json
         index_path = docs_dir / "index.json"
         with open(index_path, "w", encoding="utf-8") as f:
-            json.dump({
-                "years": years_index,
-                "total_cves": len(records)
-            }, f, indent=2)
+            json.dump({"years": years_index, "total_cves": len(records)}, f, indent=2)
         print(f"  Index: {index_path}")
 
     # Summary stats
-    print(f"  Directly Related: {sum(1 for r in records if r['predicted_relation'] == 'Directly Related')}")
-    print(f"  Dependent: {sum(1 for r in records if r['predicted_relation'] == 'Dependent')}")
+    print(
+        f"  Directly Related: {sum(1 for r in records if r['predicted_relation'] == 'Directly Related')}"
+    )
+    print(
+        f"  Dependent: {sum(1 for r in records if r['predicted_relation'] == 'Dependent')}"
+    )
 
 
 if __name__ == "__main__":
