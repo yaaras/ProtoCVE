@@ -11,7 +11,6 @@ Usage:
 
 import argparse
 import json
-import os
 import sys
 from pathlib import Path
 from concurrent.futures import ThreadPoolExecutor, as_completed
@@ -48,10 +47,13 @@ def discover_protocols(
             model=model,
             messages=[
                 {"role": "system", "content": SYSTEM_PROMPT_DISCOVERY},
-                {"role": "user", "content": USER_PROMPT_DISCOVERY.format(
-                    cve_id=cve_id,
-                    description=description,
-                )},
+                {
+                    "role": "user",
+                    "content": USER_PROMPT_DISCOVERY.format(
+                        cve_id=cve_id,
+                        description=description,
+                    ),
+                },
             ],
             temperature=0,
             max_tokens=256,
@@ -110,10 +112,16 @@ def main():
     parser = argparse.ArgumentParser(description="Pass 1: Protocol Detection")
     parser.add_argument("--limit", type=int, help="Limit number of CVEs to process")
     parser.add_argument("--model", default="gpt-4o-mini", help="Model to use")
-    parser.add_argument("--cve-dir", default="../cvelistV5/cves", help="CVE data directory")
+    parser.add_argument(
+        "--cve-dir", default="../cvelistV5/cves", help="CVE data directory"
+    )
     parser.add_argument("--workers", type=int, default=10, help="Concurrent workers")
-    parser.add_argument("--checkpoint-interval", type=int, default=100, help="Log interval")
-    parser.add_argument("--output-dir", default=str(DEFAULT_OUTPUT_DIR), help="Output directory")
+    parser.add_argument(
+        "--checkpoint-interval", type=int, default=100, help="Log interval"
+    )
+    parser.add_argument(
+        "--output-dir", default=str(DEFAULT_OUTPUT_DIR), help="Output directory"
+    )
     args = parser.parse_args()
 
     output_dir = Path(args.output_dir)
@@ -132,7 +140,7 @@ def main():
         log(f"CVE directory not found: {cve_dir}")
         sys.exit(1)
 
-    log(f"Starting Pass 1: Protocol Detection")
+    log("Starting Pass 1: Protocol Detection")
     log(f"Model: {args.model}, Workers: {args.workers}")
 
     # Collect CVEs to process
@@ -170,15 +178,19 @@ def main():
                 completed += 1
 
                 if completed % args.checkpoint_interval == 0:
-                    log(f"Progress: {completed}/{len(cves_to_process)} "
-                        f"({100*completed/len(cves_to_process):.1f}%) | "
-                        f"Protocols found: {protocols_found}")
+                    log(
+                        f"Progress: {completed}/{len(cves_to_process)} "
+                        f"({100 * completed / len(cves_to_process):.1f}%) | "
+                        f"Protocols found: {protocols_found}"
+                    )
 
             except Exception as e:
                 cve = futures[future]
                 log(f"Failed to process {cve['cve_id']}: {e}")
 
-    log(f"Pass 1 complete: {completed} CVEs processed, {protocols_found} with protocols")
+    log(
+        f"Pass 1 complete: {completed} CVEs processed, {protocols_found} with protocols"
+    )
     log(f"Results saved to: {checkpoint_file}")
 
 

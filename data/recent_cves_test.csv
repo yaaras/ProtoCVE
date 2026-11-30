@@ -1,0 +1,692 @@
+CVE-ID,Description,Detected-Protocol,CWE-ID,Vendor,Product,Severity,Year,Ground-Truth-Relation,Ground-Truth-Origin,Notes
+CVE-2024-13401,"The Payment Button for PayPal plugin for WordPress is vulnerable to Stored Cross-Site Scripting via the plugin's 'wp_paypal_checkout' shortcode in all versions up to, and including, 1.2.3.35 due to insufficient input sanitization and output escaping on user supplied attributes. This makes it possible for authenticated attackers, with contributor-level access and above, to inject arbitrary web scripts in pages that will execute whenever a user accesses an injected page.",ICMP,CWE-79,naa986,Payment Button for PayPal,MEDIUM,2025,,,
+CVE-2024-5003,"The WP Stacker WordPress plugin through 1.8.5 does not have CSRF check in some places, and is missing sanitisation as well as escaping, which could allow attackers to make logged in admin add Stored XSS payloads via a CSRF attack",ICMP,,Unknown,WP Stacker,,2024,,,
+CVE-2024-3111,"The Interactive Content  WordPress plugin before 1.15.8 does not validate uploads which could allow a Contributors and above to update malicious SVG files, leading to Stored Cross-Site Scripting issues",RDP,,Unknown,Interactive Content ,,2024,,,
+CVE-2024-11416,"The WIP Incoming Lite plugin for WordPress is vulnerable to Cross-Site Request Forgery in all versions up to, and including, 1.1.1. This is due to missing or incorrect nonce validation on the save_option() function. This makes it possible for unauthenticated attackers to update settings and inject malicious web scripts via a forged request granted they can trick a site administrator into performing an action such as clicking on a link.",RDP,CWE-352,alexvtn,WIP Incoming Lite,MEDIUM,2024,,,
+CVE-2024-1300,"A vulnerability in the Eclipse Vert.x toolkit causes a memory leak in TCP servers configured with TLS and SNI support. When processing an unknown SNI server name assigned the default certificate instead of a mapped certificate, the SSL context is erroneously cached in the server name map, leading to memory exhaustion. This flaw allows attackers to send TLS client hello messages with fake server names, triggering a JVM out-of-memory error.",SSL,CWE-772,,,MEDIUM,2024,,,
+CVE-2024-32475,"Envoy is a cloud-native, open source edge and service proxy. When an upstream TLS cluster is used with `auto_sni` enabled, a request containing a `host`/`:authority` header longer than 255 characters triggers an abnormal termination of Envoy process. Envoy does not gracefully handle an error when setting SNI for outbound TLS connection. The error can occur when Envoy attempts to use the `host`/`:authority` header value longer than 255 characters as SNI for outbound TLS connection. SNI length is limited to 255 characters per the standard. Envoy always expects this operation to succeed and abnormally aborts the process when it fails. This vulnerability is fixed in 1.30.1, 1.29.4, 1.28.3, and 1.27.5.
+",SSL,CWE-617,envoyproxy,envoy,HIGH,2024,,,
+CVE-2024-12743,"The MailPoet  WordPress plugin before 5.5.2 does not sanitise and escape some of its settings, which could allow high privilege users such as admin to perform Stored Cross-Site Scripting attacks even when the unfiltered_html capability is disallowed (for example in multisite setup).",POP3,,Unknown,MailPoet,,2025,,,
+CVE-2024-11965,A vulnerability has been found in PHPGurukul Complaint Management system 1.0 and classified as critical. This vulnerability affects unknown code of the file /user/reset-password.php. The manipulation of the argument email leads to sql injection. The attack can be initiated remotely. The exploit has been disclosed to the public and may be used.,POP3,CWE-74,PHPGurukul,Complaint Management system,HIGH,2024,,,
+CVE-2024-39299,A buffer overflow vulnerability exists in the qos.cgi qos_sta_settings() functionality of Wavlink AC3000 M33A8.V5030.210505. A specially crafted HTTP request can lead to stack-based buffer overflow. An attacker can make an authenticated HTTP request to trigger this vulnerability.,HTTP,CWE-120,Wavlink,Wavlink AC3000,CRITICAL,2025,,,
+CVE-2024-0996,A vulnerability classified as critical has been found in Tenda i9 1.0.0.9(4122). This affects the function formSetCfm of the file /goform/setcfm of the component httpd. The manipulation of the argument funcpara1 leads to stack-based buffer overflow. It is possible to initiate the attack remotely. The exploit has been disclosed to the public and may be used. The identifier VDB-252261 was assigned to this vulnerability. NOTE: The vendor was contacted early about this disclosure but did not respond in any way.,HTTP,CWE-121,Tenda,i9,HIGH,2024,,,
+CVE-2024-57844,"In the Linux kernel, the following vulnerability has been resolved:
+
+drm/xe: Fix fault on fd close after unbind
+
+If userspace holds an fd open, unbinds the device and then closes it,
+the driver shouldn't try to access the hardware. Protect it by using
+drm_dev_enter()/drm_dev_exit(). This fixes the following page fault:
+
+<6> [IGT] xe_wedged: exiting, ret=98
+<1> BUG: unable to handle page fault for address: ffffc901bc5e508c
+<1> #PF: supervisor read access in kernel mode
+<1> #PF: error_code(0x0000) - not-present page
+...
+<4>   xe_lrc_update_timestamp+0x1c/0xd0 [xe]
+<4>   xe_exec_queue_update_run_ticks+0x50/0xb0 [xe]
+<4>   xe_exec_queue_fini+0x16/0xb0 [xe]
+<4>   __guc_exec_queue_fini_async+0xc4/0x190 [xe]
+<4>   guc_exec_queue_fini_async+0xa0/0xe0 [xe]
+<4>   guc_exec_queue_fini+0x23/0x40 [xe]
+<4>   xe_exec_queue_destroy+0xb3/0xf0 [xe]
+<4>   xe_file_close+0xd4/0x1a0 [xe]
+<4>   drm_file_free+0x210/0x280 [drm]
+<4>   drm_close_helper.isra.0+0x6d/0x80 [drm]
+<4>   drm_release_noglobal+0x20/0x90 [drm]
+
+(cherry picked from commit 4ca1fd418338d4d135428a0eb1e16e3b3ce17ee8)",DNS,,Linux,Linux,,2025,,,
+CVE-2024-43762,"In multiple locations, there is a possible way to avoid unbinding of a service from the system due to a logic error in the code. This could lead to local escalation of privilege with no additional execution privileges needed. User interaction is not needed for exploitation.",DNS,,Google,Android,,2025,,,
+CVE-2024-5693,"Offscreen Canvas did not properly track cross-origin tainting, which could be used to access image data from another site in violation of same-origin policy. This vulnerability affects Firefox < 127, Firefox ESR < 115.12, and Thunderbird < 115.12.",BGP,,Mozilla,Firefox,,2024,,,
+CVE-2024-0741,"An out of bounds write in ANGLE could have allowed an attacker to corrupt memory leading to a potentially exploitable crash. This vulnerability affects Firefox < 122, Firefox ESR < 115.7, and Thunderbird < 115.7.",BGP,,Mozilla,Firefox,,2024,,,
+CVE-2024-47648,URL Redirection to Untrusted Site ('Open Redirect') vulnerability in Metagauss EventPrime eventprime-event-calendar-management.This issue affects EventPrime: from n/a through <= 4.0.4.5.,NTP,CWE-601,Metagauss,EventPrime,MEDIUM,2024,,,
+CVE-2024-36783,TOTOLINK LR350 V9.3.5u.6369_B20220309 was discovered to contain a command injection via the host_time parameter in the NTPSyncWithHost function.,NTP,,n/a,n/a,,2024,,,
+CVE-2024-12390,"A vulnerability in binary-husky/gpt_academic version git 310122f allows for remote code execution. The application supports the extraction of user-provided RAR files without proper validation. The Python rarfile module, which supports symlinks, can be exploited to perform arbitrary file writes. This can lead to remote code execution by writing to sensitive files such as SSH keys, crontab files, or the application's own code.",SSH,CWE-59,binary-husky,binary-husky/gpt_academic,HIGH,2025,,,
+CVE-2024-10100,"A path traversal vulnerability exists in binary-husky/gpt_academic version 3.83. The vulnerability is due to improper handling of the file parameter, which is open to path traversal through URL encoding. This allows attackers to view any file on the host system, including sensitive files such as critical application files, SSH keys, API keys, and configuration values.",SSH,CWE-22,binary-husky,binary-husky/gpt_academic,MEDIUM,2024,,,
+CVE-2024-50995,Netgear R8500 v1.0.2.160 was discovered to contain a stack overflow via the share_name parameter at usb_remote_smb_conf.cgi. This vulnerability allows attackers to cause a Denial of Service (DoS) via a crafted POST request.,SMB,,n/a,n/a,,2024,,,
+CVE-2024-35517,Netgear XR1000 v1.0.0.64 is vulnerable to command injection in usb_remote_smb_conf.cgi via the share_name parameter.,SMB,,n/a,n/a,HIGH,2024,,,
+CVE-2024-8450,"Certain switch models from PLANET Technology have a Hard-coded community string in the SNMPv1 service, allowing unauthorized remote attackers to use this community string to access the SNMPv1 service with read-write privileges.",SNMP,CWE-798,PLANET Technology,GS-4210-24PL4C hardware 2.0,HIGH,2024,,,
+CVE-2024-50351,"LibreNMS is an open-source, PHP/MySQL/SNMP-based network monitoring system. A Reflected Cross-Site Scripting (XSS) vulnerability in the ""section"" parameter of the ""logs"" tab of a device allows attackers to inject arbitrary JavaScript. This vulnerability results in the execution of malicious code when a user accesses the page with a malicious ""section"" parameter, potentially compromising their session and enabling unauthorized actions. The issue arises from a lack of sanitization in the ""report_this()"" function. This vulnerability is fixed in 24.10.0.",SNMP,CWE-79,librenms,librenms,MEDIUM,2024,,,
+CVE-2024-1179,"TP-Link Omada ER605 DHCPv6 Client Options Stack-based Buffer Overflow Remote Code Execution Vulnerability. This vulnerability allows network-adjacent attackers to execute arbitrary code on affected installations of TP-Link Omada ER605 routers. Authentication is not required to exploit this vulnerability.
+
+The specific flaw exists within the handling of DHCP options. The issue results from the lack of proper validation of the length of user-supplied data prior to copying it to a fixed-length stack-based buffer. An attacker can leverage this vulnerability to execute code in the context of root. Was ZDI-CAN-22420.",DHCP,CWE-121,TP-Link,Omada ER605,HIGH,2024,,,
+CVE-2024-20446,"A vulnerability in the DHCPv6 relay agent of Cisco NX-OS Software could allow an unauthenticated, remote attacker to cause a denial of service (DoS) condition on an affected device.
+
+This vulnerability is due to improper handling of specific fields in a DHCPv6 RELAY-REPLY message. An attacker could exploit this vulnerability by sending a crafted DHCPv6 packet to any IPv6 address that is configured on an affected device. A successful exploit could allow the attacker to cause the dhcp_snoop process to crash and restart multiple times, causing the affected device to reload and resulting in a DoS condition.",DHCP,CWE-476,Cisco,Cisco NX-OS Software,HIGH,2024,,,
+CVE-2024-29865,Logpoint before 7.1.0 allows Self-XSS on the LDAP authentication page via the username to the LDAP login form.,LDAP,,n/a,n/a,,2024,,,
+CVE-2024-27310,Zoho ManageEngine ADSelfService Plus versions below 6401 are vulnerable to the DOS attack due to the malicious LDAP input.,LDAP,CWE-90,ManageEngine,ADSelfService Plus,MEDIUM,2024,,,
+CVE-2024-22910,Cross Site Scripting (XSS) vulnerability in CrushFTP v.10.6.0 and v.10.5.5 allows an attacker to execute arbitrary code via a crafted payload.,FTP,,n/a,n/a,,2024,,,
+CVE-2024-20262,"A vulnerability in the Secure Copy Protocol (SCP) and SFTP feature of Cisco IOS XR Software could allow an authenticated, local attacker to create or overwrite files in a system directory, which could lead to a denial of service (DoS) condition. The attacker would require valid user credentials to perform this attack.
+ This vulnerability is due to a lack of proper validation of SCP and SFTP CLI input parameters. An attacker could exploit this vulnerability by authenticating to the device and issuing SCP or SFTP CLI commands with specific parameters. A successful exploit could allow the attacker to impact the functionality of the device, which could lead to a DoS condition. The device may need to be manually rebooted to recover.
+ Note: This vulnerability is exploitable only when a local user invokes SCP or SFTP commands at the Cisco IOS XR CLI. A local user with administrative privileges could exploit this vulnerability remotely.",FTP,CWE-269,Cisco,Cisco IOS XR Software,MEDIUM,2024,,,
+CVE-2024-28589,"An issue was discovered in Axigen Mail Server for Windows versions 10.5.18 and before, allows local low-privileged attackers to execute arbitrary code and escalate privileges via insecure DLL loading from a world-writable directory during service initialization.",SMTP,,n/a,n/a,,2024,,,
+CVE-2024-27192,Improper Neutralization of Input During Web Page Generation ('Cross-site Scripting') vulnerability in Scott Reilly Configure SMTP allows Reflected XSS.This issue affects Configure SMTP: from n/a through 3.1.,SMTP,CWE-79,Scott Reilly,Configure SMTP,HIGH,2024,,,
+CVE-2024-6786,"The vulnerability allows an attacker to craft MQTT messages that include relative path traversal sequences, enabling them to read arbitrary files on the system. This could lead to the disclosure of sensitive information, such as configuration files and JWT signing secrets.",MQTT,CWE-24,Moxa,MXview One Series,MEDIUM,2024,,,
+CVE-2024-42655,An access control issue in NanoMQ v0.21.10 allows attackers to bypass security restrictions and access sensitive system topic messages using MQTT wildcard characters.,MQTT,,n/a,n/a,,2025,,,
+CVE-2024-37202,Missing Authorization vulnerability in BinaryCarpenter Ultimate Custom Add To Cart Button (Ajax) For WooCommerce by Binary Carpenter custom-add-to-cart-button-for-woocommerce.This issue affects Ultimate Custom Add To Cart Button (Ajax) For WooCommerce by Binary Carpenter: from n/a through <= 1.222.17.,ARP,CWE-862,BinaryCarpenter,Ultimate Custom Add To Cart Button (Ajax) For WooCommerce by Binary Carpenter,MEDIUM,2024,,,
+CVE-2024-52757,D-LINK DI-8003 v16.07.16A1 was discovered to contain a buffer overflow via the notify parameter in the arp_sys_asp function.,ARP,,n/a,n/a,,2024,,,
+CVE-2024-21616,"
+An Improper Validation of Syntactic Correctness of Input vulnerability in Packet Forwarding Engine (PFE) of Juniper Networks Junos OS allows an unauthenticated, network-based attacker to cause Denial of Service (DoS).
+
+On all Junos OS MX Series and SRX Series platforms, when SIP ALG is enabled, and a specific SIP packet is received and processed, NAT IP allocation fails for genuine traffic, which causes Denial of Service (DoS). Continuous receipt of this specific SIP ALG packet will cause a sustained DoS condition.
+
+NAT IP usage can be monitored by running the following command.
+
+user@srx> show security nat resource-usage source-pool <source_pool_name>
+
+
+Pool name: source_pool_name
+..
+Address Factor-index Port-range Used Avail Total Usage
+X.X.X.X
+0 Single Ports 50258 52342 62464 96% <<<<<
+- Alg Ports 0 2048 2048 0%
+This issue affects:
+
+Juniper Networks Junos OS on MX Series and SRX Series
+
+
+
+  *  All versions earlier than 21.2R3-S6;
+  *  21.3 versions earlier than 21.3R3-S5;
+  *  21.4 versions earlier than 21.4R3-S5;
+  *  22.1 versions earlier than 22.1R3-S4;
+  *  22.2 versions earlier than 22.2R3-S3;
+  *  22.3 versions earlier than 22.3R3-S1;
+  *  22.4 versions earlier than 22.4R2-S2, 22.4R3;
+  *  23.2 versions earlier than 23.2R1-S1, 23.2R2.
+
+
+
+
+
+
+",SIP,CWE-1286,Juniper Networks,Junos OS,HIGH,2024,,,
+CVE-2024-31964,"A vulnerability on Mitel 6800 Series and 6900 Series SIP Phones through 6.3 SP3 HF4, 6900w Series SIP Phone through 6.3.3, and 6970 Conference Unit through 5.1.1 SP8 allows an unauthenticated attacker to conduct an authentication bypass attack due to improper authentication control. A successful exploit could allow an attacker to modify system configuration settings and potentially cause a denial of service.",SIP,,n/a,n/a,,2024,,,
+CVE-2024-5953,A denial of service vulnerability was found in the 389-ds-base LDAP server. This issue may allow an authenticated user to cause a server denial of service while attempting to log in with a user with a malformed hash in their password.,LDAP,CWE-1288,,,MEDIUM,2024,,,
+CVE-2024-29142,Improper Neutralization of Input During Web Page Generation ('Cross-site Scripting') vulnerability in WebberZone Better Search – Relevant search results for WordPress allows Stored XSS.This issue affects Better Search – Relevant search results for WordPress: from n/a through 3.3.0.,RDP,CWE-79,WebberZone,Better Search – Relevant search results for WordPress,HIGH,2024,,,
+CVE-2024-32658,FreeRDP is a free implementation of the Remote Desktop Protocol. FreeRDP based clients prior to version 3.5.1 are vulnerable to out-of-bounds read. Version 3.5.1 contains a patch for the issue. No known workarounds are available.,RDP,CWE-125,FreeRDP,FreeRDP,CRITICAL,2024,,,
+CVE-2024-1377,"The Happy Addons for Elementor plugin for WordPress is vulnerable to Stored Cross-Site Scripting via the ‘author_meta_tag’ attribute of the Author Meta widget in all versions up to, and including, 3.10.3 due to insufficient input sanitization and output escaping. This makes it possible for authenticated attackers, with contributor-level access and above, to inject arbitrary web scripts in pages that will execute whenever a user accesses an injected page.",ICMP,CWE-79,thehappymonster,Happy Addons for Elementor,MEDIUM,2024,,,
+CVE-2024-56647,"In the Linux kernel, the following vulnerability has been resolved:
+
+net: Fix icmp host relookup triggering ip_rt_bug
+
+arp link failure may trigger ip_rt_bug while xfrm enabled, call trace is:
+
+WARNING: CPU: 0 PID: 0 at net/ipv4/route.c:1241 ip_rt_bug+0x14/0x20
+Modules linked in:
+CPU: 0 UID: 0 PID: 0 Comm: swapper/0 Not tainted 6.12.0-rc6-00077-g2e1b3cc9d7f7
+Hardware name: QEMU Standard PC (i440FX + PIIX, 1996),
+BIOS rel-1.13.0-0-gf21b5a4aeb02-prebuilt.qemu.org 04/01/2014
+RIP: 0010:ip_rt_bug+0x14/0x20
+Call Trace:
+ <IRQ>
+ ip_send_skb+0x14/0x40
+ __icmp_send+0x42d/0x6a0
+ ipv4_link_failure+0xe2/0x1d0
+ arp_error_report+0x3c/0x50
+ neigh_invalidate+0x8d/0x100
+ neigh_timer_handler+0x2e1/0x330
+ call_timer_fn+0x21/0x120
+ __run_timer_base.part.0+0x1c9/0x270
+ run_timer_softirq+0x4c/0x80
+ handle_softirqs+0xac/0x280
+ irq_exit_rcu+0x62/0x80
+ sysvec_apic_timer_interrupt+0x77/0x90
+
+The script below reproduces this scenario:
+ip xfrm policy add src 0.0.0.0/0 dst 0.0.0.0/0 \
+	dir out priority 0 ptype main flag localok icmp
+ip l a veth1 type veth
+ip a a 192.168.141.111/24 dev veth0
+ip l s veth0 up
+ping 192.168.141.155 -c 1
+
+icmp_route_lookup() create input routes for locally generated packets
+while xfrm relookup ICMP traffic.Then it will set input route
+(dst->out = ip_rt_bug) to skb for DESTUNREACH.
+
+For ICMP err triggered by locally generated packets, dst->dev of output
+route is loopback. Generally, xfrm relookup verification is not required
+on loopback interfaces (net.ipv4.conf.lo.disable_xfrm = 1).
+
+Skip icmp relookup for locally generated packets to fix it.",ICMP,,Linux,Linux,,2024,,,
+CVE-2024-2538,"The Permalink Manager Lite plugin for WordPress is vulnerable to unauthorized modification of data due to a missing capability check on the 'ajax_save_permalink' function in all versions up to, and including, 2.4.3.1. This makes it possible for authenticated attackers, with author access and above, to modify the permalinks of arbitrary posts.",RDP,CWE-639,mbis,Permalink Manager Lite,MEDIUM,2024,,,
+CVE-2024-10520,"The WP Project Manager plugin for WordPress is vulnerable to unauthorized modification of data due to a missing capability check in the 'check' method of the 'Create_Milestone', 'Create_Task_List', 'Create_Task', and 'Delete_Task' classes in version 2.6.14. This makes it possible for unauthenticated attackers to create milestones, create task lists, create tasks, or delete tasks in any project. NOTE: Version 2.6.14 implemented a partial fix for this vulnerability.",RDP,CWE-862,wedevs,"Project Manager – AI Powered Project Management, Task Management, Kanban Board & Time Tracker",MEDIUM,2024,,,
+CVE-2024-50512,Generation of Error Message Containing Sensitive Information vulnerability in Posti Posti Shipping posti-shipping allows Retrieve Embedded Sensitive Data.This issue affects Posti Shipping: from n/a through <= 3.10.2.,ICMP,CWE-209,Posti,Posti Shipping,MEDIUM,2024,,,
+CVE-2024-10932,"The Backup Migration plugin for WordPress is vulnerable to PHP Object Injection in all versions up to, and including, 1.4.6 via deserialization of untrusted input in the 'recursive_unserialize_replace' function. This makes it possible for unauthenticated attackers to inject a PHP Object. The additional presence of a POP chain allows attackers to delete arbitrary files, retrieve sensitive data, or execute code. An administrator must create a staging site in order to trigger the exploit.",RDP,CWE-502,inisev,BackupBliss – Backup & Migration with Free Cloud Storage,HIGH,2025,,,
+CVE-2024-37354,"In the Linux kernel, the following vulnerability has been resolved:
+
+btrfs: fix crash on racing fsync and size-extending write into prealloc
+
+We have been seeing crashes on duplicate keys in
+btrfs_set_item_key_safe():
+
+  BTRFS critical (device vdb): slot 4 key (450 108 8192) new key (450 108 8192)
+  ------------[ cut here ]------------
+  kernel BUG at fs/btrfs/ctree.c:2620!
+  invalid opcode: 0000 [#1] PREEMPT SMP PTI
+  CPU: 0 PID: 3139 Comm: xfs_io Kdump: loaded Not tainted 6.9.0 #6
+  Hardware name: QEMU Standard PC (i440FX + PIIX, 1996), BIOS 1.16.3-2.fc40 04/01/2014
+  RIP: 0010:btrfs_set_item_key_safe+0x11f/0x290 [btrfs]
+
+With the following stack trace:
+
+  #0  btrfs_set_item_key_safe (fs/btrfs/ctree.c:2620:4)
+  #1  btrfs_drop_extents (fs/btrfs/file.c:411:4)
+  #2  log_one_extent (fs/btrfs/tree-log.c:4732:9)
+  #3  btrfs_log_changed_extents (fs/btrfs/tree-log.c:4955:9)
+  #4  btrfs_log_inode (fs/btrfs/tree-log.c:6626:9)
+  #5  btrfs_log_inode_parent (fs/btrfs/tree-log.c:7070:8)
+  #6  btrfs_log_dentry_safe (fs/btrfs/tree-log.c:7171:8)
+  #7  btrfs_sync_file (fs/btrfs/file.c:1933:8)
+  #8  vfs_fsync_range (fs/sync.c:188:9)
+  #9  vfs_fsync (fs/sync.c:202:9)
+  #10 do_fsync (fs/sync.c:212:9)
+  #11 __do_sys_fdatasync (fs/sync.c:225:9)
+  #12 __se_sys_fdatasync (fs/sync.c:223:1)
+  #13 __x64_sys_fdatasync (fs/sync.c:223:1)
+  #14 do_syscall_x64 (arch/x86/entry/common.c:52:14)
+  #15 do_syscall_64 (arch/x86/entry/common.c:83:7)
+  #16 entry_SYSCALL_64+0xaf/0x14c (arch/x86/entry/entry_64.S:121)
+
+So we're logging a changed extent from fsync, which is splitting an
+extent in the log tree. But this split part already exists in the tree,
+triggering the BUG().
+
+This is the state of the log tree at the time of the crash, dumped with
+drgn (https://github.com/osandov/drgn/blob/main/contrib/btrfs_tree.py)
+to get more details than btrfs_print_leaf() gives us:
+
+  >>> print_extent_buffer(prog.crashed_thread().stack_trace()[0][""eb""])
+  leaf 33439744 level 0 items 72 generation 9 owner 18446744073709551610
+  leaf 33439744 flags 0x100000000000000
+  fs uuid e5bd3946-400c-4223-8923-190ef1f18677
+  chunk uuid d58cb17e-6d02-494a-829a-18b7d8a399da
+          item 0 key (450 INODE_ITEM 0) itemoff 16123 itemsize 160
+                  generation 7 transid 9 size 8192 nbytes 8473563889606862198
+                  block group 0 mode 100600 links 1 uid 0 gid 0 rdev 0
+                  sequence 204 flags 0x10(PREALLOC)
+                  atime 1716417703.220000000 (2024-05-22 15:41:43)
+                  ctime 1716417704.983333333 (2024-05-22 15:41:44)
+                  mtime 1716417704.983333333 (2024-05-22 15:41:44)
+                  otime 17592186044416.000000000 (559444-03-08 01:40:16)
+          item 1 key (450 INODE_REF 256) itemoff 16110 itemsize 13
+                  index 195 namelen 3 name: 193
+          item 2 key (450 XATTR_ITEM 1640047104) itemoff 16073 itemsize 37
+                  location key (0 UNKNOWN.0 0) type XATTR
+                  transid 7 data_len 1 name_len 6
+                  name: user.a
+                  data a
+          item 3 key (450 EXTENT_DATA 0) itemoff 16020 itemsize 53
+                  generation 9 type 1 (regular)
+                  extent data disk byte 303144960 nr 12288
+                  extent data offset 0 nr 4096 ram 12288
+                  extent compression 0 (none)
+          item 4 key (450 EXTENT_DATA 4096) itemoff 15967 itemsize 53
+                  generation 9 type 2 (prealloc)
+                  prealloc data disk byte 303144960 nr 12288
+                  prealloc data offset 4096 nr 8192
+          item 5 key (450 EXTENT_DATA 8192) itemoff 15914 itemsize 53
+                  generation 9 type 2 (prealloc)
+                  prealloc data disk byte 303144960 nr 12288
+                  prealloc data offset 8192 nr 4096
+  ...
+
+So the real problem happened earlier: notice that items 4 (4k-12k) and 5
+(8k-12k) overlap. Both are prealloc extents. Item 4 straddles i_size and
+item 5 starts at i_size.
+
+Here is the state of 
+---truncated---",HTTP,,Linux,Linux,,2024,,,
+CVE-2024-8673,The Z-Downloads WordPress plugin before 1.11.7 does not properly validate uploaded files allowing for the uploading of SVGs containing malicious JavaScript.,RDP,,Unknown,Z-Downloads,,2025,,,
+CVE-2024-2664,"The Premium Addons for Elementor plugin for WordPress is vulnerable to Stored Cross-Site Scripting via the plugin's Countdown Widget in all versions up to, and including, 4.10.24 due to insufficient input sanitization and output escaping on user supplied attributes. This makes it possible for authenticated attackers, with contributor-level access and above, to inject arbitrary web scripts in pages that will execute whenever a user accesses an injected page.",ICMP,CWE-79,leap13,Premium Addons for Elementor – Powerful Elementor Templates & Widgets,MEDIUM,2024,,,
+CVE-2024-50854,Tenda G3 v3.0 v15.11.0.20 was discovered to contain a stack overflow via the formSetPortMapping function.,ICMP,,n/a,n/a,,2024,,,
+CVE-2024-3066,"The Elegant Addons for elementor plugin for WordPress is vulnerable to Stored Cross-Site Scripting via the plugin's widgets in all versions up to, and including, 1.0.8 due to insufficient input sanitization and output escaping on user supplied tag attributes. This makes it possible for authenticated attackers, with contributor-level access and above, to inject arbitrary web scripts in pages that will execute whenever a user accesses an injected page.",ICMP,CWE-79,aruphash,Elegant Addons for elementor,MEDIUM,2024,,,
+CVE-2025-23731,Improper Neutralization of Input During Web Page Generation ('Cross-site Scripting') vulnerability in infosoftplugin Tax Report for WooCommerce tax-report-for-woocommerce allows Reflected XSS.This issue affects Tax Report for WooCommerce: from n/a through <= 2.2.,FTP,CWE-79,infosoftplugin,Tax Report for WooCommerce,HIGH,2025,,,
+CVE-2025-36747,"ShineLan-X contains a set of credentials for an FTP server was found within the firmware, allowing testers to establish an insecure FTP connection with the server. This may allow an attacker to replace legitimate files being deployed to devices with their own malicious versions, since the firmware signature verification is not enforced.",FTP,CWE-798,Growatt,ShineLan-X,,2025,,,
+CVE-2025-34111,"An unauthenticated arbitrary file upload vulnerability exists in Tiki Wiki CMS Groupware version 15.1 and earlier via the ELFinder component's default connector (connector.minimal.php), which allows remote attackers to upload and execute malicious PHP scripts in the context of the web server. The vulnerable component does not enforce file type validation, allowing attackers to craft a POST request to upload executable PHP payloads through the ELFinder interface exposed at /vendor_extra/elfinder/.",HTTP,CWE-20,Tiki Software Community Association,Wiki CMS Groupware,,2025,,,
+CVE-2025-30686,"Vulnerability in the Oracle Hospitality Simphony product of Oracle Food and Beverage Applications (component: EMC).  Supported versions that are affected are 19.1-19.7. Easily exploitable vulnerability allows low privileged attacker with network access via HTTP to compromise Oracle Hospitality Simphony.  Successful attacks of this vulnerability can result in  unauthorized access to critical data or complete access to all Oracle Hospitality Simphony accessible data as well as  unauthorized update, insert or delete access to some of Oracle Hospitality Simphony accessible data and unauthorized ability to cause a partial denial of service (partial DOS) of Oracle Hospitality Simphony. CVSS 3.1 Base Score 7.6 (Confidentiality, Integrity and Availability impacts).  CVSS Vector: (CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:H/I:L/A:L).",HTTP,,Oracle Corporation,Oracle Hospitality Simphony,HIGH,2025,,,
+CVE-2025-9217,"The Slider Revolution plugin for WordPress is vulnerable to Path Traversal in all versions up to, and including, 6.7.36 via the 'used_svg' and 'used_images' parameters. This makes it possible for authenticated attackers, with Contributor-level access and above, to read the contents of arbitrary files on the server, which can contain sensitive information.",RDP,CWE-22,Revolution Slider,Slider Revolution,MEDIUM,2025,,,
+CVE-2025-3472,"The Ocean Extra plugin for WordPress is vulnerable to arbitrary shortcode execution in all versions up to, and including, 2.4.6. This is due to the software allowing users to execute an action that does not properly validate a value before running do_shortcode. This makes it possible for unauthenticated attackers to execute arbitrary shortcodes when WooCommerce is also installed and activated.",RDP,CWE-94,oceanwp,Ocean Extra,MEDIUM,2025,,,
+CVE-2025-34207,"Vasion Print (formerly PrinterLogic) Virtual Appliance Host prior to 22.0.1049 and Application prior to 20.0.2786 (VA and SaaS deployments) configure the SSH client within Docker instances with the following options: `UserKnownHostsFile=/dev/null`, `StrictHostKeyChecking=no`, and `ForwardAgent yes`.  These settings disable verification of the remote host’s SSH key and automatically forward the developer’s SSH‑agent to any host that matches the configured wildcard patterns.  As a result, an attacker who can reach a single compromised container can cause the container to connect to a malicious SSH server, capture the forwarded private keys, and use those keys for unrestricted lateral movement across the environment. This vulnerability has been identified by the vendor as: V-2024-027 — Insecure Secure Shell (SSH) Configuration.",SSH,CWE-306,Vasion,Print Virtual Appliance Host,,2025,,,
+CVE-2025-1037,"By making minor configuration changes to the TropOS 4th Gen device, an authenticated user with the ability to run user level shell commands can enable access via secure shell (SSH) to an unrestricted root shell. This is possible through abuse of a particular set of scripts and executables that allow for certain commands to be run as root from an unprivileged context.",SSH,CWE-269,Hitachi Energy,TropOS 4th Gen,,2025,,,
+CVE-2025-6350,"The WP VR – 360 Panorama and Free Virtual Tour Builder For WordPress plugin for WordPress is vulnerable to Stored Cross-Site Scripting via the ‘hotspot-hover’ parameter in all versions up to, and including, 8.5.32 due to insufficient input sanitization and output escaping. This makes it possible for authenticated attackers, with Contributor-level access and above, to inject arbitrary web scripts in pages that will execute whenever a user accesses an injected page.",ICMP,CWE-79,rextheme,WP VR – 360 Panorama and Free Virtual Tour Builder For WordPress,MEDIUM,2025,,,
+CVE-2025-1505,"The Advanced AJAX Product Filters plugin for WordPress is vulnerable to Reflected Cross-Site Scripting via the 'nonce' parameter in all versions up to, and including, 1.6.8.1 due to insufficient input sanitization and output escaping. This makes it possible for unauthenticated attackers to inject arbitrary web scripts in pages that execute if they can successfully trick a user into performing an action such as clicking on a link.",ICMP,CWE-79,berocket,Advanced AJAX Product Filters,MEDIUM,2025,,,
+CVE-2025-40103,"In the Linux kernel, the following vulnerability has been resolved:
+
+smb: client: Fix refcount leak for cifs_sb_tlink
+
+Fix three refcount inconsistency issues related to `cifs_sb_tlink`.
+
+Comments for `cifs_sb_tlink` state that `cifs_put_tlink()` needs to be
+called after successful calls to `cifs_sb_tlink()`. Three calls fail to
+update refcount accordingly, leading to possible resource leaks.",SMB,,Linux,Linux,,2025,,,
+CVE-2025-68806,"In the Linux kernel, the following vulnerability has been resolved:
+
+ksmbd: fix buffer validation by including null terminator size in EA length
+
+The smb2_set_ea function, which handles Extended Attributes (EA),
+was performing buffer validation checks that incorrectly omitted the size
+of the null terminating character (+1 byte) for EA Name.
+This patch fixes the issue by explicitly adding '+ 1' to EaNameLength where
+the null terminator is expected to be present in the buffer, ensuring
+the validation accurately reflects the total required buffer size.",SMB,,Linux,Linux,,2026,,,
+CVE-2025-8927,A vulnerability was determined in mtons mblog up to 3.5.0. Affected by this issue is some unknown functionality of the file /email/send_code of the component Verification Code Handler. The manipulation of the argument email leads to improper restriction of excessive authentication attempts. The attack may be launched remotely. The complexity of an attack is rather high. The exploitation is known to be difficult. The exploit has been disclosed to the public and may be used.,POP3,CWE-799,mtons,mblog,LOW,2025,,,
+CVE-2025-10624,A security flaw has been discovered in PHPGurukul User Management System 1.0. This affects an unknown function of the file /login.php. Performing manipulation of the argument emailid results in sql injection. The attack can be initiated remotely. The exploit has been released to the public and may be exploited.,POP3,CWE-74,PHPGurukul,User Management System,HIGH,2025,,,
+CVE-2025-0238,"Assuming a controlled failed memory allocation, an attacker could have caused a use-after-free, leading to a potentially exploitable crash. This vulnerability was fixed in Firefox 134, Firefox ESR 128.6, Firefox ESR 115.19, Thunderbird 134, and Thunderbird 128.6.",BGP,,Mozilla,Firefox,,2025,,,
+CVE-2025-13013,"Mitigation bypass in the DOM: Core & HTML component. This vulnerability was fixed in Firefox 145, Firefox ESR 140.5, Firefox ESR 115.30, Thunderbird 145, and Thunderbird 140.5.",BGP,,Mozilla,Firefox,,2025,,,
+CVE-2025-41659,"A low-privileged attacker can remotely access the PKI folder of the CODESYS Control runtime system and thus read and write certificates and its keys. This allows sensitive data to be extracted or to accept certificates as trusted. Although all services remain available, only unencrypted communication is possible if the certificates are deleted.",SSL,CWE-732,CODESYS,Control RTE (SL),HIGH,2025,,,
+CVE-2025-32989,A heap-buffer-overread vulnerability was found in GnuTLS in how it handles the Certificate Transparency (CT) Signed Certificate Timestamp (SCT) extension during X.509 certificate parsing. This flaw allows a malicious user to create a certificate containing a malformed SCT extension (OID 1.3.6.1.4.1.11129.2.4.2) that contains sensitive data. This issue leads to the exposure of confidential information when GnuTLS verifies certificates from certain websites when the certificate (SCT) is not checked correctly.,SSL,CWE-295,,,MEDIUM,2025,,,
+CVE-2025-12239,A weakness has been identified in TOTOLINK A3300R 17.0.0cu.557_B20221024. The impacted element is the function setDdnsCfg of the file /cgi-bin/cstecgi.cgi. Executing manipulation can lead to buffer overflow. The attack may be performed from remote. The exploit has been made available to the public and could be exploited.,DNS,CWE-119,TOTOLINK,A3300R,HIGH,2025,,,
+CVE-2025-7081,A vulnerability has been found in Belkin F9K1122 1.00.33 and classified as critical. Affected by this vulnerability is the function formSetWanStatic of the file /goform/formSetWanStatic of the component webs. The manipulation of the argument m_wan_ipaddr/m_wan_netmask/m_wan_gateway/m_wan_staticdns1/m_wan_staticdns2 is directly passed by the attacker/so we can control the m_wan_ipaddr/m_wan_netmask/m_wan_gateway/m_wan_staticdns1/m_wan_staticdns2 leads to os command injection. The attack can be launched remotely. The exploit has been disclosed to the public and may be used. The vendor was contacted early about this disclosure but did not respond in any way.,DNS,CWE-77,Belkin,F9K1122,MEDIUM,2025,,,
+CVE-2025-4858,A vulnerability was found in D-Link DAP-2695 120b36r137_ALL_en_20210528. It has been declared as problematic. This vulnerability affects unknown code of the file /adv_arpspoofing.php of the component ARP Spoofing Prevention Page. The manipulation of the argument harp_mac leads to cross site scripting. The attack can be initiated remotely. The exploit has been disclosed to the public and may be used. Other parameters might be affected as well. This vulnerability only affects products that are no longer supported by the maintainer.,ARP,CWE-94,D-Link,DAP-2695,LOW,2025,,,
+CVE-2025-34468,"libcoap versions up to and including 4.3.5, prior to commit 30db3ea, contain a stack-based buffer overflow in address resolution when attacker-controlled hostname data is copied into a fixed 256-byte stack buffer without proper bounds checking. A remote attacker can trigger a crash and potentially achieve remote code execution depending on compiler options and runtime memory protections. Exploitation requires the proxy logic to be enabled (i.e., the proxy request handling code path in an application using libcoap).",ARP,CWE-121,libcoap,libcoap,,2025,,,
+CVE-2025-57992,Cross-Site Request Forgery (CSRF) vulnerability in InterServer Mail Baby SMTP mail-baby-smtp allows Cross Site Request Forgery.This issue affects Mail Baby SMTP: from n/a through <= 2.8.,SMTP,CWE-352,InterServer,Mail Baby SMTP,MEDIUM,2025,,,
+CVE-2025-1288,"The WOOEXIM  WordPress plugin through 5.0.0 does not have CSRF check in some places, and is missing sanitisation as well as escaping, which could allow attackers to make an unauthenticated user vulnerable to reflected XSS via a CSRF attack.",SMTP,,Unknown,WOOEXIM,,2025,,,
+CVE-2025-39868,"In the Linux kernel, the following vulnerability has been resolved:
+
+erofs: fix runtime warning on truncate_folio_batch_exceptionals()
+
+Commit 0e2f80afcfa6(""fs/dax: ensure all pages are idle prior to
+filesystem unmount"") introduced the WARN_ON_ONCE to capture whether
+the filesystem has removed all DAX entries or not and applied the
+fix to xfs and ext4.
+
+Apply the missed fix on erofs to fix the runtime warning:
+
+[  5.266254] ------------[ cut here ]------------
+[  5.266274] WARNING: CPU: 6 PID: 3109 at mm/truncate.c:89 truncate_folio_batch_exceptionals+0xff/0x260
+[  5.266294] Modules linked in:
+[  5.266999] CPU: 6 UID: 0 PID: 3109 Comm: umount Tainted: G S                  6.16.0+ #6 PREEMPT(voluntary)
+[  5.267012] Tainted: [S]=CPU_OUT_OF_SPEC
+[  5.267017] Hardware name: Dell Inc. OptiPlex 5000/05WXFV, BIOS 1.5.1 08/24/2022
+[  5.267024] RIP: 0010:truncate_folio_batch_exceptionals+0xff/0x260
+[  5.267076] Code: 00 00 41 39 df 7f 11 eb 78 83 c3 01 49 83 c4 08 41 39 df 74 6c 48 63 f3 48 83 fe 1f 0f 83 3c 01 00 00 43 f6 44 26 08 01 74 df <0f> 0b 4a 8b 34 22 4c 89 ef 48 89 55 90 e8 ff 54 1f 00 48 8b 55 90
+[  5.267083] RSP: 0018:ffffc900013f36c8 EFLAGS: 00010202
+[  5.267095] RAX: 0000000000000000 RBX: 0000000000000000 RCX: 0000000000000000
+[  5.267101] RDX: ffffc900013f3790 RSI: 0000000000000000 RDI: ffff8882a1407898
+[  5.267108] RBP: ffffc900013f3740 R08: 0000000000000000 R09: 0000000000000000
+[  5.267113] R10: 0000000000000000 R11: 0000000000000000 R12: 0000000000000000
+[  5.267119] R13: ffff8882a1407ab8 R14: ffffc900013f3888 R15: 0000000000000001
+[  5.267125] FS:  00007aaa8b437800(0000) GS:ffff88850025b000(0000) knlGS:0000000000000000
+[  5.267132] CS:  0010 DS: 0000 ES: 0000 CR0: 0000000080050033
+[  5.267138] CR2: 00007aaa8b3aac10 CR3: 000000024f764000 CR4: 0000000000f52ef0
+[  5.267144] PKRU: 55555554
+[  5.267150] Call Trace:
+[  5.267154]  <TASK>
+[  5.267181]  truncate_inode_pages_range+0x118/0x5e0
+[  5.267193]  ? save_trace+0x54/0x390
+[  5.267296]  truncate_inode_pages_final+0x43/0x60
+[  5.267309]  evict+0x2a4/0x2c0
+[  5.267339]  dispose_list+0x39/0x80
+[  5.267352]  evict_inodes+0x150/0x1b0
+[  5.267376]  generic_shutdown_super+0x41/0x180
+[  5.267390]  kill_block_super+0x1b/0x50
+[  5.267402]  erofs_kill_sb+0x81/0x90 [erofs]
+[  5.267436]  deactivate_locked_super+0x32/0xb0
+[  5.267450]  deactivate_super+0x46/0x60
+[  5.267460]  cleanup_mnt+0xc3/0x170
+[  5.267475]  __cleanup_mnt+0x12/0x20
+[  5.267485]  task_work_run+0x5d/0xb0
+[  5.267499]  exit_to_user_mode_loop+0x144/0x170
+[  5.267512]  do_syscall_64+0x2b9/0x7c0
+[  5.267523]  ? __lock_acquire+0x665/0x2ce0
+[  5.267535]  ? __lock_acquire+0x665/0x2ce0
+[  5.267560]  ? lock_acquire+0xcd/0x300
+[  5.267573]  ? find_held_lock+0x31/0x90
+[  5.267582]  ? mntput_no_expire+0x97/0x4e0
+[  5.267606]  ? mntput_no_expire+0xa1/0x4e0
+[  5.267625]  ? mntput+0x24/0x50
+[  5.267634]  ? path_put+0x1e/0x30
+[  5.267647]  ? do_faccessat+0x120/0x2f0
+[  5.267677]  ? do_syscall_64+0x1a2/0x7c0
+[  5.267686]  ? from_kgid_munged+0x17/0x30
+[  5.267703]  ? from_kuid_munged+0x13/0x30
+[  5.267711]  ? __do_sys_getuid+0x3d/0x50
+[  5.267724]  ? do_syscall_64+0x1a2/0x7c0
+[  5.267732]  ? irqentry_exit+0x77/0xb0
+[  5.267743]  ? clear_bhb_loop+0x30/0x80
+[  5.267752]  ? clear_bhb_loop+0x30/0x80
+[  5.267765]  entry_SYSCALL_64_after_hwframe+0x76/0x7e
+[  5.267772] RIP: 0033:0x7aaa8b32a9fb
+[  5.267781] Code: c3 66 2e 0f 1f 84 00 00 00 00 00 0f 1f 40 00 f3 0f 1e fa 31 f6 e9 05 00 00 00 0f 1f 44 00 00 f3 0f 1e fa b8 a6 00 00 00 0f 05 <48> 3d 00 f0 ff ff 77 05 c3 0f 1f 40 00 48 8b 15 e9 83 0d 00 f7 d8
+[  5.267787] RSP: 002b:00007ffd7c4c9468 EFLAGS: 00000246 ORIG_RAX: 00000000000000a6
+[  5.267796] RAX: 0000000000000000 RBX: 00005a61592a8b00 RCX: 00007aaa8b32a9fb
+[  5.267802] RDX: 0000000000000000 RSI: 0000000000000000 RDI: 00005a61592b2080
+[  5.267806] RBP: 00007ffd7c4c9540 R08: 00007aaa8b403b20 R09: 0000000000000020
+[  5.267812] R10: 0000000000000001 R11: 0000000000000246 R12: 00005a61592a8c00
+[  5.267817] R13: 00000000
+---truncated---",NTP,,Linux,Linux,,2025,,,
+CVE-2025-60078,Improper Control of Filename for Include/Require Statement in PHP Program ('PHP Remote File Inclusion') vulnerability in Agence web Eoxia – Montpellier Task Manager task-manager allows PHP Local File Inclusion.This issue affects Task Manager: from n/a through <= 3.0.2.,NTP,CWE-98,Agence web Eoxia – Montpellier,Task Manager,HIGH,2025,,,
+CVE-2025-62795,"JumpServer is an open source bastion host and an operation and maintenance security audit system. Prior to v3.10.21-lts and v4.10.12-lts, a low-privileged authenticated user can invoke LDAP configuration tests and start LDAP synchronization by sending crafted messages to the /ws/ldap/ WebSocket endpoint, bypassing authorization checks and potentially exposing LDAP credentials or causing unintended sync operations. This vulnerability is fixed in v3.10.21-lts and v4.10.12-lts.",LDAP,CWE-863,jumpserver,jumpserver,HIGH,2025,,,
+CVE-2025-52925,"In One Identity OneLogin Active Directory Connector before 6.1.5, encryption of the DirectoryToken was mishandled, aka ST-812.",LDAP,CWE-402,OneLogin,Active Directory Connector,MEDIUM,2025,,,
+CVE-2025-27615,"umatiGateway is software for connecting OPC Unified Architecture servers with an MQTT broker utilizing JSON messages. The user interface may possibly be publicly accessible with umatiGateway's provided docker-compose file. With this access, the configuration can be viewed and altered. Commit 5d81a3412bc0051754a3095d89a06d6d743f2b16 uses `127.0.0.1:8080:8080` to limit access to the local network. For those who are unable to use this proposed patch, a firewall on Port 8080 may block remote access, but the workaround may not be perfect because Docker may also bypass a firewall by its iptable based rules for port forwarding.",MQTT,CWE-200,umati,umatiGateway,HIGH,2025,,,
+CVE-2025-11757,"The CloudEdge Cloud does not sanitize the MQTT topic input, which could allow an attacker to leverage the MQTT wildcard to receive all the messages that should be delivered to other users by subscribing to the a MQTT topic. In these messages, the attacker can obtain the credentials and key information to connect to the cameras from peer to peer.",MQTT,CWE-155,CloudEdge,CloudEdge App,,2025,,,
+CVE-2025-57767,"Asterisk is an open source private branch exchange and telephony toolkit. Prior to versions 20.15.2, 21.10.2, and 22.5.2, if a SIP request is received with an Authorization header that contains a realm that wasn't in a previous 401 response's WWW-Authenticate header, or an Authorization header with an incorrect realm was received without a previous 401 response being sent, the get_authorization_header() function in res_pjsip_authenticator_digest will return a NULL. This wasn't being checked before attempting to get the digest algorithm from the header which causes a SEGV. This issue has been patched in versions 20.15.2, 21.10.2, and 22.5.2. There are no workarounds.",SIP,CWE-253,asterisk,asterisk,HIGH,2025,,,
+CVE-2025-54995,"Asterisk is an open source private branch exchange and telephony toolkit. Prior to versions 18.26.4 and 18.9-cert17, RTP UDP ports and internal resources can leak due to a lack of session termination. This could result in leaks and resource exhaustion. This issue has been patched in versions 18.26.4 and 18.9-cert17.",SIP,CWE-400,asterisk,asterisk,MEDIUM,2025,,,
+CVE-2025-14659,A vulnerability was detected in D-Link DIR-860LB1 and DIR-868LB1 203b01/203b03. Affected is an unknown function of the component DHCP Daemon. The manipulation of the argument Hostname results in command injection. It is possible to launch the attack remotely. The exploit is now public and may be used.,DHCP,CWE-74,D-Link,DIR-860LB1,HIGH,2025,,,
+CVE-2025-69542,"A Command Injection Vulnerability has been discovered in the DHCP daemon service of D-Link DIR895LA1 v102b07. The vulnerability exists in the lease renewal processing logic where the DHCP hostname parameter is directly concatenated into a system command without proper sanitization. When a DHCP client renews an existing lease with a malicious hostname, arbitrary commands can be executed with root privileges.",DHCP,,n/a,n/a,,2026,,,
+CVE-2025-54138,"LibreNMS is an auto-discovering PHP/MySQL/SNMP based network monitoring which includes support for a wide range of network hardware and operating systems. LibreNMS versions 25.6.0 and below contain an architectural vulnerability in the ajax_form.php endpoint that permits Remote File Inclusion based on user-controlled POST input. The application directly uses the type parameter to dynamically include .inc.php files from the trusted path includes/html/forms/, without validation or allowlisting. This pattern introduces a latent Remote Code Execution (RCE) vector if an attacker can stage a file in this include path — for example, via symlink, development misconfiguration, or chained vulnerabilities. This is fixed in version 25.7.0.",SNMP,CWE-98,librenms,librenms,HIGH,2025,,,
+CVE-2025-9227,Zohocorp ManageEngine OpManager versions 128609 and below are vulnerable to Stored XSS Vulnerability in the SNMP trap processor.,SNMP,CWE-79,Zohocorp,ManageEngine OpManager,MEDIUM,2025,,,
+CVE-2025-5961,"The Migration, Backup, Staging – WPvivid Backup & Migration plugin for WordPress is vulnerable to arbitrary file uploads due to missing file type validation in the 'wpvivid_upload_import_files' function in all versions up to, and including, 0.9.116. This makes it possible for authenticated attackers, with Administrator-level access and above, to upload arbitrary files on the affected site's server which may make remote code execution possible. NOTE: Uploaded files are only accessible on WordPress instances running on the NGINX web server as the existing .htaccess within the target file upload folder prevents access on Apache servers.",HTTP,CWE-434,wpvividplugins,"WPvivid — Backup, Migration & Staging",HIGH,2025,,,
+CVE-2025-49181,"Due to missing authorization of an API endpoint, unauthorized users can send HTTP GET
+requests to gather sensitive information. An attacker could also send HTTP POST requests to modify
+the log files’ root path as well as the TCP ports the service is running on, leading to a Denial of Service
+attack.",HTTP,CWE-862,SICK AG,SICK Media Server,HIGH,2025,,,
+CVE-2025-14893,"The IndieWeb plugin for WordPress is vulnerable to Stored Cross-Site Scripting via the 'Telephone' parameter in all versions up to, and including, 4.0.5 due to insufficient input sanitization and output escaping. This makes it possible for authenticated attackers, with author level access and above, to inject arbitrary web scripts in pages that will execute whenever a user accesses an injected page.",ICMP,CWE-79,indieweb,IndieWeb,MEDIUM,2026,,,
+CVE-2025-15095,A security vulnerability has been detected in postmanlabs httpbin up to 0.6.1. This affects an unknown function of the file httpbin-master/httpbin/core.py. The manipulation leads to cross site scripting. The attack may be initiated remotely. The exploit has been disclosed publicly and may be used. The project was informed of the problem early through an issue report but has not responded yet.,HTTP,CWE-94,postmanlabs,httpbin,LOW,2025,,,
+CVE-2025-8680,"The B Slider- Gutenberg Slider Block for WP plugin for WordPress is vulnerable to Server-Side Request Forgery in version less than, or equal to, 2.0.0 via the fs_api_request function. This makes it possible for authenticated attackers, with subscriber-level access and above to make web requests to arbitrary locations originating from the web application which can be used to query and modify information from internal services.",RDP,CWE-918,bplugins,"bSlider – Create Responsive Image, Post, Product, and Video Sliders",MEDIUM,2025,,,
+CVE-2025-48977,"Relative Path Traversal vulnerability in Apache Ignite REST API.
+
+Authenticated REST API users can read any file on the server with ""cmd=log"" command and a log path crafted in a certain way.
+This issue affects Apache Ignite: from 2.0.0 through 2.17.0.
+
+Users are recommended to upgrade to version 2.18.0, which fixes the issue.",HTTP,CWE-23,Apache Software Foundation,Apache Ignite,,2026,,,
+CVE-2025-21794,"In the Linux kernel, the following vulnerability has been resolved:
+
+HID: hid-thrustmaster: fix stack-out-of-bounds read in usb_check_int_endpoints()
+
+Syzbot[1] has detected a stack-out-of-bounds read of the ep_addr array from
+hid-thrustmaster driver. This array is passed to usb_check_int_endpoints
+function from usb.c core driver, which executes a for loop that iterates
+over the elements of the passed array. Not finding a null element at the end of
+the array, it tries to read the next, non-existent element, crashing the kernel.
+
+To fix this, a 0 element was added at the end of the array to break the for
+loop.
+
+[1] https://syzkaller.appspot.com/bug?extid=9c9179ac46169c56c1ad",HTTP,,Linux,Linux,,2025,,,
+CVE-2025-10230,"A flaw was found in Samba, in the front-end WINS hook handling: NetBIOS names from registration packets are passed to a shell without proper validation or escaping. Unsanitized NetBIOS name data from WINS registration packets are inserted into a shell command and executed by the Samba Active Directory Domain Controller’s wins hook, allowing an unauthenticated network attacker to achieve remote command execution as the Samba process.",ICMP,CWE-78,,,CRITICAL,2025,,,
+CVE-2025-12545,"The Pixel Manager for WooCommerce – Track Conversions and Analytics, Google Ads, TikTok and more plugin for WordPress is vulnerable to Information Exposure in all versions up to, and including, 1.49.2 via the ajax_pmw_get_product_ids() function due to insufficient restrictions on which products can be included. This makes it possible for unauthenticated attackers to extract data from password protected, private, or draft products that they should not have access to.",RDP,CWE-200,alekv,"Pixel Manager for WooCommerce – Conversion Tracking, Google Ads, GA4, TikTok, Dynamic Remarketing",MEDIUM,2025,,,
+CVE-2025-9269,A Server-Side Request Forgery (SSRF) vulnerability has been identified in the embedded web server in various Lexmark devices. This vulnerability can be leveraged by an attacker to force the device to send an arbitrary HTTP request to a third-party server. Successful exploitation of this vulnerability can lead to internal network access / potential data disclosure from a device.,HTTP,CWE-918,Lexmark,"CX, XC, CS, MS, MX, XM, et. al.",,2025,,,
+CVE-2025-11456,"The ELEX WordPress HelpDesk & Customer Ticketing System plugin for WordPress is vulnerable to arbitrary file uploads due to missing file type validation in the eh_crm_new_ticket_post() function in all versions up to, and including, 3.3.1. This makes it possible for unauthenticated attackers to upload arbitrary files on the affected site's server which may make remote code execution possible.",RDP,CWE-434,elextensions,ELEX WordPress HelpDesk & Customer Ticketing System,CRITICAL,2025,,,
+CVE-2025-29005,Cross-Site Request Forgery (CSRF) vulnerability in Weblizar - WordPress Themes & Plugin HR Management Lite hr-management-lite allows Cross Site Request Forgery.This issue affects HR Management Lite: from n/a through <= 3.6.,RDP,CWE-352,Weblizar - WordPress Themes & Plugin,HR Management Lite,MEDIUM,2025,,,
+CVE-2025-9102,A security vulnerability has been detected in 1&1 Mail & Media mail.com App 8.8.0 on Android. Affected is an unknown function of the file AndroidManifest.xml of the component com.mail.mobile.android.mail. The manipulation leads to improper export of android application components. It is possible to launch the attack on the local host. The exploit has been disclosed to the public and may be used. The vendor was contacted early about this disclosure but did not respond in any way.,POP3,CWE-926,1&1 Mail & Media,mail.com App,MEDIUM,2025,,,
+CVE-2025-8685,"The Wp chart generator plugin for WordPress is vulnerable to Stored Cross-Site Scripting via the plugin's wpchart shortcode in all versions up to, and including, 1.0.4 due to insufficient input sanitization and output escaping on user supplied attributes. This makes it possible for authenticated attackers, with contributor-level access and above, to inject arbitrary web scripts in pages that will execute whenever a user accesses an injected page.",ICMP,CWE-79,emilien,Wp chart generator,MEDIUM,2025,,,
+CVE-2026-34358,"CtrlPanel is open-source billing software for hosting providers. Versions 1.1.1 and prior contains a broken access control vulnerability where multiple admin controllers enforce permission checks on form display methods but omit equivalent checks on the corresponding write methods, allowing any authenticated user to bypass RBAC via direct POST/PATCH requests. Controllers missing checks on write methods store() and update() include ApplicationApiController (admin.api.write), CouponController (admin.coupons.write), PartnerController (admin.partners.write), ShopProductController (admin.store.write), UsefulLinkController (admin.useful_links.write), and VoucherController (admin.voucher.write); ProductController (admin.products.edit), ServerController (write/change_owner/change_identifier), and UserController (write/change_email/change_credits/change_username/change_password/change_role/change_referral/change_ptero/change_serverlimit) are missing checks on update() only, and ActivityLogController exposed empty stub store()/update() methods that silently accepted any request. An authenticated attacker without admin write privileges can issue API credentials, generate unlimited coupons and vouchers, assign arbitrary partner commission and discount rates, alter shop product pricing and limits, reassign server ownership or identifiers, and modify user accounts including roles, credits, passwords, and linked Pterodactyl IDs to achieve full privilege escalation, as well as abuse logBackIn() without the login_as permission to interfere with admin impersonation sessions. This issue has been fixed in version 1.2.0.",POP3,CWE-862,Ctrlpanel-gg,panel,HIGH,2026,,,
+CVE-2026-2262,"The Easy Appointments plugin for WordPress is vulnerable to Sensitive Information Exposure in all versions up to, and including, 3.12.21 via the `/wp-json/wp/v2/eablocks/ea_appointments/` REST API endpoint. This is due to the endpoint being registered with `'permission_callback' => '__return_true'`, which allows access without any authentication or authorization checks. This makes it possible for unauthenticated attackers to extract sensitive customer appointment data including full names, email addresses, phone numbers, IP addresses, appointment descriptions, and pricing information.",POP3,CWE-200,easyappointments,Easy Appointments,HIGH,2026,,,
+CVE-2026-4314,"The 'The Ultimate WordPress Toolkit – WP Extended' plugin for WordPress is vulnerable to Privilege Escalation in all versions up to, and including, 3.2.4. This is due to the `isDashboardOrProfileRequest()` method in the Menu Editor module using an insecure `strpos()` check against `$_SERVER['REQUEST_URI']` to determine if a request targets the dashboard or profile page. The `grantVirtualCaps()` method, which is hooked into the `user_has_cap` filter, grants elevated capabilities including `manage_options` when this check returns true. This makes it possible for authenticated attackers, with Subscriber-level access and above, to gain administrative capabilities by appending a crafted query parameter to any admin URL, allowing them to update arbitrary WordPress options and ultimately create new Administrator accounts.",RDP,CWE-269,wpextended,The Ultimate WordPress Toolkit – WP Extended,HIGH,2026,,,
+CVE-2026-4290,"The WP Travel Pro plugin for WordPress is vulnerable to arbitrary user deletion via the /wp-json/wp-travel/v1/travel-guide/{user_id} REST API endpoint in all versions up to, and including, 10.6.0. This is due to the check_permission() callback unconditionally returning true and the Database::delete() method passing the user ID directly to wp_delete_user() without any role validation. This makes it possible for unauthenticated attackers to delete arbitrary user accounts, including those of administrators.",RDP,CWE-862,WPTravel,WP Travel Pro,CRITICAL,2026,,,
+CVE-2026-2785,"Invalid pointer in the JavaScript Engine component. This vulnerability was fixed in Firefox 148, Firefox ESR 140.8, Thunderbird 148, and Thunderbird 140.8.",BGP,,Mozilla,Firefox,,2026,,,
+CVE-2026-6766,"Incorrect boundary conditions in the Libraries component in NSS. This vulnerability was fixed in Firefox 150, Firefox ESR 140.10, Thunderbird 150, and Thunderbird 140.10.",BGP,,Mozilla,Firefox,,2026,,,
+CVE-2026-2359,"Multer is a node.js middleware for handling `multipart/form-data`. A vulnerability in Multer prior to version 2.1.0 allows an attacker to trigger a Denial of Service (DoS) by dropping connection during file upload, potentially causing resource exhaustion. Users should upgrade to version 2.1.0 to receive a patch. No known workarounds are available.",ICMP,CWE-772,expressjs,multer,,2026,,,
+CVE-2026-4408,"A flaw was found in Samba. A remote attacker can exploit a misconfiguration in Samba file servers and classic domain controllers that use the ""check password script"" feature. If this script is configured with the %u substitution character, the client-controlled username is passed without proper escaping of shell meta-characters. This vulnerability allows an attacker to achieve remote command execution on the affected system. This issue primarily affects non-standard configurations where the ""check password script"" is used with %u and the samba-dcerpcd service is started as a system service.",ICMP,CWE-78,Red Hat,Red Hat Enterprise Linux 10,CRITICAL,2026,,,
+CVE-2026-28810,"Generation of Predictable Numbers or Identifiers vulnerability in Erlang/OTP kernel (inet_res, inet_db modules) allows DNS Cache Poisoning.
+
+The built-in DNS resolver (inet_res) uses a sequential, process-global 16-bit transaction ID for UDP queries and does not implement source port randomization. Response validation relies almost entirely on this ID, making DNS cache poisoning practical for an attacker who can observe one query or predict the next ID. This conflicts with RFC 5452 recommendations for mitigating forged DNS answers.
+
+inet_res is intended for use in trusted network environments and with trusted recursive resolvers. Earlier documentation did not clearly state this deployment assumption, which could lead users to deploy the resolver in environments where spoofed DNS responses are possible.
+
+This vulnerability is associated with program files lib/kernel/src/inet_db.erl and lib/kernel/src/inet_res.erl.
+
+This issue affects OTP from OTP 17.0 until OTP 28.4.2, 27.3.4.10 and 26.2.5.19 corresponding to kernel from 3.0 until 10.6.2, 10.2.7.4 and 9.2.4.11.",DNS,CWE-340,Erlang,OTP,,2026,,,
+CVE-2026-46055,"In the Linux kernel, the following vulnerability has been resolved:
+
+apparmor: Fix string overrun due to missing termination
+
+When booting Ubuntu 26.04 with Linux 7.0-rc4 on an ARM64 Qualcomm
+Snapdragon X1 we see a string buffer overrun:
+
+BUG: KASAN: slab-out-of-bounds in aa_dfa_match (security/apparmor/match.c:535)
+Read of size 1 at addr ffff0008901cc000 by task snap-update-ns/2120
+
+CPU: 5 UID: 60578 PID: 2120 Comm: snap-update-ns Not tainted 7.0.0-rc4+ #22 PREEMPTLAZY
+Hardware name: LENOVO 83ED/LNVNB161216, BIOS NHCN60WW 09/11/2025
+Call trace:
+show_stack (arch/arm64/kernel/stacktrace.c:501) (C)
+dump_stack_lvl (lib/dump_stack.c:122)
+print_report (mm/kasan/report.c:379 mm/kasan/report.c:482)
+kasan_report (mm/kasan/report.c:597)
+__asan_report_load1_noabort (mm/kasan/report_generic.c:378)
+aa_dfa_match (security/apparmor/match.c:535)
+match_mnt_path_str (security/apparmor/mount.c:244 security/apparmor/mount.c:336)
+match_mnt (security/apparmor/mount.c:371)
+aa_bind_mount (security/apparmor/mount.c:447 (discriminator 4))
+apparmor_sb_mount (security/apparmor/lsm.c:719 (discriminator 1))
+security_sb_mount (security/security.c:1062 (discriminator 31))
+path_mount (fs/namespace.c:4101)
+__arm64_sys_mount (fs/namespace.c:4172 fs/namespace.c:4361 fs/namespace.c:4338 fs/namespace.c:4338)
+invoke_syscall.constprop.0 (arch/arm64/kernel/syscall.c:35 arch/arm64/kernel/syscall.c:49)
+el0_svc_common.constprop.0 (./include/linux/thread_info.h:142 (discriminator 2) arch/arm64/kernel/syscall.c:140 (discriminator 2))
+do_el0_svc (arch/arm64/kernel/syscall.c:152)
+el0_svc (arch/arm64/kernel/entry-common.c:80 arch/arm64/kernel/entry-common.c:725)
+el0t_64_sync_handler (arch/arm64/kernel/entry-common.c:744)
+el0t_64_sync (arch/arm64/kernel/entry.S:596)
+
+Allocated by task 2120:
+kasan_save_stack (mm/kasan/common.c:58)
+kasan_save_track (./arch/arm64/include/asm/current.h:19 mm/kasan/common.c:70 mm/kasan/common.c:79)
+kasan_save_alloc_info (mm/kasan/generic.c:571)
+__kasan_kmalloc (mm/kasan/common.c:419)
+__kmalloc_noprof (./include/linux/kasan.h:263 mm/slub.c:5260 mm/slub.c:5272)
+aa_get_buffer (security/apparmor/lsm.c:2201)
+aa_bind_mount (security/apparmor/mount.c:442)
+apparmor_sb_mount (security/apparmor/lsm.c:719 (discriminator 1))
+security_sb_mount (security/security.c:1062 (discriminator 31))
+path_mount (fs/namespace.c:4101)
+__arm64_sys_mount (fs/namespace.c:4172 fs/namespace.c:4361 fs/namespace.c:4338 fs/namespace.c:4338)
+invoke_syscall.constprop.0 (arch/arm64/kernel/syscall.c:35 arch/arm64/kernel/syscall.c:49)
+el0_svc_common.constprop.0 (./include/linux/thread_info.h:142 (discriminator 2) arch/arm64/kernel/syscall.c:140 (discriminator 2))
+do_el0_svc (arch/arm64/kernel/syscall.c:152)
+el0_svc (arch/arm64/kernel/entry-common.c:80 arch/arm64/kernel/entry-common.c:725)
+el0t_64_sync_handler (arch/arm64/kernel/entry-common.c:744)
+el0t_64_sync (arch/arm64/kernel/entry.S:596)
+
+The buggy address belongs to the object at ffff0008901ca000
+which belongs to the cache kmalloc-rnd-06-8k of size 8192
+The buggy address is located 0 bytes to the right of
+allocated 8192-byte region [ffff0008901ca000, ffff0008901cc000)
+
+The buggy address belongs to the physical page:
+page: refcount:0 mapcount:0 mapping:0000000000000000 index:0x0 pfn:0x9101c8
+head: order:3 mapcount:0 entire_mapcount:0 nr_pages_mapped:-1 pincount:0
+flags: 0x8000000000000040(head|zone=2)
+page_type: f5(slab)
+raw: 8000000000000040 ffff000800016c40 fffffdffe2d14e10 ffff000800015c70
+raw: 0000000000000000 0000000800010001 00000000f5000000 0000000000000000
+head: 8000000000000040 ffff000800016c40 fffffdffe2d14e10 ffff000800015c70
+head: 0000000000000000 0000000800010001 00000000f5000000 0000000000000000
+head: 8000000000000003 fffffdffe2407201 fffffdffffffffff 00000000ffffffff
+head: ffffffffffffffff 0000000000000000 00000000ffffffff 0000000000000008
+page dumped because: kasan: bad access detected
+
+Memory state around the buggy address:
+ffff0008901cbf00: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+ffff0008
+---truncated---",DNS,,Linux,Linux,HIGH,2026,,,
+CVE-2026-27477,"Mastodon is a free, open-source social network server based on ActivityPub. FASP registration requires manual approval by an administrator. In versions 4.4.0 through 4.4.13 and 4.5.0 through 4.5.6, an unauthenticated attacker can register a FASP with an attacker-chosen `base_url` that includes or resolves to a local / internal address, leading to the Mastodon server making requests to that address. This only affects Mastodon servers that have opted in to testing the experimental FASP feature by setting the environment variable `EXPERIMENTAL_FEATURES` to a value including `fasp`. An attacker can force the Mastodon server to make http(s) requests to internal systems. While they cannot control the full URL that is being requested (only the prefix) and cannot see the result of those requests, vulnerabilities or other undesired behavior could be triggered in those systems. The fix is included in the 4.4.14 and 4.5.7 releases. Admins that are actively testing the experimental ""fasp"" feature should update their systems. Servers not using the experimental feature flag `fasp` are not affected.",HTTP,CWE-918,mastodon,mastodon,,2026,,,
+CVE-2026-41635,"Apache MINA's AbstractIoBuffer.resolveClass() contains two branches, one of them (for static classes or primitive types) does not check the class at all, bypassing the classname allowlist and allowing arbitrary code to be executed.
+
+
+
+
+The fix checks if the class is present in the accepted class filter before calling Class.forName(). 
+
+
+
+
+
+
+Affected versions are Apache MINA 2.0.0 <= 2.0.27, 2.1.0 <= 2.1.10, and
+
+
+2.2.0 <= 2.2.5.
+
+
+
+
+
+The problem is resolved in Apache MINA 2.0.28, 2.1.11, and 2.2.6 by 
+applying the classname allowlist earlier.
+
+
+
+
+
+Affected are applications using Apache MINA that call  IoBuffer.getObject().
+
+
+
+
+
+Applications using Apache MINA are advised to upgrade.",HTTP,CWE-502,Apache Software Foundation,Apache MINA,CRITICAL,2026,,,
+CVE-2026-45342,"LinkAce is a self-hosted archive to collect website links. Prior to 2.5.6, LinkAce contains an Insecure Direct Object Reference vulnerability in the authorization policy layer that allows any authenticated user to modify resources owned by other users. The affected resource types are links, lists, tags, and notes. Both the web UI and the REST API are vulnerable. The root cause is in the update() methods of all four model policies: LinkPolicy, LinkListPolicy, TagPolicy, and NotePolicy. Each delegates to an access-check method (e.g., userCanAccessLink()) that returns true for any resource with non-private visibility, regardless of who owns it. This means any registered user can edit any public or internal resource across the entire instance. The delete() methods in the same policy files correctly require ownership via $link->user->is($user), which confirms that update was intended to be owner-only. The same flaw exists in the API layer through AuthorizesUserApiActions::userCanUpdateModel(), which mirrors the broken visibility-only check instead of the ownership check used by userCanDeleteModel(). Bulk edit operations via BulkEditController are also affected. This vulnerability is fixed in 2.5.6.",SSL,CWE-639,Kovah,LinkAce,,2026,,,
+CVE-2026-41237,"Froxlor is open source server administration software. In version 2.3.6 and earlier, the LOC record regex uses `\s+` which matches newlines (allowing embedded newlines to pass), TLSA `matchingType=0` has no upper bound on hex data length, and all validators return raw input without zone-file escaping. Version 2.3.7 contains an updated patch.",SSL,CWE-74,froxlor,froxlor,,2026,,,
+CVE-2026-34960,barebox prior to version 2026.04.0 contains an out-of-bounds read vulnerability in DHCP option parsing within the dhcp_message_type() function that fails to verify the options pointer remains within received packet bounds. An attacker on the same broadcast domain can send a crafted DHCP Offer or ACK packet without a proper 0xff end marker to cause the parser to read past valid packet data and potentially crash the system.,DHCP,CWE-125,barebox,barebox,MEDIUM,2026,,,
+CVE-2026-5367,"A flaw was found in OVN (Open Virtual Network). A remote attacker, by sending crafted DHCPv6 (Dynamic Host Configuration Protocol for IPv6) SOLICIT packets with an inflated Client ID length, could cause the ovn-controller to read beyond the bounds of a packet. This out-of-bounds read can lead to the disclosure of sensitive information stored in heap memory, which is then returned to the attacker's virtual machine port.",DHCP,CWE-130,Red Hat,Fast Datapath for Red Hat Enterprise Linux 10,HIGH,2026,,,
+CVE-2026-2340,"A flaw was found in Samba’s vfs_worm module. The module is intended to provide write-once, read-many (WORM) protections by preventing modification of files after a configurable grace period. Due to insufficient validation during rename operations, an authenticated user with write access to a share could overwrite a protected file by renaming a newly created file over the existing WORM-protected file.",SMB,CWE-280,Red Hat,Red Hat Enterprise Linux 10,MEDIUM,2026,,,
+CVE-2026-43005,"In the Linux kernel, the following vulnerability has been resolved:
+
+hwmon: (tps53679) Fix array access with zero-length block read
+
+i2c_smbus_read_block_data() can return 0, indicating a zero-length
+read. When this happens, tps53679_identify_chip() accesses buf[ret - 1]
+which is buf[-1], reading one byte before the buffer on the stack.
+
+Fix by changing the check from ""ret < 0"" to ""ret <= 0"", treating a
+zero-length read as an error (-EIO), which prevents the out-of-bounds
+array access.
+
+Also fix a typo in the adjacent comment: ""if present"" instead of
+duplicate ""if"".",SMB,,Linux,Linux,,2026,,,
+CVE-2026-42189,"Russh is a Rust SSH client & server library. Prior to version 0.60.1, a pre-authentication denial-of-service vulnerability exists in the server's keyboard-interactive authentication handler. A malicious client can crash any russh-based server that implements keyboard-interactive auth (e.g., for 2FA/TOTP) with a single malformed packet, requiring no credentials. This issue has been patched in version 0.60.1.",SSH,CWE-789,Eugeny,russh,HIGH,2026,,,
+CVE-2026-45749,"Termix is a web-based server management platform with SSH terminal, tunneling, and file editing capabilities. The `POST /users/totp/disable` and `POST /users/totp/backup-codes` endpoints in Termix prior to version 2.3.2 accept the account password as a sole authentication factor for MFA-critical operations. An attacker who obtains a user's password (phishing, credential stuffing, the passwordHash leak in GHSA-xxxx) can disable TOTP entirely or regenerate backup codes, without ever possessing the TOTP device or knowing a valid TOTP code. This renders two-factor authentication ineffective. Version 2.3.2 patches the issue.",SSH,CWE-308,Termix-SSH,Termix,HIGH,2026,,,
+CVE-2026-45046,"Gryph provides a security layer for AI coding agents. Prior to 0.7.0, Gryph implements logging levels that determine what content is logged to a local sqlite database. The README incorrectly mentions that the default log level is minimal while it is standard. Source code review shows sensitive file-write content remains in the stored payload as ContentPreview, OldString, or NewString at the default standard logging level and at full. This leads to logging of potentially sensitive file content in the local sqlite database, violating Gryphs sensitive file filter and log level contracts. This vulnerability is fixed in 0.7.0.",NTP,CWE-212,safedep,gryph,MEDIUM,2026,,,
+CVE-2026-5627,"A path traversal vulnerability exists in mintplex-labs/anything-llm versions up to and including 1.9.1, within the `AgentFlows` component. The vulnerability arises from improper handling of user input in the `loadFlow` and `deleteFlow` methods in `server/utils/agentFlows/index.js`. Specifically, the combination of `path.join` and `normalizePath` allows attackers to bypass directory restrictions and access or delete arbitrary `.json` files on the server. This can lead to information disclosure, such as leaking sensitive configuration files containing API keys, or denial of service by deleting critical files like `package.json`. The issue is resolved in version 1.12.1.",NTP,CWE-29,mintplex-labs,mintplex-labs/anything-llm,CRITICAL,2026,,,
+CVE-2026-4215,A security flaw has been discovered in FlowCI flow-core-x up to 1.23.01. The impacted element is the function Save of the file core/src/main/java/com/flowci/core/config/service/ConfigServiceImpl.java of the component SMTP Host Handler. The manipulation results in server-side request forgery. The attack may be performed from remote. The exploit has been released to the public and may be used for attacks. The vendor was contacted early about this disclosure but did not respond in any way.,SMTP,CWE-918,FlowCI,flow-core-x,MEDIUM,2026,,,
+CVE-2026-34834,"Bulwark Webmail is a self-hosted webmail client for Stalwart Mail Server. Prior to version 1.4.10, the verifyIdentity() function contained logic that returned true if no session cookies were present. This allowed unauthenticated attackers to bypass security checks and access/modify user settings via the /api/settings endpoint by providing arbitrary headers. This issue has been patched in version 1.4.10.",SMTP,CWE-287,bulwarkmail,webmail,,2026,,,
+CVE-2026-0774,"WatchYourLAN Configuration Page Argument Injection Remote Code Execution Vulnerability. This vulnerability allows network-adjacent attackers to execute arbitrary code on affected installations of WatchYourLAN. Authentication is not required to exploit this vulnerability.
+
+The specific flaw exists within the handling of the arpstrs parameter. The issue results from the lack of proper validation of a user-supplied string before using it to execute a system call. An attacker can leverage this vulnerability to execute code in the context of the service account. Was ZDI-CAN-26708.",ARP,CWE-88,WatchYourLAN,WatchYourLAN,HIGH,2026,,,
+CVE-2026-45898,"In the Linux kernel, the following vulnerability has been resolved:
+
+RDMA/iwcm: Fix workqueue list corruption by removing work_list
+
+The commit e1168f0 (""RDMA/iwcm: Simplify cm_event_handler()"")
+changed the work submission logic to unconditionally call
+queue_work() with the expectation that queue_work() would
+have no effect if work was already pending. The problem is
+that a free list of struct iwcm_work is used (for which
+struct work_struct is embedded), so each call to queue_work()
+is basically unique and therefore does indeed queue the work.
+
+This causes a problem in the work handler which walks the work_list
+until it's empty to process entries. This means that a single
+run of the work handler could process item N+1 and release it
+back to the free list while the actual workqueue entry is still
+queued. It could then get reused (INIT_WORK...) and lead to
+list corruption in the workqueue logic.
+
+Fix this by just removing the work_list. The workqueue already
+does this for us.
+
+This fixes the following error that was observed when stress
+testing with ucmatose on an Intel E830 in iWARP mode:
+
+[  151.465780] list_del corruption. next->prev should be ffff9f0915c69c08, but was ffff9f0a1116be08. (next=ffff9f0a15b11c08)
+[  151.466639] ------------[ cut here ]------------
+[  151.466986] kernel BUG at lib/list_debug.c:67!
+[  151.467349] Oops: invalid opcode: 0000 [#1] SMP NOPTI
+[  151.467753] CPU: 14 UID: 0 PID: 2306 Comm: kworker/u64:18 Not tainted 6.19.0-rc4+ #1 PREEMPT(voluntary)
+[  151.468466] Hardware name: QEMU Ubuntu 24.04 PC (i440FX + PIIX, 1996), BIOS 1.16.3-debian-1.16.3-2 04/01/2014
+[  151.469192] Workqueue:  0x0 (iw_cm_wq)
+[  151.469478] RIP: 0010:__list_del_entry_valid_or_report+0xf0/0x100
+[  151.469942] Code: c7 58 5f 4c b2 e8 10 50 aa ff 0f 0b 48 89 ef e8 36 57 cb ff 48 8b 55 08 48 89 e9 48 89 de 48 c7 c7 a8 5f 4c b2 e8 f0 4f aa ff <0f> 0b 66 2e 0f 1f 84 00 00 00 00 00 0f 1f 40 00 90 90 90 90 90 90
+[  151.471323] RSP: 0000:ffffb15644e7bd68 EFLAGS: 00010046
+[  151.471712] RAX: 000000000000006d RBX: ffff9f0915c69c08 RCX: 0000000000000027
+[  151.472243] RDX: 0000000000000000 RSI: 0000000000000000 RDI: ffff9f0a37d9c600
+[  151.472768] RBP: ffff9f0a15b11c08 R08: 0000000000000000 R09: c0000000ffff7fff
+[  151.473294] R10: 0000000000000001 R11: ffffb15644e7bba8 R12: ffff9f092339ee68
+[  151.473817] R13: ffff9f0900059c28 R14: ffff9f092339ee78 R15: 0000000000000000
+[  151.474344] FS:  0000000000000000(0000) GS:ffff9f0a847b5000(0000) knlGS:0000000000000000
+[  151.474934] CS:  0010 DS: 0000 ES: 0000 CR0: 0000000080050033
+[  151.475362] CR2: 0000559e233a9088 CR3: 000000020296b004 CR4: 0000000000770ef0
+[  151.475895] PKRU: 55555554
+[  151.476118] Call Trace:
+[  151.476331]  <TASK>
+[  151.476497]  move_linked_works+0x49/0xa0
+[  151.476792]  __pwq_activate_work.isra.46+0x2f/0xa0
+[  151.477151]  pwq_dec_nr_in_flight+0x1e0/0x2f0
+[  151.477479]  process_scheduled_works+0x1c8/0x410
+[  151.477823]  worker_thread+0x125/0x260
+[  151.478108]  ? __pfx_worker_thread+0x10/0x10
+[  151.478430]  kthread+0xfe/0x240
+[  151.478671]  ? __pfx_kthread+0x10/0x10
+[  151.478955]  ? __pfx_kthread+0x10/0x10
+[  151.479240]  ret_from_fork+0x208/0x270
+[  151.479523]  ? __pfx_kthread+0x10/0x10
+[  151.479806]  ret_from_fork_asm+0x1a/0x30
+[  151.480103]  </TASK>",ARP,,Linux,Linux,CRITICAL,2026,,,
+CVE-2026-28296,"A flaw was found in the FTP GVfs backend. A remote attacker could exploit this input validation vulnerability by supplying specially crafted file paths containing carriage return and line feed (CRLF) sequences. These unsanitized sequences allow the attacker to terminate intended FTP commands and inject arbitrary FTP commands, potentially leading to arbitrary code execution or other severe impacts.",FTP,CWE-93,Red Hat,Red Hat Enterprise Linux 10,MEDIUM,2026,,,
+CVE-2026-21620,"Relative Path Traversal, Improper Isolation or Compartmentalization vulnerability in erlang otp erlang/otp (tftp_file modules), erlang otp inets (tftp_file modules), erlang otp tftp (tftp_file modules) allows Relative Path Traversal. This vulnerability is associated with program files lib/tftp/src/tftp_file.erl, src/tftp_file.erl.
+
+This issue affects otp: from 17.0, from 07b8f441ca711f9812fad9e9115bab3c3aa92f79; otp: from 5.10 before 7.0; otp: from 1.0.",FTP,CWE-23,Erlang,OTP,,2026,,,
+CVE-2026-41415,"PJSIP is a free and open source multimedia communication library written in C. In 2.16 and earlier, there is an out-of-bounds read when parsing a malformed Content-ID URI in SIP multipart message body. Insufficient length validation can cause reads beyond the intended buffer bounds. This vulnerability is fixed in 2.17.",SIP,CWE-125,pjsip,pjproject,,2026,,,
+CVE-2026-34235,"PJSIP is a free and open source multimedia communication library written in C. Prior to version 2.17, a heap out-of-bounds read vulnerability exists in PJSIP's VP9 RTP unpacketizer that occurs when parsing crafted VP9 Scalability Structure (SS) data. Insufficient bounds checking on the payload descriptor length may cause reads beyond the allocated RTP payload buffer. This issue has been patched in version 2.17. A workaround for this issue involves disabling VP9 codec if not needed.",SIP,CWE-125,pjsip,pjproject,,2026,,,
+CVE-2026-33289,"SuiteCRM is an open-source, enterprise-ready Customer Relationship Management (CRM) software application. Prior to versions 7.15.1 and 8.9.3, an LDAP Injection vulnerability exists in the SuiteCRM authentication flow. The application fails to properly sanitize user-supplied input before embedding it into the LDAP search filter. By injecting LDAP control characters, an unauthenticated attacker can manipulate the query logic, which can lead to authentication bypass or information disclosure. Versions 7.15.1 and 8.9.3 patch the issue.",LDAP,CWE-90,SuiteCRM,SuiteCRM,HIGH,2026,,,
+CVE-2026-27851,"When safe filter is used with variable expansion, all following pipelines on the same string are incorrectly interpreted as safe too, enabling unsafe data to be unescaped. This can enable SQL / LDAP injection attacks when used in authentication. Avoid using safe filter until on fixed version. No publicly available exploits are known.",LDAP,CWE-235,Open-Xchange GmbH,OX Dovecot Pro,HIGH,2026,,,
+CVE-2026-22040,"NanoMQ MQTT Broker (NanoMQ) is an all-around Edge Messaging Platform. In version 0.24.6, by generating a combined traffic pattern of high-frequency publishes and rapid reconnect/kick-out using the same ClientID and massive subscribe/unsubscribe jitter, it is possible to reliably trigger heap memory corruption in the Broker process, causing it to exit immediately with SIGABRT due to free(): invalid pointer. As of time of publication, no known patched versions are available.",MQTT,CWE-416,nanomq,nanomq,MEDIUM,2026,,,
+CVE-2026-27828,"EVerest is an EV charging software stack. Prior to version 2026.02.0, ISO15118_chargerImpl::handle_session_setup uses v2g_ctx after it has been freed when ISO15118 initialization fails (e.g., no IPv6 link-local address). The EVSE process can be crashed remotely by an attacker with MQTT access who issues a session_setup command while v2g_ctx has been released. Version 2026.02.0 contains a patch.",MQTT,CWE-416,EVerest,everest-core,,2026,,,
+CVE-2026-41079,"OpenPrinting CUPS is an open source printing system for Linux and other Unix-like operating systems. Prior to 2.4.17, a network-adjacent attacker can send a crafted SNMP response to the CUPS SNMP backend that causes an out-of-bounds read of up to 176 bytes past a stack buffer. The leaked memory is converted from UTF-16 to UTF-8 and stored as printer supply description strings, which are subsequently visible to authenticated users via IPP Get-Printer-Attributes responses and the CUPS web interface. This vulnerability is fixed in 2.4.17.",SNMP,CWE-200,OpenPrinting,cups,MEDIUM,2026,,,
+CVE-2026-32609,"Glances is an open-source system cross-platform monitoring tool. The GHSA-gh4x fix (commit 5d3de60) addressed unauthenticated configuration secrets exposure on the `/api/v4/config` endpoints by introducing `as_dict_secure()` redaction. However, the `/api/v4/args` and `/api/v4/args/{item}` endpoints were not addressed by this fix. These endpoints return the complete command-line arguments namespace via `vars(self.args)`, which includes the password hash (salt + pbkdf2_hmac), SNMP community strings, SNMP authentication keys, and the configuration file path. When Glances runs without `--password` (the default), these endpoints are accessible without any authentication. Version 4.5.2 provides a more complete fix.",SNMP,CWE-200,nicolargo,glances,HIGH,2026,,,
+CVE-2026-6247,"The scratchblocks for WP plugin for WordPress is vulnerable to Stored Cross-Site Scripting via the 'element' attribute of the 'scratchblocks' shortcode in all versions up to, and including, 1.0.1 due to insufficient input sanitization and output escaping on user supplied attributes. This makes it possible for authenticated attackers, with contributor-level access and above, to inject arbitrary web scripts in pages that will execute whenever a user accesses an injected page.",ICMP,CWE-79,tkc49,scratchblocks for WP,MEDIUM,2026,,,
+CVE-2026-41258,"OpenMRS is an open source electronic medical record system platform. From 2.7.0 to before 2.7.9 and 2.8.6, the ConceptReferenceRangeUtility.evaluateCriteria() method in OpenMRS Core evaluates database-stored criteria strings as Apache Velocity templates without any sandbox configuration. The VelocityEngine is initialized with only logging properties and noSecureUberspector, leaving the default UberspectImpl in place, which allows unrestricted Java reflection through template expressions. A user with the Manage Concepts privilege can store a malicious Velocity template expression in a concept's reference range criteria field. This payload is then executed automatically whenever a user or API call validates an observation against the affected concept. The Velocity context exposes $patient (the Person / Patient object), $obs (the Obs object), and $fn (the ConceptReferenceRangeUtility instance with access to the full OpenMRS service layer). This vulnerability is fixed in 2.7.9 and 2.8.6.",HTTP,CWE-94,openmrs,openmrs-core,CRITICAL,2026,,,
+CVE-2026-27315,"Sensitive Information Leak in cqlsh in Apache Cassandra 4.0 allows access to sensitive information, like passwords, from previously executed cqlsh command via  ~/.cassandra/cqlsh_history local file access.
+
+Users are recommended to upgrade to version 4.0.20, which fixes this issue.
+
+--
+Description: Cassandra's command-line tool, cqlsh, provides a command history feature that allows users to recall previously executed commands using the up/down arrow keys. These history records are saved in the ~/.cassandra/cqlsh_history file in the user's home directory.
+
+However, cqlsh does not redact sensitive information when saving command history. This means that if a user executes operations involving passwords (such as logging in or creating users) within cqlsh, these passwords are permanently stored in cleartext in the history file on the disk.",HTTP,CWE-532,Apache Software Foundation,Apache Cassandra,,2026,,,
+CVE-2026-43211,"In the Linux kernel, the following vulnerability has been resolved:
+
+PCI: Fix pci_slot_trylock() error handling
+
+Commit a4e772898f8b (""PCI: Add missing bridge lock to pci_bus_lock()"")
+delegates the bridge device's pci_dev_trylock() to pci_bus_trylock() in
+pci_slot_trylock(), but it forgets to remove the corresponding
+pci_dev_unlock() when pci_bus_trylock() fails.
+
+Before a4e772898f8b, the code did:
+
+  if (!pci_dev_trylock(dev)) /* <- lock bridge device */
+    goto unlock;
+  if (dev->subordinate) {
+    if (!pci_bus_trylock(dev->subordinate)) {
+      pci_dev_unlock(dev);   /* <- unlock bridge device */
+      goto unlock;
+    }
+  }
+
+After a4e772898f8b the bridge-device lock is no longer taken, but the
+pci_dev_unlock(dev) on the failure path was left in place, leading to the
+bug.
+
+This yields one of two errors:
+
+  1. A warning that the lock is being unlocked when no one holds it.
+  2. An incorrect unlock of a lock that belongs to another thread.
+
+Fix it by removing the now-redundant pci_dev_unlock(dev) on the failure
+path.
+
+[Same patch later posted by Keith at
+https://patch.msgid.link/20260116184150.3013258-1-kbusch@meta.com]",HTTP,,Linux,Linux,HIGH,2026,,,
+CVE-2026-39466,Improper Neutralization of Special Elements used in an SQL Command ('SQL Injection') vulnerability in WPMU DEV - Your All-in-One WordPress Platform Broken Link Checker broken-link-checker allows Blind SQL Injection.This issue affects Broken Link Checker: from n/a through <= 2.4.7.,RDP,CWE-89,WPMU DEV - Your All-in-One WordPress Platform,Broken Link Checker,HIGH,2026,,,
+CVE-2026-3225,"The LearnPress – WordPress LMS Plugin plugin for WordPress is vulnerable to unauthorized deletion of quiz question answers due to a missing capability check in the delete_question_answer() function of the EditQuestionAjax class in all versions up to, and including, 4.3.2.8. The AbstractAjax::catch_lp_ajax() dispatcher verifies a wp_rest nonce but performs no current_user_can() check, and the QuestionAnswerModel::delete() method only validates minimum answer counts without checking user capabilities. This makes it possible for authenticated attackers, with Subscriber-level access and above, to delete answer options from any quiz question on the site.",RDP,CWE-862,thimpress,LearnPress – WordPress LMS Plugin for Create and Sell Online Courses,MEDIUM,2026,,,
+CVE-2026-45088,"Dalfox is a powerful open-source XSS scanner and utility focused on automation. Prior to 2.13.0, when dalfox is run in REST API server mode, the custom-payload-file field in model.Options is JSON-tagged and deserialized directly from the attacker's request body, then propagated unchanged through dalfox.Initialize into the scan engine. The engine passes the value to voltFile.ReadLinesOrLiteral, which reads lines from any file path accessible to the dalfox process and embeds each line as an XSS payload in outbound HTTP requests directed at the attacker-controlled target URL. Because the server has no API key by default, an unauthenticated network attacker can exfiltrate the contents of arbitrary files on the dalfox host by reading them line-by-line through scan traffic. This vulnerability is fixed in 2.13.0.",HTTP,CWE-552,hahwul,dalfox,HIGH,2026,,,
+CVE-2026-29080,"A SQL injection vulnerability in `FilterEngine.create_sqla_query()` allows any authenticated Rucio user to execute arbitrary SQL against the backend database through the DID search endpoint (`GET /dids/<scope>/dids/search`). On Oracle deployments attacker-controlled filter keys and values are interpolated directly into `sqlalchemy.text()` via Python `.format()`, completely bypassing parameterization. This enables full database compromise including extraction of authentication tokens, password hashes, and all managed data identifiers. This affects versions 1.27.0 and later before 35.8.5, 38.5.5, 39.4.2, and 40.1.1.
+
+The vulnerability exists in `lib/rucio/core/did_meta_plugins/filter_engine.py` within the `create_sqla_query()` method. When the database dialect is Oracle, filter expressions for JSON metadata columns are constructed using `text()` with Python string formatting. Both `key` and `value` are attacker-controlled strings derived from HTTP query parameters. The `text()` function creates a raw SQL fragment — it does **not** escape or parameterize its contents.
+
+Any authenticated Rucio user can exploit this through the DID search API to execute arbitrary SQL against the backend database. This can expose all managed data identifiers and sensitive tables such as identities, tokens, accounts, rse_settings, and rules, and may allow modification of database contents. The issue affects Oracle deployments using the default json_meta plugin and does not affect PostgreSQL or MySQL deployments using that plugin. 
+
+This vulnerability has been fixed in versions 35.8.5, 38.5.5, 39.4.2, and 40.1.1.",HTTP,CWE-89,rucio,rucio,,2026,,,
+CVE-2026-3350,"The Image Alt Text Manager plugin for WordPress is vulnerable to Stored Cross-Site Scripting via the post title in all versions up to, and including, 1.8.2. This is due to insufficient input sanitization and output escaping when dynamically generating image alt and title attributes using a DOM parser. This makes it possible for authenticated attackers, with Author-level access and above, to inject arbitrary web scripts in pages that will execute whenever a user accesses an injected page.",ICMP,CWE-79,wpsaad,Image Alt Text Manager – Bulk & Dynamic Alt Tags For image SEO Optimization + AI,MEDIUM,2026,,,
+CVE-2026-8128,A vulnerability was found in SourceCodester SUP Online Shopping 1.0. The affected element is an unknown function of the file /admin/viewmsg.php. Performing a manipulation of the argument msgid results in sql injection. The attack is possible to be carried out remotely. The exploit has been made public and could be used.,ICMP,CWE-74,SourceCodester,SUP Online Shopping,HIGH,2026,,,
+CVE-2026-44166,"Pocketbase is an open source web backend written in go. Prior to 0.22.42 and 0.37.4, in some situations, if an attacker knows the email address of the victim they can create and link an unverified PocketBase user in advance by authenticating with one of the OAuth2 app providers, e.g. ""A"". When the victim gets invited or decides to sign up to your app on their own with provider ""B"" (PocketBase OAuth2 auth requires to be with a different provider because we don't allow multiple OAuth2 accounts from the same provider to be associated to a single PocketBase user), the user created previously by the attacker will be autolinked, upgraded to ""verified"" and its old password reset. This vulnerability is fixed in 0.22.42 and 0.37.4.",HTTP,CWE-287,pocketbase,pocketbase,,2026,,,
+CVE-2026-48687,"FastNetMon Community Edition through 1.2.9 contains an OS command injection vulnerability in the Juniper router integration plugin. The _log() function in src/juniper_plugin/fastnetmon_juniper.php (lines 117-118) constructs shell commands by concatenating the $msg parameter directly into exec() calls: exec(""echo `date` \""- {FASTNETMON] - "" . $msg . "" \"" >> "" . $FILE_LOG_TMP). The $msg variable contains unsanitized data derived from command-line arguments argv[1] through argv[3], which represent the attack IP address, direction, and power. While FastNetMon's C++ core currently passes IP addresses via inet_ntoa() (which only produces safe dotted-decimal notation), the PHP script performs no input validation or shell escaping. If the script is invoked directly, by another orchestration system, or if future code changes pass string-sourced IPs, arbitrary commands can be injected. The correct fix is to replace exec() with file_put_contents() or use escapeshellarg() on all parameters.",ICMP,,n/a,n/a,,2026,,,
+CVE-2026-44063,An LDAP injection vulnerability in Netatalk 2.1.0 through 4.4.2 allows a remote authenticated attacker to manipulate LDAP queries and obtain limited information or modify LDAP entries via crafted filter input.,LDAP,CWE-90,Netatalk,Netatalk,MEDIUM,2026,,,
+CVE-2026-39849,"Pi-hole FTL is the core engine of the Pi-hole network-level advertisement and tracker blocker. In versions before 6.6.1, the `dns.interface` configuration field in Pi-hole FTL accepted newline characters without validation, allowing an attacker to inject arbitrary directives into the generated dnsmasq configuration file. On installations with no admin password set (the default for many deployments), the configuration API is fully accessible without credentials, allowing a network-adjacent attacker to inject the payload, enable the built-in DHCP server, and achieve arbitrary command execution on the host the next time any device on the network requests a DHCP lease. The injected value is persisted to /etc/pihole/pihole.toml and survives restarts. The strncpy in the code path limits the total interface field to 31 bytes, but payloads such as wlan0\ndhcp-script=/tmp/p fit within this constraint. The dnsmasq config validation introduced in FTL 6.6 only checks syntactic validity, so valid directives injected via newline pass validation successfully. This issue has been fixed in version 6.6.1.",DNS,CWE-93,pi-hole,FTL,,2026,,,

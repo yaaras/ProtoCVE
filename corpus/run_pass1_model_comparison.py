@@ -19,16 +19,30 @@ import numpy as np
 DATASET_PATH = Path(__file__).parent.parent.parent / "cve_protocol_dataset_paper.csv"
 PROMPTS_DIR = Path(__file__).parent.parent.parent / "prompts"
 OUTPUT_DIR = Path(__file__).parent.parent / "evaluation" / "output"
-FIG_OUTPUT = Path(__file__).parent.parent.parent / "paper" / "figures" / "fig_pass1_model_comparison.pdf"
+FIG_OUTPUT = (
+    Path(__file__).parent.parent.parent
+    / "paper"
+    / "figures"
+    / "fig_pass1_model_comparison.pdf"
+)
 
 MODELS = ["gpt-4o-mini", "gpt-4o", "o3-mini"]
 
 # Protocol normalization
 PROTOCOL_ALIASES = {
-    "TLS": "SSL", "SSL/TLS": "SSL", "SSL_TLS": "SSL",
-    "HTTP": "HTTP/2", "HTTP/1.1": "HTTP/2", "HTTP/1": "HTTP/2", "HTTPS": "HTTP/2",
-    "ICMPV6": "ICMP", "ICMPV4": "ICMP",
-    "SSLV3": "SSL", "TLSV1": "SSL", "TLSV1.2": "SSL", "TLSV1.3": "SSL",
+    "TLS": "SSL",
+    "SSL/TLS": "SSL",
+    "SSL_TLS": "SSL",
+    "HTTP": "HTTP/2",
+    "HTTP/1.1": "HTTP/2",
+    "HTTP/1": "HTTP/2",
+    "HTTPS": "HTTP/2",
+    "ICMPV6": "ICMP",
+    "ICMPV4": "ICMP",
+    "SSLV3": "SSL",
+    "TLSV1": "SSL",
+    "TLSV1.2": "SSL",
+    "TLSV1.3": "SSL",
 }
 
 SYSTEM_PROMPT = """You are a security analyst identifying network protocols mentioned in CVE descriptions.
@@ -70,12 +84,16 @@ def load_dataset():
         for row in reader:
             cve_id = row.get("CVE-ID") or row.get("cve_id")
             if cve_id:
-                dataset.append({
-                    "cve_id": cve_id,
-                    "description": row.get("Description", row.get("description", "")),
-                    "protocol": row.get("Protocol", row.get("protocol", "")),
-                    "relation": row.get("Relation", row.get("relation", "")),
-                })
+                dataset.append(
+                    {
+                        "cve_id": cve_id,
+                        "description": row.get(
+                            "Description", row.get("description", "")
+                        ),
+                        "protocol": row.get("Protocol", row.get("protocol", "")),
+                        "relation": row.get("Relation", row.get("relation", "")),
+                    }
+                )
 
     # Load few-shot CVE IDs from prompts JSON files
     few_shot_ids = set()
@@ -87,7 +105,9 @@ def load_dataset():
     return dataset, few_shot_ids
 
 
-def discover_protocols(client: OpenAI, cve_id: str, description: str, model: str) -> list[str]:
+def discover_protocols(
+    client: OpenAI, cve_id: str, description: str, model: str
+) -> list[str]:
     """Call LLM to discover protocols."""
     try:
         if model == "o3-mini":
@@ -103,7 +123,12 @@ def discover_protocols(client: OpenAI, cve_id: str, description: str, model: str
                 model=model,
                 messages=[
                     {"role": "system", "content": SYSTEM_PROMPT},
-                    {"role": "user", "content": USER_PROMPT_TEMPLATE.format(cve_id=cve_id, description=description)},
+                    {
+                        "role": "user",
+                        "content": USER_PROMPT_TEMPLATE.format(
+                            cve_id=cve_id, description=description
+                        ),
+                    },
                 ],
                 temperature=0,
                 max_tokens=256,
@@ -140,7 +165,9 @@ def discover_protocols(client: OpenAI, cve_id: str, description: str, model: str
         return []
 
 
-def evaluate_model(client: OpenAI, model: str, dataset: list, few_shot_ids: set) -> dict:
+def evaluate_model(
+    client: OpenAI, model: str, dataset: list, few_shot_ids: set
+) -> dict:
     """Evaluate a single model on Pass 1."""
     output_path = OUTPUT_DIR / f"pass1_eval_{model.replace('-', '_')}.csv"
 
@@ -173,21 +200,26 @@ def evaluate_model(client: OpenAI, model: str, dataset: list, few_shot_ids: set)
         protocols = discover_protocols(client, cve_id, description, model)
         gt_found = gt_protocol in protocols if gt_protocol else False
 
-        results.append({
-            "cve_id": cve_id,
-            "gt_protocol": gt_protocol,
-            "discovered": json.dumps(protocols),
-            "gt_found": gt_found,
-            "relation": relation,
-        })
+        results.append(
+            {
+                "cve_id": cve_id,
+                "gt_protocol": gt_protocol,
+                "discovered": json.dumps(protocols),
+                "gt_found": gt_found,
+                "relation": relation,
+            }
+        )
 
         if (i + 1) % 50 == 0:
-            print(f"  [{i+1}/{len(eval_data)}] {cve_id} -> {protocols}")
+            print(f"  [{i + 1}/{len(eval_data)}] {cve_id} -> {protocols}")
 
     # Save results
     OUTPUT_DIR.mkdir(parents=True, exist_ok=True)
     with open(output_path, "w", newline="", encoding="utf-8") as f:
-        writer = csv.DictWriter(f, fieldnames=["cve_id", "gt_protocol", "discovered", "gt_found", "relation"])
+        writer = csv.DictWriter(
+            f,
+            fieldnames=["cve_id", "gt_protocol", "discovered", "gt_found", "relation"],
+        )
         writer.writeheader()
         writer.writerows(results)
     print(f"  Saved to {output_path}")
@@ -198,8 +230,18 @@ def evaluate_model(client: OpenAI, model: str, dataset: list, few_shot_ids: set)
 def compute_metrics(results: list) -> dict:
     """Compute Pass 1 metrics from results."""
     if not results:
-        return {"recall": 0, "precision": 0, "f1": 0, "tp": 0, "fn": 0, "fp": 0, "tn": 0,
-                "n_related": 0, "n_unrelated": 0, "specificity": 0}
+        return {
+            "recall": 0,
+            "precision": 0,
+            "f1": 0,
+            "tp": 0,
+            "fn": 0,
+            "fp": 0,
+            "tn": 0,
+            "n_related": 0,
+            "n_unrelated": 0,
+            "specificity": 0,
+        }
 
     # Related = Directly Related + Dependent
     related = [r for r in results if r["relation"] in ("Directly Related", "Dependent")]
@@ -215,13 +257,18 @@ def compute_metrics(results: list) -> dict:
 
     recall = tp / (tp + fn) if (tp + fn) > 0 else 0
     precision = tp / (tp + fp) if (tp + fp) > 0 else 0
-    f1 = 2 * precision * recall / (precision + recall) if (precision + recall) > 0 else 0
+    f1 = (
+        2 * precision * recall / (precision + recall) if (precision + recall) > 0 else 0
+    )
     specificity = tn / (tn + fp) if (tn + fp) > 0 else 0
 
     return {
         "n_related": len(related),
         "n_unrelated": len(unrelated),
-        "tp": tp, "fn": fn, "fp": fp, "tn": tn,
+        "tp": tp,
+        "fn": fn,
+        "fp": fp,
+        "tn": tn,
         "recall": recall,
         "precision": precision,
         "f1": f1,
@@ -259,10 +306,15 @@ def create_comparison_figure(metrics: dict):
     for bars in [bars1, bars2, bars3]:
         for bar in bars:
             height = bar.get_height()
-            ax.annotate(f'{height:.1f}',
+            ax.annotate(
+                f"{height:.1f}",
                 xy=(bar.get_x() + bar.get_width() / 2, height),
-                xytext=(0, 3), textcoords="offset points",
-                ha='center', va='bottom', fontsize=9)
+                xytext=(0, 3),
+                textcoords="offset points",
+                ha="center",
+                va="bottom",
+                fontsize=9,
+            )
 
     plt.tight_layout()
     FIG_OUTPUT.parent.mkdir(parents=True, exist_ok=True)
@@ -281,9 +333,13 @@ def main():
         metrics = evaluate_model(client, model, dataset, few_shot_ids)
         all_metrics[model] = metrics
         print(f"\n{model}:")
-        print(f"  Recall: {metrics['recall']*100:.1f}% ({metrics['tp']}/{metrics['tp']+metrics['fn']})")
-        print(f"  Precision: {metrics['precision']*100:.1f}% ({metrics['tp']}/{metrics['tp']+metrics['fp']})")
-        print(f"  F1: {metrics['f1']*100:.1f}%")
+        print(
+            f"  Recall: {metrics['recall'] * 100:.1f}% ({metrics['tp']}/{metrics['tp'] + metrics['fn']})"
+        )
+        print(
+            f"  Precision: {metrics['precision'] * 100:.1f}% ({metrics['tp']}/{metrics['tp'] + metrics['fp']})"
+        )
+        print(f"  F1: {metrics['f1'] * 100:.1f}%")
 
     create_comparison_figure(all_metrics)
 
@@ -291,7 +347,9 @@ def main():
     print(f"{'Model':<15} {'Recall':>10} {'Precision':>10} {'F1':>10}")
     print("-" * 50)
     for model, m in all_metrics.items():
-        print(f"{model:<15} {m['recall']*100:>9.1f}% {m['precision']*100:>9.1f}% {m['f1']*100:>9.1f}%")
+        print(
+            f"{model:<15} {m['recall'] * 100:>9.1f}% {m['precision'] * 100:>9.1f}% {m['f1'] * 100:>9.1f}%"
+        )
 
 
 if __name__ == "__main__":

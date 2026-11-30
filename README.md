@@ -147,6 +147,21 @@ uv run evaluation/eval_leave_one_out.py
 uv run evaluation/eval_4proto_generalization.py
 ```
 
+Scripts behind the numbers in the NOMS 2027 version of the paper (255-CVE eval set = 373 labeled minus the few-shot pool):
+
+```bash
+uv run evaluation/phase1_model_comparison.py   # Phase 1 P/R/F1 per model
+uv run evaluation/phase1_lopo.py               # held-out-protocol recall
+uv run evaluation/phase2_all_configs.py        # all 34 Phase-2 configurations (resumable)
+uv run evaluation/phase2_paper_rederive.py     # per-class, n=373, GPT-4o, one-phase vs two-phase
+uv run evaluation/cross_family_comparison.py   # Claude and Gemini via Vertex AI (needs ANTHROPIC_VERTEX_PROJECT_ID + gcloud ADC)
+uv run analysis/eval_famous_2025_2026.py       # post-cutoff 2025/2026 CVEs (data/famous_2025_2026_cves.csv)
+```
+
+### Shodan Reachability Experiment
+
+See [`shodan/README.md`](shodan/README.md).
+
 ### Run on Full Corpus
 
 The corpus pipeline uses `3-shot-cot-cpe-diff` (cross-protocol examples) for better generalization across diverse protocols.

@@ -58,7 +58,7 @@ def extract_keywords(
         top_idx = np.argsort(scores)[::-1]
         # Over-generate candidates, then filter down to n
         # Over-generate heavily; cross-protocol dedup in keyword_search.py will trim
-        candidates = [features[j] for j in top_idx if scores[j] > 0][:n * 5]
+        candidates = [features[j] for j in top_idx if scores[j] > 0][: n * 5]
         results[proto] = filter_keywords(candidates, proto, n * 3)
 
     # Include protocols that had empty content with empty keyword lists

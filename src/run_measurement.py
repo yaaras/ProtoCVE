@@ -40,27 +40,38 @@ def main():
     parser.add_argument("--skip-pass1", action="store_true", help="Skip Pass 1")
     parser.add_argument("--skip-pass2", action="store_true", help="Skip Pass 2")
     parser.add_argument("--analyze-only", action="store_true", help="Only run analysis")
-    parser.add_argument("--output-dir", default=str(PROTOCVE_DIR / "output"), help="Output directory")
+    parser.add_argument(
+        "--output-dir", default=str(PROTOCVE_DIR / "output"), help="Output directory"
+    )
     args = parser.parse_args()
 
     output_dir = Path(args.output_dir)
     output_dir.mkdir(parents=True, exist_ok=True)
 
-    base_args = ["--model", args.model, "--workers", str(args.workers),
-                 "--output-dir", str(output_dir)]
+    base_args = [
+        "--model",
+        args.model,
+        "--workers",
+        str(args.workers),
+        "--output-dir",
+        str(output_dir),
+    ]
     if args.limit:
         base_args.extend(["--limit", str(args.limit)])
 
     analyze_script = str(PROTOCVE_DIR / "evaluation" / "analyze_results.py")
     if args.analyze_only:
-        run_command([sys.executable, analyze_script, "--output-dir", str(output_dir)], "Analysis")
+        run_command(
+            [sys.executable, analyze_script, "--output-dir", str(output_dir)],
+            "Analysis",
+        )
         return
 
     # Pass 1: Protocol Detection
     if not args.skip_pass1:
         success = run_command(
             [sys.executable, "pass1_detect.py"] + base_args,
-            "Pass 1: Protocol Detection"
+            "Pass 1: Protocol Detection",
         )
         if not success:
             print("Pass 1 failed!")
@@ -70,14 +81,16 @@ def main():
     if not args.skip_pass2:
         success = run_command(
             [sys.executable, "pass2_classify.py"] + base_args,
-            "Pass 2: Protocol Classification"
+            "Pass 2: Protocol Classification",
         )
         if not success:
             print("Pass 2 failed!")
             sys.exit(1)
 
     # Analysis
-    run_command([sys.executable, analyze_script, "--output-dir", str(output_dir)], "Analysis")
+    run_command(
+        [sys.executable, analyze_script, "--output-dir", str(output_dir)], "Analysis"
+    )
 
     print("\n" + "=" * 60)
     print("PROTOCVE PIPELINE COMPLETE")

@@ -17,8 +17,15 @@ sys.path.insert(0, str(Path(__file__).parent / "src"))
 
 from openai import OpenAI
 from prompts import get_config, list_configs
-from prompts.templates import SYSTEM_PROMPT_DISCOVERY, USER_PROMPT_DISCOVERY, build_messages
-from data_utils import load_few_shot_pool, sample_few_shot_examples, get_few_shot_cve_ids
+from prompts.templates import (
+    SYSTEM_PROMPT_DISCOVERY,
+    USER_PROMPT_DISCOVERY,
+)
+from data_utils import (
+    load_few_shot_pool,
+    sample_few_shot_examples,
+    get_few_shot_cve_ids,
+)
 from llm_classifier import LLMClassifier
 from utils import log
 
@@ -28,8 +35,14 @@ PAPER_SEED = 42
 DATASET_PATH = Path(__file__).parent / "data" / "cve_protocol_dataset_paper.csv"
 
 
-def classify_cve(cve_id: str, description: str, vendor: str = "", product: str = "",
-                 model: str = "gpt-4o-mini", config_name: str = BEST_CONFIG) -> dict:
+def classify_cve(
+    cve_id: str,
+    description: str,
+    vendor: str = "",
+    product: str = "",
+    model: str = "gpt-4o-mini",
+    config_name: str = BEST_CONFIG,
+) -> dict:
     """Classify a single CVE."""
     import json
 
@@ -44,9 +57,12 @@ def classify_cve(cve_id: str, description: str, vendor: str = "", product: str =
         model=model,
         messages=[
             {"role": "system", "content": SYSTEM_PROMPT_DISCOVERY},
-            {"role": "user", "content": USER_PROMPT_DISCOVERY.format(
-                cve_id=cve_id, description=description
-            )},
+            {
+                "role": "user",
+                "content": USER_PROMPT_DISCOVERY.format(
+                    cve_id=cve_id, description=description
+                ),
+            },
         ],
         temperature=0,
         max_tokens=256,
@@ -70,28 +86,43 @@ def classify_cve(cve_id: str, description: str, vendor: str = "", product: str =
     classifications = []
     for protocol in protocols:
         examples = sample_few_shot_examples(
-            few_shot_pool, n_per_class=config.shot_count,
-            seed=PAPER_SEED, protocol=protocol, example_source=config.example_source
+            few_shot_pool,
+            n_per_class=config.shot_count,
+            seed=PAPER_SEED,
+            protocol=protocol,
+            example_source=config.example_source,
         )
         result = classifier.classify(
-            cve_id=cve_id, description=description, protocol=protocol,
-            config=config, few_shot_examples=examples, vendor=vendor, software=product
+            cve_id=cve_id,
+            description=description,
+            protocol=protocol,
+            config=config,
+            few_shot_examples=examples,
+            vendor=vendor,
+            software=product,
         )
-        classifications.append({
-            "protocol": protocol,
-            "relationship": result.predicted_relation,
-            "origin": result.predicted_origin,
-            "protocol_vector": f"PV:1.0/{protocol}:{'DR' if 'Related' in result.predicted_relation else 'DP'}.{'IM' if result.predicted_origin == 'Implementation' else 'LG'}"
-        })
+        classifications.append(
+            {
+                "protocol": protocol,
+                "relationship": result.predicted_relation,
+                "origin": result.predicted_origin,
+                "protocol_vector": f"PV:1.0/{protocol}:{'DR' if 'Related' in result.predicted_relation else 'DP'}.{'IM' if result.predicted_origin == 'Implementation' else 'LG'}",
+            }
+        )
         log(f"  {protocol}: {result.predicted_relation}, {result.predicted_origin}")
 
-    return {"cve_id": cve_id, "protocols": protocols, "classifications": classifications}
+    return {
+        "cve_id": cve_id,
+        "protocols": protocols,
+        "classifications": classifications,
+    }
 
 
-def run_evaluation(config_name: str, model: str, exclude_fewshot: bool, limit: int = None):
+def run_evaluation(
+    config_name: str, model: str, exclude_fewshot: bool, limit: int = None
+):
     """Run evaluation on annotated dataset."""
     import csv
-    from collections import Counter, defaultdict
     from concurrent.futures import ThreadPoolExecutor, as_completed
 
     client = OpenAI()
@@ -99,7 +130,9 @@ def run_evaluation(config_name: str, model: str, exclude_fewshot: bool, limit: i
     few_shot_pool = load_few_shot_pool()
     classifier = LLMClassifier(model=model)
 
-    log(f"Config: {config_name} ({config.shot_count}-shot, CoT={config.use_cot}, CPE={config.include_cpe})")
+    log(
+        f"Config: {config_name} ({config.shot_count}-shot, CoT={config.use_cot}, CPE={config.include_cpe})"
+    )
     log(f"Model: {model}, Seed: {PAPER_SEED}")
 
     # Load dataset
@@ -107,15 +140,17 @@ def run_evaluation(config_name: str, model: str, exclude_fewshot: bool, limit: i
     with open(DATASET_PATH) as f:
         reader = csv.DictReader(f)
         for row in reader:
-            rows.append({
-                "cve_id": row["CVE-ID"],
-                "description": row["Description"],
-                "protocol": row["Protocol"].upper(),
-                "relation": row["Relation"],
-                "origin": row["Origin"],
-                "vendor": row.get("Vendor", ""),
-                "software": row.get("Software", ""),
-            })
+            rows.append(
+                {
+                    "cve_id": row["CVE-ID"],
+                    "description": row["Description"],
+                    "protocol": row["Protocol"].upper(),
+                    "relation": row["Relation"],
+                    "origin": row["Origin"],
+                    "vendor": row.get("Vendor", ""),
+                    "software": row.get("Software", ""),
+                }
+            )
 
     # Exclude few-shot examples from evaluation
     if exclude_fewshot:
@@ -141,12 +176,20 @@ def run_evaluation(config_name: str, model: str, exclude_fewshot: bool, limit: i
 
     def classify_one(row):
         examples = sample_few_shot_examples(
-            few_shot_pool, n_per_class=config.shot_count,
-            seed=PAPER_SEED, protocol=row["protocol"], example_source=config.example_source
+            few_shot_pool,
+            n_per_class=config.shot_count,
+            seed=PAPER_SEED,
+            protocol=row["protocol"],
+            example_source=config.example_source,
         )
         result = classifier.classify(
-            cve_id=row["cve_id"], description=row["description"], protocol=row["protocol"],
-            config=config, few_shot_examples=examples, vendor=row["vendor"], software=row["software"]
+            cve_id=row["cve_id"],
+            description=row["description"],
+            protocol=row["protocol"],
+            config=config,
+            few_shot_examples=examples,
+            vendor=row["vendor"],
+            software=row["software"],
         )
         return row, result
 
@@ -175,9 +218,11 @@ def run_evaluation(config_name: str, model: str, exclude_fewshot: bool, limit: i
 
     n = len(rows)
     log(f"\n=== Results ({config_name}) ===")
-    log(f"Relation accuracy: {correct_relation}/{n} ({100*correct_relation/n:.1f}%)")
-    log(f"Origin accuracy:   {correct_origin}/{n} ({100*correct_origin/n:.1f}%)")
-    log(f"Joint accuracy:    {correct_both}/{n} ({100*correct_both/n:.1f}%)")
+    log(
+        f"Relation accuracy: {correct_relation}/{n} ({100 * correct_relation / n:.1f}%)"
+    )
+    log(f"Origin accuracy:   {correct_origin}/{n} ({100 * correct_origin / n:.1f}%)")
+    log(f"Joint accuracy:    {correct_both}/{n} ({100 * correct_both / n:.1f}%)")
 
 
 def main():
@@ -191,16 +236,26 @@ def main():
     classify_parser.add_argument("--vendor", default="", help="Vendor name")
     classify_parser.add_argument("--product", default="", help="Product name")
     classify_parser.add_argument("--model", default="gpt-4o-mini", help="Model to use")
-    classify_parser.add_argument("--best-config", action="store_true", help="Use paper's best config")
+    classify_parser.add_argument(
+        "--best-config", action="store_true", help="Use paper's best config"
+    )
     classify_parser.add_argument("--config", default=BEST_CONFIG, help="Config name")
 
     # Evaluate command
-    eval_parser = subparsers.add_parser("evaluate", help="Evaluate on annotated dataset")
+    eval_parser = subparsers.add_parser(
+        "evaluate", help="Evaluate on annotated dataset"
+    )
     eval_parser.add_argument("--model", default="gpt-4o-mini", help="Model to use")
-    eval_parser.add_argument("--best-config", action="store_true", help="Use paper's best config")
+    eval_parser.add_argument(
+        "--best-config", action="store_true", help="Use paper's best config"
+    )
     eval_parser.add_argument("--config", default=BEST_CONFIG, help="Config name")
     eval_parser.add_argument("--limit", type=int, help="Limit CVEs to evaluate")
-    eval_parser.add_argument("--include-fewshot", action="store_true", help="Include few-shot examples in eval")
+    eval_parser.add_argument(
+        "--include-fewshot",
+        action="store_true",
+        help="Include few-shot examples in eval",
+    )
 
     # List configs
     list_parser = subparsers.add_parser("list-configs", help="List available configs")
@@ -209,8 +264,10 @@ def main():
 
     if args.command == "classify":
         config = BEST_CONFIG if args.best_config else args.config
-        result = classify_cve(args.cve, args.description, args.vendor, args.product, args.model, config)
-        print(f"\n=== Protocol Vector ===")
+        result = classify_cve(
+            args.cve, args.description, args.vendor, args.product, args.model, config
+        )
+        print("\n=== Protocol Vector ===")
         for c in result["classifications"]:
             print(f"  {c['protocol_vector']}")
 

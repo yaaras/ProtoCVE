@@ -1,0 +1,16 @@
+{
+ "alpn_observed": {
+  "total": 1620298,
+  "vuln_versions": 711116,
+  "versioned": 753637
+ },
+ "h2": {
+  "total": 743678,
+  "vuln_versions": 359980,
+  "versioned": 362430
+ },
+ "rapid_reset": {
+  "alpn_observed": 659430,
+  "h2": 284684
+ }
+}

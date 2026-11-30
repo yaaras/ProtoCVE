@@ -1,0 +1,15 @@
+{
+ "date": "2026-11-21",
+ "ssh_total": 18469030,
+ "ssh_product_openssh": 18469014,
+ "ssh_module": 2128098,
+ "ssh_port22": 2141134,
+ "ssh_not22": 16326072,
+ "ssh_not22_aliyun": 15646070,
+ "squid_total": 1647558,
+ "squid_product": 1647562,
+ "squid_ftp_module": 0,
+ "nginx_tls": 13783154,
+ "nginx_tls_alpn": 1620331,
+ "nginx_tls_h2": 743660
+}

@@ -13,11 +13,16 @@ from dataclasses import dataclass
 
 from openai import OpenAI, RateLimitError, APIError, APITimeoutError
 
-from data_utils import CVERecord, RELATION_CLASSES, ORIGIN_CLASSES, sample_few_shot_examples
+from data_utils import (
+    CVERecord,
+    RELATION_CLASSES,
+    ORIGIN_CLASSES,
+    sample_few_shot_examples,
+)
 from prompts import PromptConfig
 from prompts.templates import build_messages
 
-SUPPORTED_MODELS = ("o3-mini", "gpt-4o-mini", "gpt-4o")
+SUPPORTED_MODELS = ("o3-mini", "gpt-4o-mini", "gpt-4o", "gpt-4o-mini-2024-07-18", "gpt-4o-2024-08-06")  # dated = pinned snapshots
 
 MAX_RETRIES = 6
 BASE_DELAY = 2.0  # seconds, doubles each retry
@@ -173,18 +178,20 @@ class LLMClassifier:
                 response = self.client.chat.completions.create(**kwargs)
                 content = response.choices[0].message.content
                 if content is None:
-                    raise RuntimeError("Model returned empty content (possible refusal)")
+                    raise RuntimeError(
+                        "Model returned empty content (possible refusal)"
+                    )
                 return content
 
             except RateLimitError as e:
                 last_error = e
-                delay = BASE_DELAY * (2 ** attempt)
+                delay = BASE_DELAY * (2**attempt)
                 print(f"  Rate limited, retrying in {delay}s...")
                 time.sleep(delay)
 
             except (APIError, APITimeoutError) as e:
                 last_error = e
-                delay = BASE_DELAY * (2 ** attempt)
+                delay = BASE_DELAY * (2**attempt)
                 print(f"  API error: {e}, retrying in {delay}s...")
                 time.sleep(delay)
 
@@ -246,7 +253,9 @@ class LLMClassifier:
             # Fallback to singular "protocol" field
             single = data.get("protocol", "").strip()
             raw_protocols = [single] if single else []
-        predicted_protocols = [p.strip() for p in raw_protocols if isinstance(p, str) and p.strip()]
+        predicted_protocols = [
+            p.strip() for p in raw_protocols if isinstance(p, str) and p.strip()
+        ]
         predicted_protocol = predicted_protocols[0] if predicted_protocols else ""
 
         # Normalize "Related" -> "Directly Related" for backward compatibility
@@ -265,7 +274,11 @@ class LLMClassifier:
                 break
 
         success = relation in RELATION_CLASSES and origin in ORIGIN_CLASSES
-        error = None if success else f"Invalid classes: relation={relation}, origin={origin}"
+        error = (
+            None
+            if success
+            else f"Invalid classes: relation={relation}, origin={origin}"
+        )
 
         return ClassificationResult(
             cve_id=cve_id,

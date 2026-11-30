@@ -29,6 +29,7 @@ from datetime import datetime
 # Add paths for imports
 sys.path.insert(0, str(Path(__file__).parent.parent.parent))  # cvep
 sys.path.insert(0, str(Path(__file__).parent.parent))  # ProtoCVE
+sys.path.insert(0, str(Path(__file__).parent.parent / "src"))  # ProtoCVE/src (prompts, data_utils, ...)
 
 from openai import OpenAI
 from prompts.templates import SYSTEM_PROMPT_DISCOVERY, USER_PROMPT_DISCOVERY
@@ -129,7 +130,9 @@ def load_all_cves(limit: int | None = None) -> list[dict]:
             for cve_file in sorted(bucket_dir.glob("CVE-*.json")):
                 files_checked += 1
                 if files_checked % 10000 == 0:
-                    log(f"  Checked {files_checked} files, found {len(cves)} valid CVEs...")
+                    log(
+                        f"  Checked {files_checked} files, found {len(cves)} valid CVEs..."
+                    )
 
                 try:
                     cve_json = json.loads(cve_file.read_text())
@@ -149,9 +152,18 @@ def save_input_csv(cves: list[dict], path: Path):
     """Save all CVEs to input CSV."""
     path.parent.mkdir(parents=True, exist_ok=True)
     with open(path, "w", newline="", encoding="utf-8") as f:
-        writer = csv.DictWriter(f, fieldnames=[
-            "cve_id", "description", "vendor", "product", "severity", "cvss_score", "cwe_id"
-        ])
+        writer = csv.DictWriter(
+            f,
+            fieldnames=[
+                "cve_id",
+                "description",
+                "vendor",
+                "product",
+                "severity",
+                "cvss_score",
+                "cwe_id",
+            ],
+        )
         writer.writeheader()
         writer.writerows(cves)
     log(f"Saved {len(cves)} CVEs to {path}")
@@ -182,12 +194,13 @@ def save_checkpoint(results: list[dict], path: Path, fieldnames: list[str]):
         writer.writerows(results)
 
 
-def run_pass1(cves: list[dict], checkpoint_path: Path, workers: int = 10,
-              save_interval: int = 500) -> list[dict]:
+def run_pass1(
+    cves: list[dict], checkpoint_path: Path, workers: int = 10, save_interval: int = 500
+) -> list[dict]:
     """Run Pass 1: Protocol detection on all CVEs."""
-    log(f"\n{'='*60}")
+    log(f"\n{'=' * 60}")
     log("PASS 1: Protocol Detection")
-    log(f"{'='*60}")
+    log(f"{'=' * 60}")
 
     client = OpenAI()
     existing = load_checkpoint(checkpoint_path)
@@ -214,10 +227,12 @@ def run_pass1(cves: list[dict], checkpoint_path: Path, workers: int = 10,
                 model=MODEL,
                 messages=[
                     {"role": "system", "content": SYSTEM_PROMPT_DISCOVERY},
-                    {"role": "user", "content": USER_PROMPT_DISCOVERY.format(
-                        cve_id=cve["cve_id"],
-                        description=cve["description"]
-                    )},
+                    {
+                        "role": "user",
+                        "content": USER_PROMPT_DISCOVERY.format(
+                            cve_id=cve["cve_id"], description=cve["description"]
+                        ),
+                    },
                 ],
                 temperature=0,
                 max_tokens=256,
@@ -261,7 +276,9 @@ def run_pass1(cves: list[dict], checkpoint_path: Path, workers: int = 10,
 
                 if processed % 100 == 0:
                     protocols = json.loads(result["protocols"])
-                    log(f"  [{len(results)}/{len(cves)}] {result['cve_id']} -> {protocols}")
+                    log(
+                        f"  [{len(results)}/{len(cves)}] {result['cve_id']} -> {protocols}"
+                    )
 
                 if processed % save_interval == 0:
                     save_checkpoint(results, checkpoint_path, fieldnames)
@@ -275,12 +292,17 @@ def run_pass1(cves: list[dict], checkpoint_path: Path, workers: int = 10,
     return results
 
 
-def run_pass2(cves: list[dict], pass1_results: list[dict], checkpoint_path: Path,
-              workers: int = 10, save_interval: int = 100) -> list[dict]:
+def run_pass2(
+    cves: list[dict],
+    pass1_results: list[dict],
+    checkpoint_path: Path,
+    workers: int = 10,
+    save_interval: int = 100,
+) -> list[dict]:
     """Run Pass 2: Classification on protocol-related CVEs."""
-    log(f"\n{'='*60}")
+    log(f"\n{'=' * 60}")
     log("PASS 2: Classification (3-shot CoT+CPE cross-protocol)")
-    log(f"{'='*60}")
+    log(f"{'=' * 60}")
 
     # Build CVE lookup
     cve_lookup = {c["cve_id"]: c for c in cves}
@@ -292,18 +314,29 @@ def run_pass2(cves: list[dict], pass1_results: list[dict], checkpoint_path: Path
         if protocols and r["cve_id"] in cve_lookup:
             cve = cve_lookup[r["cve_id"]]
             for proto in protocols:
-                protocol_cves.append({
-                    **cve,
-                    "protocol": proto,
-                })
+                protocol_cves.append(
+                    {
+                        **cve,
+                        "protocol": proto,
+                    }
+                )
 
     log(f"CVEs with protocols: {len(protocol_cves)}")
 
     existing = load_checkpoint(checkpoint_path, key_field="cve_id|protocol")
-    log(f"Checkpoint: {len(existing)} already processed")
+    # Keep only checkpoint rows whose (CVE, protocol) unit is still produced by the
+    # current Pass 1 (a re-seeded checkpoint from an older Pass-1 prompt may hold
+    # units, e.g. TCP, that no longer exist).
+    current_keys = {f"{c['cve_id']}|{c['protocol']}" for c in protocol_cves}
+    stale = len(existing)
+    existing = {k: v for k, v in existing.items() if k in current_keys}
+    stale -= len(existing)
+    log(f"Checkpoint: {len(existing)} reusable, {stale} stale units dropped")
 
     # Filter to unprocessed
-    to_process = [c for c in protocol_cves if f"{c['cve_id']}|{c['protocol']}" not in existing]
+    to_process = [
+        c for c in protocol_cves if f"{c['cve_id']}|{c['protocol']}" not in existing
+    ]
     log(f"Remaining: {len(to_process)} CVE-protocol pairs")
 
     if not to_process:
@@ -323,9 +356,19 @@ def run_pass2(cves: list[dict], pass1_results: list[dict], checkpoint_path: Path
     errors = 0
 
     fieldnames = [
-        "cve_id", "protocol", "predicted_relation", "predicted_origin",
-        "predicted_protocols", "reasoning", "vendor", "product",
-        "severity", "cvss_score", "cwe_id", "success", "error"
+        "cve_id",
+        "protocol",
+        "predicted_relation",
+        "predicted_origin",
+        "predicted_protocols",
+        "reasoning",
+        "vendor",
+        "product",
+        "severity",
+        "cvss_score",
+        "cwe_id",
+        "success",
+        "error",
     ]
 
     def classify_one(cve: dict) -> dict:
@@ -392,8 +435,10 @@ def run_pass2(cves: list[dict], pass1_results: list[dict], checkpoint_path: Path
                     errors += 1
 
                 if processed % 50 == 0:
-                    log(f"  [{len(results)}/{len(protocol_cves)}] {result['cve_id']} ({result['protocol']}) "
-                        f"-> {result['predicted_relation']}/{result['predicted_origin']}")
+                    log(
+                        f"  [{len(results)}/{len(protocol_cves)}] {result['cve_id']} ({result['protocol']}) "
+                        f"-> {result['predicted_relation']}/{result['predicted_origin']}"
+                    )
 
                 if processed % save_interval == 0:
                     save_checkpoint(results, checkpoint_path, fieldnames)
@@ -413,8 +458,23 @@ def main():
     parser.add_argument("--workers", type=int, default=10, help="Parallel workers")
     parser.add_argument("--pass1-only", action="store_true", help="Only run Pass 1")
     parser.add_argument("--pass2-only", action="store_true", help="Only run Pass 2")
-    parser.add_argument("--save-interval", type=int, default=500, help="Checkpoint interval")
+    parser.add_argument(
+        "--save-interval", type=int, default=500, help="Checkpoint interval"
+    )
+    parser.add_argument(
+        "--input", default="",
+        help="Input CSV (cve_id,description,vendor,product,severity,cvss_score,cwe_id); default output/input/all_cves.csv",
+    )
+    parser.add_argument(
+        "--out-subdir", default="",
+        help="Write pass1/pass2 under output/<subdir>/ (input CSV is shared), e.g. v3",
+    )
     args = parser.parse_args()
+
+    global PASS1_DIR, PASS2_DIR
+    if args.out_subdir:
+        PASS1_DIR = OUTPUT_DIR / args.out_subdir / "pass1"
+        PASS2_DIR = OUTPUT_DIR / args.out_subdir / "pass2"
 
     # Create output directories
     OUTPUT_DIR.mkdir(parents=True, exist_ok=True)
@@ -422,16 +482,18 @@ def main():
     PASS1_DIR.mkdir(parents=True, exist_ok=True)
     PASS2_DIR.mkdir(parents=True, exist_ok=True)
 
-    log(f"ProtoCVE Full Corpus Pipeline")
+    log("ProtoCVE Full Corpus Pipeline")
     log(f"Started: {datetime.now().isoformat()}")
     log(f"Output: {OUTPUT_DIR}")
 
     # Paths
-    input_csv = INPUT_DIR / "all_cves.csv"
+    input_csv = Path(args.input).resolve() if args.input else INPUT_DIR / "all_cves.csv"
     pass1_csv = PASS1_DIR / "pass1_results.csv"
     pass2_csv = PASS2_DIR / "pass2_results.csv"
 
     # Load or create input CSV
+    if args.input and not input_csv.exists():
+        raise SystemExit(f"--input not found: {input_csv}")
     if input_csv.exists() and not args.limit:
         log(f"\nLoading existing input from {input_csv}")
         cves = []
@@ -440,7 +502,7 @@ def main():
             cves = list(reader)
         log(f"Loaded {len(cves)} CVEs")
     else:
-        log(f"\nLoading CVEs from cvelistV5...")
+        log("\nLoading CVEs from cvelistV5...")
         cves = load_all_cves(limit=args.limit)
         log(f"Loaded {len(cves)} CVEs")
         save_input_csv(cves, input_csv)
@@ -448,9 +510,7 @@ def main():
     # Pass 1
     if not args.pass2_only:
         pass1_results = run_pass1(
-            cves, pass1_csv,
-            workers=args.workers,
-            save_interval=args.save_interval
+            cves, pass1_csv, workers=args.workers, save_interval=args.save_interval
         )
     else:
         log("\nSkipping Pass 1 (--pass2-only)")
@@ -460,20 +520,24 @@ def main():
     # Pass 2
     if not args.pass1_only:
         pass2_results = run_pass2(
-            cves, pass1_results, pass2_csv,
+            cves,
+            pass1_results,
+            pass2_csv,
             workers=args.workers,
-            save_interval=args.save_interval // 5
+            save_interval=args.save_interval // 5,
         )
 
         # Summary
-        log(f"\n{'='*60}")
+        log(f"\n{'=' * 60}")
         log("SUMMARY")
-        log(f"{'='*60}")
+        log(f"{'=' * 60}")
         log(f"Total CVEs: {len(cves)}")
         log(f"Pass 1 (protocol detection): {len(pass1_results)}")
 
         # Count CVEs with protocols
-        with_protocols = sum(1 for r in pass1_results if json.loads(r.get("protocols", "[]")))
+        with_protocols = sum(
+            1 for r in pass1_results if json.loads(r.get("protocols", "[]"))
+        )
         log(f"CVEs with protocols: {with_protocols}")
         log(f"Pass 2 (classification): {len(pass2_results)}")
 
