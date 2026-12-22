@@ -1,0 +1,469 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ProtoCVE - Exposure (Shodan)</title>
+  <style>
+    :root {
+      --bg: #0f1117;
+      --surface: #161b22;
+      --surface2: #1c2128;
+      --border: #30363d;
+      --text: #e6edf3;
+      --text-muted: #8b949e;
+      --accent: #58a6ff;
+      --accent2: #3fb950;
+      --red: #f85149;
+      --orange: #d29922;
+      --purple: #bc8cff;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+    }
+
+    nav {
+      background: var(--surface2);
+      border-bottom: 1px solid var(--border);
+      padding: 0.5rem 2rem;
+      display: flex;
+      gap: 1.5rem;
+      font-size: 0.85rem;
+    }
+
+    nav a { color: var(--text-muted); text-decoration: none; padding: 0.4rem 0; border-bottom: 2px solid transparent; }
+    nav a:hover { color: var(--text); }
+    nav a.active { color: var(--accent); border-bottom-color: var(--accent); }
+
+    header {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      padding: 1.5rem 2rem;
+    }
+
+    header h1 { font-size: 1.5rem; font-weight: 600; color: var(--accent); }
+    header .subtitle { color: var(--text-muted); font-size: 0.9rem; margin-top: 0.25rem; }
+
+    .content { padding: 2rem; max-width: 1400px; margin: 0 auto; }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 1rem;
+      margin-bottom: 2rem;
+    }
+
+    .stat-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 1rem;
+    }
+
+    .stat-card .label { font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.05em; color: var(--text-muted); }
+    .stat-card .value { font-size: 1.6rem; font-weight: 700; color: var(--text); margin-top: 0.2rem; }
+    .stat-card .value.green { color: var(--accent2); }
+    .stat-card .value.orange { color: var(--orange); }
+    .stat-card .value.purple { color: var(--purple); }
+    .stat-card .value.blue { color: var(--accent); }
+    .stat-card .value.red { color: var(--red); }
+    .stat-card.kev-highlight { background: linear-gradient(135deg, rgba(248,81,73,0.1) 0%, rgba(248,81,73,0.05) 100%); border-color: rgba(248,81,73,0.3); }
+
+    .section-title { font-size: 1.1rem; font-weight: 600; color: var(--text); margin: 2rem 0 1rem 0; }
+
+    .charts-row {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 1.5rem;
+      margin-bottom: 2rem;
+    }
+
+    .chart-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 1.5rem;
+    }
+
+    .chart-card.full-width { grid-column: 1 / -1; }
+
+    .chart-card h3 {
+      font-size: 0.95rem;
+      font-weight: 600;
+      color: var(--text);
+      margin-bottom: 1rem;
+      padding-bottom: 0.5rem;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .bar-chart { display: flex; flex-direction: column; gap: 0.4rem; }
+    .bar-row { display: flex; align-items: center; gap: 0.5rem; }
+    .bar-label { width: 65px; font-size: 0.8rem; text-align: right; color: var(--text-muted); flex-shrink: 0; }
+    .bar-track { flex: 1; height: 22px; background: var(--surface2); border-radius: 4px; overflow: hidden; position: relative; }
+    .bar-fill { height: 100%; border-radius: 4px; display: flex; align-items: center; padding-left: 8px; font-size: 0.7rem; color: white; font-weight: 500; }
+    .bar-count { width: 55px; font-size: 0.8rem; color: var(--text-muted); flex-shrink: 0; }
+
+    /* Treemap */
+    .treemap-container {
+      width: 100%;
+      height: 520px;
+      position: relative;
+      background: var(--bg);
+      border-radius: 8px;
+      overflow: hidden;
+    }
+
+    .tm-protocol {
+      position: absolute;
+      overflow: hidden;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: transform 0.2s, box-shadow 0.2s, z-index 0s;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.3);
+    }
+
+    .tm-protocol:hover {
+      transform: scale(1.02);
+      box-shadow: 0 8px 24px rgba(0,0,0,0.5);
+      z-index: 100;
+    }
+
+    .tm-protocol-header {
+      padding: 8px 12px;
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: white;
+      text-shadow: 0 1px 3px rgba(0,0,0,0.5);
+      background: linear-gradient(180deg, rgba(255,255,255,0.15) 0%, rgba(0,0,0,0.1) 100%);
+      border-bottom: 1px solid rgba(255,255,255,0.1);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .tm-protocol-header .count {
+      font-weight: 500;
+      font-size: 0.75rem;
+      opacity: 0.9;
+      background: rgba(0,0,0,0.2);
+      padding: 2px 8px;
+      border-radius: 10px;
+    }
+
+    .tm-vendors {
+      position: absolute;
+      top: 36px;
+      left: 4px;
+      right: 4px;
+      bottom: 4px;
+      overflow: hidden;
+    }
+
+    .tm-vendor {
+      position: absolute;
+      overflow: hidden;
+      background: rgba(0,0,0,0.35);
+      border-radius: 4px;
+      backdrop-filter: blur(4px);
+      transition: background 0.15s;
+    }
+
+    .tm-vendor:hover {
+      background: rgba(0,0,0,0.45);
+    }
+
+    .tm-vendor-header {
+      padding: 3px 6px;
+      font-size: 0.65rem;
+      font-weight: 600;
+      color: rgba(255,255,255,0.95);
+      background: rgba(0,0,0,0.25);
+      display: flex;
+      justify-content: space-between;
+      white-space: nowrap;
+      overflow: hidden;
+      height: 18px;
+    }
+
+    .tm-vendor-header .v-count {
+      font-weight: 400;
+      opacity: 0.7;
+      font-size: 0.6rem;
+    }
+
+    .tm-products {
+      position: absolute;
+      top: 18px;
+      left: 1px;
+      right: 1px;
+      bottom: 1px;
+      overflow: hidden;
+    }
+
+    .tm-product {
+      position: absolute;
+      background: rgba(255,255,255,0.1);
+      border-radius: 2px;
+      font-size: 0.55rem;
+      color: rgba(255,255,255,0.85);
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 2px;
+      transition: background 0.15s;
+      border: 1px solid rgba(255,255,255,0.05);
+    }
+
+    .tm-product:hover {
+      background: rgba(255,255,255,0.25);
+    }
+
+    .tm-product span {
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      max-width: 100%;
+    }
+
+    /* Tooltip */
+    .tm-tooltip {
+      position: fixed;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 12px 16px;
+      font-size: 0.85rem;
+      color: var(--text);
+      box-shadow: 0 8px 32px rgba(0,0,0,0.5);
+      pointer-events: none;
+      z-index: 1000;
+      max-width: 300px;
+      display: none;
+    }
+
+    .tm-tooltip.visible { display: block; }
+    .tm-tooltip h4 { color: var(--accent); margin-bottom: 6px; font-size: 0.95rem; }
+    .tm-tooltip .tt-row { display: flex; justify-content: space-between; gap: 1rem; margin: 3px 0; }
+    .tm-tooltip .tt-label { color: var(--text-muted); }
+    .tm-tooltip .tt-value { font-weight: 600; }
+
+    /* Year chart */
+    .year-chart { position: relative; height: 260px; }
+    .year-chart canvas { width: 100%; height: 100%; }
+
+    .loading { text-align: center; padding: 4rem; color: var(--text-muted); }
+
+    .explain { background: var(--surface); border: 1px solid var(--border); border-radius: 8px; padding: 1rem 1.25rem; margin-bottom: 1.5rem; font-size: 0.9rem; color: var(--text-muted); }
+    .explain strong { color: var(--text); }
+    .explain a, .note a, .caveats a, .ptable a { color: var(--accent); text-decoration: none; }
+    .note { color: var(--text-muted); font-size: 0.75rem; margin-top: 0.6rem; }
+    .ptable { width: 100%; border-collapse: collapse; font-size: 0.85rem; }
+    .ptable th, .ptable td { padding: 6px 8px; border-bottom: 1px solid var(--border); text-align: left; }
+    .ptable th { color: var(--text-muted); font-weight: 500; }
+    .ptable .num { text-align: right; font-variant-numeric: tabular-nums; }
+    .caveats ul { padding-left: 1.2rem; font-size: 0.88rem; color: var(--text-muted); }
+    .caveats li { margin-bottom: 0.5rem; }
+    .caveats strong { color: var(--text); }
+    canvas { display: block; }
+    footer.provenance { color: var(--text-muted); font-size: 0.75rem; padding: 1rem 2rem 2rem; max-width: 1400px; margin: 0 auto; line-height: 1.6; }
+    footer.provenance a { color: var(--accent); }
+  </style>
+</head>
+<body>
+
+<nav>
+  <a href="index.html">CVE Explorer</a>
+  <a href="stats.html">Statistics</a>
+  <a href="exposure.html" class="active">Exposure (Shodan)</a>
+</nav>
+
+<header>
+  <h1>Exposure: Theoretical Reachability Ratio</h1>
+  <div class="subtitle" id="header-subtitle">How many hosts that Shodan flags as vulnerable actually expose the protocol the exploit needs?</div>
+</header>
+
+<div class="content">
+  <div class="explain">
+    For each CVE, Shodan reports the hosts whose software version is in the vulnerable range (<em>vulnerable</em>).
+    ProtoCVE says which protocol the exploit needs; we count the vulnerable hosts that also expose that protocol (<em>exposed</em>).
+    <strong>TRR = exposed / vulnerable.</strong> A low TRR means most flagged hosts cannot be reached over the protocol the attack requires.
+    Colors: <span style="color:#3fb950">green</span> below 25%, <span style="color:#d29922">orange</span> 25-75%, <span style="color:#f85149">red</span> above 75%. Aggregate TRR sums hosts over all CVEs; per-CVE TRR is in the <a href="index.html?data=shodan&amp;sort=shodan_v:desc">CVE Explorer</a>.
+  </div>
+
+  <div class="stats-grid">
+    <div class="stat-card"><div class="label">CVEs measured</div><div class="value blue" id="s-cves">-</div></div>
+    <div class="stat-card"><div class="label">Vulnerable host obs.</div><div class="value" id="s-vuln">-</div></div>
+    <div class="stat-card"><div class="label">Expose the protocol</div><div class="value orange" id="s-exp">-</div></div>
+    <div class="stat-card"><div class="label">Aggregate TRR</div><div class="value purple" id="s-trr">-</div></div>
+    <div class="stat-card"><div class="label">Not reachable</div><div class="value green" id="s-unr">-</div></div>
+    <div class="stat-card"><div class="label">Median TRR per CVE</div><div class="value" id="s-med">-</div></div>
+  </div>
+
+  <h2 class="section-title">By protocol</h2>
+  <div class="chart-card">
+    <h3>TRR per protocol (full corpus, sorted by vulnerable host observations)</h3>
+    <table class="ptable" id="proto-table">
+      <thead><tr><th>Protocol</th><th class="num">CVEs</th><th class="num">Vulnerable</th><th class="num">Exposed</th><th style="width:40%">TRR</th><th>Detection</th></tr></thead>
+      <tbody></tbody>
+    </table>
+    <div class="note">Detection: <em>service probe</em> = Shodan scanner module for the protocol; <em>port</em> = open default port. Values above 100% (more exposed than vulnerable observations) come from separate count queries and are shown capped.</div>
+  </div>
+
+  <h2 class="section-title">By classification</h2>
+  <div class="charts-row">
+    <div class="chart-card"><h3>Aggregate TRR by relation</h3><div class="bar-chart" id="chart-rel"></div></div>
+    <div class="chart-card"><h3>Aggregate TRR by flaw origin</h3><div class="bar-chart" id="chart-ori"></div></div>
+    <div class="chart-card"><h3>Labeled set vs. full corpus</h3><div class="bar-chart" id="chart-sets"></div></div>
+  </div>
+
+  <h2 class="section-title">Severity and age</h2>
+  <div class="charts-row">
+    <div class="chart-card">
+      <h3>TRR vs. CVSS base score</h3>
+      <canvas id="scatter" height="320"></canvas>
+      <div class="note" id="scatter-note"></div>
+    </div>
+    <div class="chart-card">
+      <h3>Aggregate TRR by CVE publication year</h3>
+      <canvas id="years" height="320"></canvas>
+      <div class="note">Bar height: aggregate TRR. Numbers above bars: CVEs measured that year.</div>
+    </div>
+  </div>
+
+  <h2 class="section-title">A non-circular precondition: HTTP/2</h2>
+  <div class="chart-card">
+    <div class="bar-chart" id="chart-h2"></div>
+    <div class="note">TLS services with an observed ALPN list only. Rapid Reset: services Shodan tags with CVE-2023-44487. Nginx2Shell: nginx services in the advisory's affected version range (Shodan does not tag the CVE yet).</div>
+  </div>
+
+  <h2 class="section-title" id="caveats">Measurement caveats</h2>
+  <div class="chart-card caveats">
+    <ul>
+      <li><strong>Banner-level counts.</strong> Shodan attaches a CVE tag to the service banner whose product and version matched. For CVEs in a protocol's own server software (OpenSSH, Exim, BIND), the vulnerable set already consists of exposed services, so TRR is close to 100% by construction.</li>
+      <li><strong>Default ports.</strong> Scanner-module filters behave like default-port filters (e.g. <code>shodan.module:ssh</code> almost equals <code>port:22</code>), so a service on another port counts as not exposed.</li>
+      <li><strong>Cross-protocol tags.</strong> Some CVEs labeled as dependent on one protocol are tagged on another service's banner (e.g. Squid CVEs labeled FTP-dependent are tagged on HTTP-proxy banners), which yields TRR near 0%.</li>
+      <li><strong>Scan artifacts.</strong> Most OpenSSH-tagged banners not on port 22 fall in a single cloud provider's address space and look like responders that answer with an SSH banner on many ports. They dominate SSH counts and pull SSH TRR down.</li>
+      <li><strong>Observations, not hosts.</strong> Counts are service observations; one host can contribute several. Shodan coverage varies by region, NAT and CDNs hide services, and TRR reflects Internet-facing exposure only.</li>
+      <li><strong>Snapshot.</strong> Shodan queries were run in November 2026; Shodan data changes daily.</li>
+    </ul>
+  </div>
+</div>
+
+<footer class="provenance">
+  Classifications: ProtoCVE (GPT-4o-mini, final prompts) on the NVD feed of 2026-11-21. Exposure: Shodan count and facet queries, November 2026;
+  3,367 Shodan-tagged CVEs in the corpus. Scripts and raw results: <a href="https://github.com/yaaras/ProtoCVE/tree/main/shodan" target="_blank" rel="noopener">shodan/</a> in the repository.
+</footer>
+
+<script>
+const fmtM = n => n >= 1e6 ? (n / 1e6).toLocaleString(undefined, { minimumFractionDigits: 1, maximumFractionDigits: 1 }) + ' M' : Number(n).toLocaleString();
+const pct = x => (Math.min(x, 1) * 100).toFixed(1) + '%';
+const color = t => t < 0.25 ? '#3fb950' : t > 0.75 ? '#f85149' : '#d29922';
+
+function bars(el, rows) {   // rows: [label, value 0..1, right text]
+  document.getElementById(el).innerHTML = rows.map(([label, v, right]) => `
+    <div class="bar-row">
+      <span class="bar-label" style="width:120px">${label}</span>
+      <div class="bar-track"><div class="bar-fill" style="width:${Math.min(v, 1) * 100}%;background:${color(v)}">${pct(v)}</div></div>
+      <span class="bar-count" style="width:auto;min-width:90px">${right || ''}</span>
+    </div>`).join('');
+}
+
+function setupCanvas(id) {
+  const c = document.getElementById(id);
+  const w = c.parentElement.clientWidth - 32, h = c.height;
+  const dpr = window.devicePixelRatio || 1;
+  c.style.width = w + 'px'; c.style.height = h + 'px';
+  c.width = w * dpr; c.height = h * dpr;
+  const ctx = c.getContext('2d'); ctx.scale(dpr, dpr);
+  ctx.font = '11px -apple-system, Segoe UI, Helvetica, Arial, sans-serif';
+  return { ctx, w, h };
+}
+
+function axes(ctx, x0, y0, x1, y1, yTicks, xTicks) {
+  ctx.strokeStyle = '#30363d'; ctx.fillStyle = '#8b949e'; ctx.lineWidth = 1;
+  yTicks.forEach(([v, y]) => { ctx.beginPath(); ctx.moveTo(x0, y); ctx.lineTo(x1, y); ctx.stroke(); ctx.textAlign = 'right'; ctx.fillText(v, x0 - 6, y + 4); });
+  ctx.textAlign = 'center';
+  xTicks.forEach(([v, x]) => ctx.fillText(v, x, y0 + 16));
+}
+
+function scatter(d) {
+  const { ctx, w, h } = setupCanvas('scatter');
+  const L = 44, R = 12, T = 10, B = 34, pw = w - L - R, ph = h - T - B;
+  const X = c => L + (c / 10) * pw, Y = t => T + (1 - Math.min(t, 1)) * ph;
+  axes(ctx, L, T + ph, L + pw, T, [0, 25, 50, 75, 100].map(v => [v + '%', Y(v / 100)]), [0, 2, 4, 6, 8, 10].map(v => [v, X(v)]));
+  ctx.fillStyle = '#8b949e'; ctx.textAlign = 'center'; ctx.fillText('CVSS base score', L + pw / 2, h - 4);
+  ctx.globalAlpha = 0.35;
+  d.points.forEach(([c, t]) => {
+    if (c == null || t == null) return;
+    const jitter = (Math.random() - 0.5) * 0.15;
+    ctx.fillStyle = color(t); ctx.beginPath(); ctx.arc(X(c + jitter), Y(t), 2.2, 0, 2 * Math.PI); ctx.fill();
+  });
+  ctx.globalAlpha = 1;
+  document.getElementById('scatter-note').textContent =
+    `${d.n.toLocaleString()} CVEs with a CVSS score. Spearman rho = ${d.rho.toFixed(3)} (p = ${d.p.toFixed(2)}): severity says almost nothing about protocol exposure.`;
+}
+
+function yearChart(byYear) {
+  const { ctx, w, h } = setupCanvas('years');
+  const years = Object.keys(byYear).filter(y => /^\d{4}$/.test(y)).sort();
+  const L = 44, R = 8, T = 18, B = 34, pw = w - L - R, ph = h - T - B;
+  const bw = pw / years.length;
+  const Y = t => T + (1 - Math.min(t, 1)) * ph;
+  axes(ctx, L, T + ph, L + pw, T, [0, 25, 50, 75, 100].map(v => [v + '%', Y(v / 100)]),
+       years.map((y, i) => [i % 3 === 0 ? "'" + y.slice(2) : '', L + i * bw + bw / 2]));
+  years.forEach((y, i) => {
+    const { n, aggregate_trr: t } = byYear[y];
+    if (t == null) return;
+    ctx.fillStyle = color(t);
+    ctx.fillRect(L + i * bw + 1, Y(t), Math.max(bw - 2, 1), T + ph - Y(t));
+    if (bw > 14) { ctx.fillStyle = '#8b949e'; ctx.textAlign = 'center'; ctx.font = '9px sans-serif'; ctx.fillText(n, L + i * bw + bw / 2, Y(t) - 3); }
+  });
+}
+
+async function main() {
+  const d = await (await fetch('shodan.json')).json();
+  const s = d.summary;
+  document.getElementById('s-cves').textContent = s.cves_measured.toLocaleString();
+  document.getElementById('s-vuln').textContent = fmtM(s.vuln_hosts);
+  document.getElementById('s-exp').textContent = fmtM(s.exposed_hosts);
+  document.getElementById('s-trr').textContent = pct(s.aggregate_trr);
+  document.getElementById('s-unr').textContent = pct(s.unreachable_frac);
+  document.getElementById('s-med').textContent = pct(s.median_trr);
+
+  document.querySelector('#proto-table tbody').innerHTML = d.per_protocol.map(p => `
+    <tr>
+      <td><a href="index.html?proto=${encodeURIComponent(p.protocol === 'MySQL' ? 'MYSQL' : p.protocol.toUpperCase())}&amp;data=shodan&amp;sort=shodan_v:desc">${p.protocol}</a></td>
+      <td class="num">${(p.cves ?? '').toLocaleString()}</td>
+      <td class="num">${fmtM(p.vuln)}</td><td class="num">${fmtM(p.exposed)}</td>
+      <td><div class="bar-track"><div class="bar-fill" style="width:${Math.min(p.trr, 1) * 100}%;background:${color(p.trr)}">${pct(p.trr)}${p.trr > 1 ? '*' : ''}</div></div></td>
+      <td style="color:var(--text-muted)">${p.method === 'native' ? 'service probe' : p.method === 'port' ? 'port' : (p.method || '')}</td>
+    </tr>`).join('');
+
+  const relName = { Related: 'Directly-Related', Dependent: 'Dependent' };
+  bars('chart-rel', Object.entries(d.by_relation).map(([k, v]) => [relName[k] || k, v.aggregate_trr, `${v.n.toLocaleString()} CVEs`]));
+  bars('chart-ori', Object.entries(d.by_origin).map(([k, v]) => [k, v.aggregate_trr, `${v.n.toLocaleString()} CVEs`]));
+  bars('chart-sets', [
+    ['Full corpus', s.aggregate_trr, `${s.cves_measured.toLocaleString()} CVEs`],
+    ['Labeled set', d.labeled.aggregate_trr, `${d.labeled.cves_measured} CVEs`],
+  ]);
+  const h2 = d.http2;
+  bars('chart-h2', [
+    ['Rapid Reset', h2.rapid_reset.h2 / h2.rapid_reset.alpn_observed, `${fmtM(h2.rapid_reset.h2)} of ${fmtM(h2.rapid_reset.alpn_observed)}`],
+    ['Nginx2Shell', h2.nginx2shell.h2 / h2.nginx2shell.alpn_observed, `${fmtM(h2.nginx2shell.h2)} of ${fmtM(h2.nginx2shell.alpn_observed)}`],
+  ]);
+  scatter(d.trr_vs_cvss);
+  yearChart(d.by_year);
+}
+main().catch(e => { console.error(e); document.getElementById('header-subtitle').textContent = 'Failed to load shodan.json'; });
+</script>
+
+</body>
+</html>

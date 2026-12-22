@@ -162,6 +162,21 @@ uv run analysis/eval_famous_2025_2026.py       # post-cutoff 2025/2026 CVEs (dat
 
 See [`shodan/README.md`](shodan/README.md).
 
+### Dashboard
+
+Live at https://yaaras.github.io/ProtoCVE/ (GitHub Pages, `docs/`): CVE Explorer, Statistics, and Exposure (Shodan).
+Rebuild the data after a corpus run:
+
+```bash
+python scripts/filter_pass2_for_dashboard.py --run output/nvd20261121 --out /tmp/pass2_dashboard.csv
+python scripts/generate_dashboard_json.py --pass1 output/nvd20261121/pass1/pass1_results.csv \
+    --pass2 /tmp/pass2_dashboard.csv --input output/input_nvd20261121/all_cves.csv \
+    --output /tmp/classifications.json --yearly --docs-dir docs --split-reasoning
+python scripts/build_dashboard_shodan.py      # docs/shodan.json from shodan/
+```
+
+Explorer filters are kept in the URL (e.g. `?proto=DNS&data=shodan&sort=shodan_v:desc`), so filtered views can be shared.
+
 ### Run on Full Corpus
 
 The corpus pipeline uses `3-shot-cot-cpe-diff` (cross-protocol examples) for better generalization across diverse protocols.

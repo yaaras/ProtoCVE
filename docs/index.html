@@ -171,8 +171,8 @@
     }
 
     th:hover { color: var(--accent); }
-    th.sorted-asc::after { content: ' \u25B2'; font-size: 0.7em; }
-    th.sorted-desc::after { content: ' \u25BC'; font-size: 0.7em; }
+    th.sorted-asc::after { content: ' \25B2'; font-size: 0.7em; }
+    th.sorted-desc::after { content: ' \25BC'; font-size: 0.7em; }
 
     td {
       padding: 0.5rem 0.8rem;
@@ -360,6 +360,18 @@
       opacity: 1;
     }
 
+    .trr-cell { white-space: nowrap; font-variant-numeric: tabular-nums; }
+    .trr-bar { display: inline-block; width: 48px; height: 6px; background: var(--border); border-radius: 3px; margin-right: 6px; vertical-align: middle; overflow: hidden; }
+    .trr-bar > span { display: block; height: 100%; }
+    .num-cell { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+    .kev-badge { display: inline-block; margin-left: 6px; padding: 0 5px; border-radius: 4px; font-size: 0.65rem; font-weight: 600; color: #fff; background: var(--red, #f85149); vertical-align: middle; }
+    .shodan-table { width: 100%; border-collapse: collapse; margin-top: 0.5rem; font-size: 0.8rem; }
+    .shodan-table th, .shodan-table td { border-bottom: 1px solid var(--border); padding: 4px 6px; text-align: left; }
+    .shodan-table td.num { text-align: right; font-variant-numeric: tabular-nums; }
+    .proto-reasoning { margin-top: 0.6rem; }
+    .proto-reasoning .proto-name { font-weight: 600; color: var(--accent); }
+    footer.provenance { color: var(--text-muted); font-size: 0.75rem; padding: 1rem 2rem 2rem; line-height: 1.6; }
+    footer.provenance a { color: var(--accent); }
     .pill-group {
       display: flex;
       gap: 0.4rem;
@@ -518,6 +530,7 @@
 <nav>
   <a href="index.html" class="active">CVE Explorer</a>
   <a href="stats.html">Statistics</a>
+  <a href="exposure.html">Exposure (Shodan)</a>
 </nav>
 
 <header>
@@ -530,6 +543,8 @@
   <div class="stat"><span class="stat-label">Protocols:</span><span class="stat-value" id="stat-protocols">—</span></div>
   <div class="stat"><span class="stat-label">With Direct:</span><span class="stat-value" id="stat-related">—</span></div>
   <div class="stat"><span class="stat-label">Dependent Only:</span><span class="stat-value" id="stat-dependent">—</span></div>
+  <div class="stat"><span class="stat-label">In KEV:</span><span class="stat-value" id="stat-kev">—</span></div>
+  <div class="stat"><span class="stat-label">Shodan-measured:</span><span class="stat-value" id="stat-shodan">—</span></div>
   <div class="stat"><span class="stat-label">Showing:</span><span class="stat-value" id="stat-filtered">—</span></div>
 </div>
 
@@ -575,11 +590,29 @@
     </div>
   </div>
   <div class="filter-group">
+    <label>Data</label>
+    <div class="pill-group" id="filter-data">
+      <button class="pill" data-value="kev" title="Listed in CISA Known Exploited Vulnerabilities">In KEV</button>
+      <button class="pill" data-value="shodan" title="Vulnerable hosts measured in Shodan (Nov 2026)">Shodan-measured</button>
+    </div>
+  </div>
+  <div class="filter-group">
+    <label>Exposure (TRR)</label>
+    <div class="pill-group" id="filter-trr">
+      <button class="pill" data-value="low" title="Fewer than 25% of vulnerable hosts expose the protocol">&lt; 25%</button>
+      <button class="pill" data-value="mid">25-75%</button>
+      <button class="pill" data-value="high" title="More than 75% of vulnerable hosts expose the protocol">&gt; 75%</button>
+    </div>
+  </div>
+  <div class="filter-group">
     <label>Search</label>
     <input type="text" id="filter-search" placeholder="CVE ID, vendor, product...">
   </div>
   <div class="filter-group">
     <button class="reset-btn" onclick="resetFilters()">Reset</button>
+  </div>
+  <div class="filter-group">
+    <button class="reset-btn" onclick="exportCSV()" title="Download the filtered rows as CSV">Export CSV</button>
   </div>
 </div>
 
@@ -592,19 +625,27 @@
           <th data-sort="protocol_vector">Protocol Vector</th>
           <th data-sort="severity">Severity</th>
           <th data-sort="cvss_score">CVSS</th>
+          <th data-sort="shodan_v" title="Vulnerable host observations in Shodan (Nov 2026)">Vuln. hosts</th>
+          <th data-sort="shodan_t" title="Theoretical Reachability Ratio: share of vulnerable hosts that expose the affected protocol">TRR</th>
           <th data-sort="vendor">Vendor</th>
           <th data-sort="product">Product</th>
           <th>Description</th>
         </tr>
       </thead>
       <tbody id="table-body">
-        <tr><td colspan="7" class="loading">Loading data...</td></tr>
+        <tr><td colspan="9" class="loading">Loading data...</td></tr>
       </tbody>
     </table>
   </div>
 
   <div class="pagination" id="pagination"></div>
 </div>
+
+<footer class="provenance">
+  Classifications: ProtoCVE (GPT-4o-mini, final prompts) on the NVD feed of 2026-11-21: 120,625 protocol-relevant CVEs out of 410,823.
+  Exposure: Shodan, November 2026 (see <a href="exposure.html">Exposure</a> for caveats). KEV: CISA catalog of 2026-04-21.
+  Code and data: <a href="https://github.com/yaaras/ProtoCVE" target="_blank" rel="noopener">github.com/yaaras/ProtoCVE</a>.
+</footer>
 
 <div class="reasoning-modal" id="reasoning-modal" onclick="closeModal(event)">
   <div class="reasoning-content" onclick="event.stopPropagation()">
@@ -623,57 +664,71 @@ const pageSize = 100;
 let sortColumn = 'cve_id';
 let sortDir = 'desc';
 let yearIndex = null;
+let kevSet = new Set();
+let shodan = null;            // docs/shodan.json (null if unavailable)
+const reasoningCache = {};    // year -> {cve: {protocol: reasoning}}
+let listenersBound = false;
+let pendingUrlState = null;
+
+const TRR_LOW = 0.25, TRR_HIGH = 0.75;
+
+function shodanOf(d) { return shodan && shodan.cves[d.cve_id] || null; }
+function fmtInt(n) { return n == null ? '—' : Number(n).toLocaleString(); }
+function fmtPct(x) { return x == null ? '—' : (Math.min(x, 1) * 100).toFixed(1) + '%'; }
+function trrColor(t) { return t < TRR_LOW ? 'var(--accent2, #3fb950)' : t > TRR_HIGH ? 'var(--red, #f85149)' : 'var(--orange, #d29922)'; }
 
 async function loadData() {
   try {
-    // Load year index first
-    const indexResp = await fetch('index.json');
+    const [indexResp, kevResp, shodanResp] = await Promise.all([
+      fetch('index.json'), fetch('kev.json').catch(() => null), fetch('shodan.json').catch(() => null)
+    ]);
     yearIndex = await indexResp.json();
+    if (kevResp && kevResp.ok) kevSet = new Set((await kevResp.json()).vulnerabilities.map(v => v.cveID));
+    if (shodanResp && shodanResp.ok) shodan = await shodanResp.json();
 
-    // Populate year selectors
     const startSel = document.getElementById('year-start');
     const endSel = document.getElementById('year-end');
-    yearIndex.years.forEach(y => {
-      startSel.innerHTML += `<option value="${y.year}">${y.year}</option>`;
-      endSel.innerHTML += `<option value="${y.year}">${y.year}</option>`;
-    });
-    // Default to full range (1999 to current)
+    startSel.innerHTML = endSel.innerHTML = yearIndex.years.map(y => `<option value="${y.year}">${y.year}</option>`).join('');
     const years = yearIndex.years.map(y => y.year);
-    startSel.value = years[0];  // First year (1999)
-    endSel.value = years[years.length - 1];  // Latest year
+    pendingUrlState = readUrlState();
+    startSel.value = (pendingUrlState.from && years.includes(pendingUrlState.from)) ? pendingUrlState.from : years[0];
+    endSel.value = (pendingUrlState.to && years.includes(pendingUrlState.to)) ? pendingUrlState.to : years[years.length - 1];
 
-    // Load default range
     await loadYearRange();
   } catch (e) {
     console.error(e);
     document.getElementById('table-body').innerHTML =
-      '<tr><td colspan="7" class="loading">Failed to load index.json. Make sure data files are in docs/data/.</td></tr>';
+      '<tr><td colspan="9" class="loading">Failed to load index.json. Make sure data files are in docs/data/.</td></tr>';
   }
 }
 
 async function loadYearRange() {
   const startYear = document.getElementById('year-start').value;
   const endYear = document.getElementById('year-end').value;
-
-  document.getElementById('table-body').innerHTML =
-    '<tr><td colspan="7" class="loading">Loading data...</td></tr>';
+  const tbody = document.getElementById('table-body');
+  tbody.innerHTML = '<tr><td colspan="9" class="loading">Loading data...</td></tr>';
 
   const yearsToLoad = yearIndex.years.filter(y => y.year >= startYear && y.year <= endYear);
-
-  allData = [];
-  for (const y of yearsToLoad) {
+  let loaded = 0;
+  // fetch years in parallel, keep index order
+  const parts = await Promise.all(yearsToLoad.map(async y => {
     try {
-      const resp = await fetch(y.file);
-      const data = await resp.json();
-      allData = allData.concat(data);
-      document.getElementById('table-body').innerHTML =
-        `<tr><td colspan="7" class="loading">Loading ${y.year}... (${allData.length.toLocaleString()} CVEs)</td></tr>`;
-    } catch (e) {
-      console.error(`Failed to load ${y.file}:`, e);
-    }
-  }
+      const data = await (await fetch(y.file)).json();
+      loaded += data.length;
+      tbody.innerHTML = `<tr><td colspan="9" class="loading">Loading... (${loaded.toLocaleString()} CVEs)</td></tr>`;
+      return data;
+    } catch (e) { console.error(`Failed to load ${y.file}:`, e); return []; }
+  }));
+  allData = parts.flat();
+  allData.forEach(d => {
+    const s = shodanOf(d);
+    d.shodan_v = s ? s.v : null;
+    d.shodan_t = s ? s.t : null;
+    d.kev = kevSet.has(d.cve_id);
+  });
 
   initFilters();
+  if (pendingUrlState) { applyUrlState(pendingUrlState); pendingUrlState = null; }
   applyFilters();
 }
 
@@ -681,63 +736,37 @@ let selectedProtocols = [];
 let availableProtocols = [];
 
 function initFilters() {
-  // Protocols - collect unique protocols that are in the validated 97 network protocols list
   const allProtos = new Set();
   allData.forEach(d => {
-    if (d.all_protocols) d.all_protocols.forEach(p => {
-      if (isValidatedProtocol(p)) allProtos.add(p);
-    });
+    if (d.all_protocols) d.all_protocols.forEach(p => { if (isValidatedProtocol(p)) allProtos.add(p); });
     else if (d.protocol && isValidatedProtocol(d.protocol)) allProtos.add(d.protocol);
   });
   availableProtocols = [...allProtos].sort();
 
-  // Protocol search dropdown
+  if (listenersBound) return;   // listeners are attached once (re-loading years must not double them)
+  listenersBound = true;
+
   const searchInput = document.getElementById('protocol-search');
   const list = document.getElementById('protocol-list');
+  searchInput.addEventListener('focus', () => { renderProtocolList(''); list.classList.add('active'); });
+  searchInput.addEventListener('input', e => renderProtocolList(e.target.value));
+  document.addEventListener('click', e => { if (!e.target.closest('.protocol-dropdown')) list.classList.remove('active'); });
 
-  searchInput.addEventListener('focus', () => {
-    renderProtocolList('');
-    list.classList.add('active');
-  });
-
-  searchInput.addEventListener('input', (e) => {
-    renderProtocolList(e.target.value);
-  });
-
-  document.addEventListener('click', (e) => {
-    if (!e.target.closest('.protocol-dropdown')) {
-      list.classList.remove('active');
-    }
-  });
-
-  // Pill filters
   document.querySelectorAll('.pill-group .pill').forEach(pill => {
-    pill.addEventListener('click', () => {
-      pill.classList.toggle('active');
-      currentPage = 1;
-      applyFilters();
-    });
+    pill.addEventListener('click', () => { pill.classList.toggle('active'); currentPage = 1; applyFilters(); });
   });
 
-  // Search input
   let searchTimeout;
   document.getElementById('filter-search').addEventListener('input', () => {
     clearTimeout(searchTimeout);
     searchTimeout = setTimeout(() => { currentPage = 1; applyFilters(); }, 300);
   });
 
-  // Sort headers
   document.querySelectorAll('th[data-sort]').forEach(th => {
     th.addEventListener('click', () => {
       const col = th.dataset.sort;
-      if (sortColumn === col) {
-        sortDir = sortDir === 'asc' ? 'desc' : 'asc';
-      } else {
-        sortColumn = col;
-        sortDir = 'asc';
-      }
-      document.querySelectorAll('th').forEach(t => t.classList.remove('sorted-asc', 'sorted-desc'));
-      th.classList.add(sortDir === 'asc' ? 'sorted-asc' : 'sorted-desc');
+      if (sortColumn === col) sortDir = sortDir === 'asc' ? 'desc' : 'asc';
+      else { sortColumn = col; sortDir = (col === 'shodan_v' || col === 'cvss_score') ? 'desc' : 'asc'; }
       applyFilters();
     });
   });
@@ -746,11 +775,11 @@ function initFilters() {
 function renderProtocolList(filter) {
   const list = document.getElementById('protocol-list');
   const filtered = availableProtocols.filter(p =>
-    p.toLowerCase().includes(filter.toLowerCase()) && !selectedProtocols.includes(p)
-  );
+    p.toLowerCase().includes(filter.toLowerCase()) && !selectedProtocols.includes(p));
   list.innerHTML = filtered.map(p =>
-    `<div class="proto-item" onclick="selectProtocol('${p}')">${p}</div>`
+    `<div class="proto-item" data-proto="${escapeHtml(p)}">${escapeHtml(p)}</div>`
   ).join('') || '<div class="proto-item" style="color:var(--text-muted)">No results</div>';
+  list.querySelectorAll('[data-proto]').forEach(el => el.addEventListener('click', () => selectProtocol(el.dataset.proto)));
 }
 
 function selectProtocol(proto) {
@@ -774,8 +803,9 @@ function removeProtocol(proto) {
 function renderSelectedProtocols() {
   const container = document.getElementById('selected-protocols');
   container.innerHTML = selectedProtocols.map(p =>
-    `<span class="proto-tag">${p}<span class="remove" onclick="removeProtocol('${p}')">&times;</span></span>`
+    `<span class="proto-tag">${escapeHtml(p)}<span class="remove" data-proto="${escapeHtml(p)}">&times;</span></span>`
   ).join('');
+  container.querySelectorAll('.remove').forEach(el => el.addEventListener('click', () => removeProtocol(el.dataset.proto)));
 }
 
 function getActivePills(groupId) {
@@ -787,31 +817,26 @@ function applyFilters() {
   const relations = getActivePills('filter-relation');
   const origins = getActivePills('filter-origin');
   const severities = getActivePills('filter-severity');
+  const dataFlags = getActivePills('filter-data');
+  const trrBands = getActivePills('filter-trr');
   const search = document.getElementById('filter-search').value.toLowerCase();
 
   filteredData = allData.filter(d => {
     if (protocols.length && !protocols.some(p => d.all_protocols?.includes(p))) return false;
-    // Check relations in protocol_vector (DR or DP codes)
-    if (relations.length) {
-      const pv = d.protocol_vector || '';
-      const hasRel = relations.some(r => {
-        if (r === 'Directly Related') return pv.includes(':DR.');
-        if (r === 'Dependent') return pv.includes(':DP.');
-        return false;
-      });
-      if (!hasRel) return false;
-    }
-    // Check origins in protocol_vector (IM or LG codes)
-    if (origins.length) {
-      const pv = d.protocol_vector || '';
-      const hasOri = origins.some(o => {
-        if (o === 'Implementation') return pv.includes('.IM');
-        if (o === 'Logic') return pv.includes('.LG');
-        return false;
-      });
-      if (!hasOri) return false;
-    }
+    const pv = d.protocol_vector || '';
+    if (relations.length && !relations.some(r =>
+      (r === 'Directly Related' && pv.includes(':DR.')) || (r === 'Dependent' && pv.includes(':DP.')))) return false;
+    if (origins.length && !origins.some(o =>
+      (o === 'Implementation' && pv.includes('.IM')) || (o === 'Logic' && pv.includes('.LG')))) return false;
     if (severities.length && !severities.includes(d.severity)) return false;
+    if (dataFlags.includes('kev') && !d.kev) return false;
+    if (dataFlags.includes('shodan') && d.shodan_v == null) return false;
+    if (trrBands.length) {
+      if (d.shodan_t == null) return false;
+      const t = d.shodan_t;
+      const band = t < TRR_LOW ? 'low' : t > TRR_HIGH ? 'high' : 'mid';
+      if (!trrBands.includes(band)) return false;
+    }
     if (search) {
       const hay = `${d.cve_id} ${d.vendor || ''} ${d.product || ''} ${d.description || ''}`.toLowerCase();
       if (!hay.includes(search)) return false;
@@ -819,22 +844,28 @@ function applyFilters() {
     return true;
   });
 
-  // Sort
+  const numeric = ['cvss_score', 'shodan_v', 'shodan_t'];
   filteredData.sort((a, b) => {
-    let va = a[sortColumn] ?? '';
-    let vb = b[sortColumn] ?? '';
-    if (sortColumn === 'cvss_score') {
-      va = va || 0; vb = vb || 0;
+    let va = a[sortColumn], vb = b[sortColumn];
+    if (numeric.includes(sortColumn)) {
+      // missing values always last
+      if (va == null && vb == null) return 0;
+      if (va == null) return 1;
+      if (vb == null) return -1;
       return sortDir === 'asc' ? va - vb : vb - va;
     }
-    va = String(va); vb = String(vb);
-    const cmp = va.localeCompare(vb);
+    const cmp = String(va ?? '').localeCompare(String(vb ?? ''), undefined, { numeric: true });
     return sortDir === 'asc' ? cmp : -cmp;
+  });
+  document.querySelectorAll('th[data-sort]').forEach(t => {
+    t.classList.remove('sorted-asc', 'sorted-desc');
+    if (t.dataset.sort === sortColumn) t.classList.add(sortDir === 'asc' ? 'sorted-asc' : 'sorted-desc');
   });
 
   updateStats();
   renderTable();
   renderPagination();
+  writeUrlState();
 }
 
 function updateStats() {
@@ -844,17 +875,9 @@ function updateStats() {
   document.getElementById('stat-protocols').textContent = allProtos.size;
   document.getElementById('stat-related').textContent = allData.filter(d => d.protocol_vector?.includes(':DR.')).length.toLocaleString();
   document.getElementById('stat-dependent').textContent = allData.filter(d => d.protocol_vector?.includes(':DP.') && !d.protocol_vector?.includes(':DR.')).length.toLocaleString();
+  document.getElementById('stat-kev').textContent = allData.filter(d => d.kev).length.toLocaleString();
+  document.getElementById('stat-shodan').textContent = allData.filter(d => d.shodan_v != null).length.toLocaleString();
   document.getElementById('stat-filtered').textContent = filteredData.length.toLocaleString();
-}
-
-function relationTag(rel) {
-  const cls = { 'Directly Related': 'tag-related', 'Dependent': 'tag-dependent', Unrelated: 'tag-unrelated' }[rel] || 'tag-unknown';
-  return `<span class="tag ${cls}">${rel}</span>`;
-}
-
-function originTag(orig) {
-  const cls = { Implementation: 'tag-implementation', Logic: 'tag-logic', Unknown: 'tag-unknown' }[orig] || 'tag-unknown';
-  return `<span class="tag ${cls}">${orig}</span>`;
 }
 
 function severityClass(sev) {
@@ -863,79 +886,114 @@ function severityClass(sev) {
 
 function formatPV(pv) {
   if (!pv) return '—';
-  // Parse PV:1.0/DNS:DR.IM&HTTP:DP.LG format
   const match = pv.match(/^PV:[\d.]+\/(.+)$/);
-  if (!match) return pv;
-
-  const entries = match[1].split('&');
-  return entries.map(entry => {
+  if (!match) return escapeHtml(pv);
+  return match[1].split('&').map(entry => {
     const [proto, codes] = entry.split(':');
-    if (!codes) return `<span class="tag tag-protocol">${proto}</span>`;
+    if (!codes) return `<span class="tag tag-protocol">${escapeHtml(proto)}</span>`;
     const [rel, ori] = codes.split('.');
     const relClass = rel === 'DR' ? 'tag-related' : rel === 'DP' ? 'tag-dependent' : 'tag-unknown';
     const oriClass = ori === 'LG' ? 'tag-logic' : ori === 'IM' ? 'tag-implementation' : 'tag-unknown';
     const relLabel = rel === 'DR' ? 'Direct' : rel === 'DP' ? 'Dependent' : rel;
     const oriLabel = ori === 'LG' ? 'Logic' : ori === 'IM' ? 'Impl' : ori;
-    return `<span class="tag tag-protocol">${proto}</span><span class="tag ${relClass}">${relLabel}</span><span class="tag ${oriClass}">${oriLabel}</span>`;
-  }).join(' <span class="pv-op">&</span> ');
+    return `<span class="tag tag-protocol">${escapeHtml(proto)}</span><span class="tag ${relClass}">${relLabel}</span><span class="tag ${oriClass}">${oriLabel}</span>`;
+  }).join(' <span class="pv-op">&amp;</span> ');
 }
+
+function trrCell(t) {
+  if (t == null) return '<span style="color:var(--text-muted)">—</span>';
+  const w = Math.min(t, 1) * 100;
+  return `<span class="trr-bar"><span style="width:${w}%;background:${trrColor(t)}"></span></span>${fmtPct(t)}`;
+}
+
+function cleanField(v) { return v && v !== 'n/a' ? escapeHtml(v) : '—'; }
 
 function renderTable() {
   const tbody = document.getElementById('table-body');
   const start = (currentPage - 1) * pageSize;
   const page = filteredData.slice(start, start + pageSize);
-
   if (page.length === 0) {
-    tbody.innerHTML = '<tr><td colspan="7" class="loading">No matching CVEs found.</td></tr>';
+    tbody.innerHTML = '<tr><td colspan="9" class="loading">No matching CVEs found.</td></tr>';
     return;
   }
-
   tbody.innerHTML = page.map((d, i) => `
-    <tr onclick="showReasoning(${start + i})" style="cursor:pointer">
-      <td class="cve-id"><a href="https://nvd.nist.gov/vuln/detail/${d.cve_id}" target="_blank" onclick="event.stopPropagation()">${d.cve_id}</a></td>
+    <tr data-idx="${start + i}" style="cursor:pointer">
+      <td class="cve-id"><a href="https://nvd.nist.gov/vuln/detail/${d.cve_id}" target="_blank" rel="noopener">${d.cve_id}</a>${d.kev ? '<span class="kev-badge" title="CISA Known Exploited Vulnerability">KEV</span>' : ''}</td>
       <td class="pv-cell">${formatPV(d.protocol_vector)}</td>
-      <td class="${severityClass(d.severity)}">${d.severity || '—'}</td>
+      <td class="${severityClass(d.severity)}">${escapeHtml(d.severity || '') || '—'}</td>
       <td>${d.cvss_score != null ? d.cvss_score : '—'}</td>
-      <td class="vendor-cell" title="${escapeHtml(d.vendor || '')}">${d.vendor && d.vendor !== 'n/a' ? d.vendor : '—'}</td>
-      <td class="product-cell" title="${escapeHtml(d.product || '')}">${d.product && d.product !== 'n/a' ? d.product : '—'}</td>
+      <td class="num-cell">${d.shodan_v != null ? fmtInt(d.shodan_v) : '<span style="color:var(--text-muted)">—</span>'}</td>
+      <td class="trr-cell">${trrCell(d.shodan_t)}</td>
+      <td class="vendor-cell" title="${escapeHtml(d.vendor || '')}">${cleanField(d.vendor)}</td>
+      <td class="product-cell" title="${escapeHtml(d.product || '')}">${cleanField(d.product)}</td>
       <td class="desc-cell" title="${escapeHtml(d.description || '')}">${escapeHtml(d.description || '') || '—'}</td>
-    </tr>
-  `).join('');
+    </tr>`).join('');
+  tbody.querySelectorAll('tr[data-idx]').forEach(tr => tr.addEventListener('click', e => {
+    if (e.target.closest('a')) return;
+    showReasoning(Number(tr.dataset.idx));
+  }));
 }
 
 function escapeHtml(text) {
   const div = document.createElement('div');
-  div.textContent = text;
-  return div.innerHTML;
+  div.textContent = text == null ? '' : String(text);
+  return div.innerHTML.replace(/"/g, '&quot;');
 }
 
-function showReasoning(index) {
+async function loadReasoning(d) {
+  if (d.reasoning) return { [d.protocol || 'All']: d.reasoning };    // older data files keep reasoning inline
+  const year = d.cve_id.split('-')[1];
+  const entry = yearIndex.years.find(y => y.year === year);
+  if (!entry || !entry.reasoning_file) return null;
+  if (!reasoningCache[year]) reasoningCache[year] = fetch(entry.reasoning_file).then(r => r.json());
+  return (await reasoningCache[year])[d.cve_id] || null;
+}
+
+function shodanSection(d) {
+  const s = shodanOf(d);
+  if (!s) return '<br><br><strong>Shodan exposure:</strong> <span style="color:var(--text-muted)">not measured (Shodan does not tag this CVE, or its protocol has no Internet-facing service).</span>';
+  const rows = s.p.map(([proto, v, e, t, method, filter]) => `
+    <tr><td>${escapeHtml(proto)}</td><td class="num">${fmtInt(v)}</td><td class="num">${fmtInt(e)}</td>
+    <td class="num">${fmtPct(t)}</td><td>${method === 'native' ? 'service probe' : 'port'} <code>${escapeHtml(filter || '')}</code></td></tr>`).join('');
+  return `<br><br><strong>Shodan exposure (November 2026):</strong> ${fmtInt(s.v)} vulnerable host observations,
+    ${fmtInt(s.e)} expose the affected protocol (TRR ${fmtPct(s.t)}).
+    <table class="shodan-table"><thead><tr><th>Protocol</th><th>Vulnerable</th><th>Exposed</th><th>TRR</th><th>Detection</th></tr></thead>
+    <tbody>${rows}</tbody></table>
+    <div style="color:var(--text-muted);font-size:0.75rem;margin-top:0.3rem">Banner-level counts; see <a href="exposure.html#caveats">measurement caveats</a>.</div>`;
+}
+
+async function showReasoning(index) {
   const d = filteredData[index];
-  document.getElementById('modal-cve-id').textContent = d.cve_id;
+  document.getElementById('modal-cve-id').innerHTML = `${d.cve_id}${d.kev ? ' <span class="kev-badge">KEV</span>' : ''}`;
   document.getElementById('modal-meta').innerHTML = `
-    <strong>Protocol Vector:</strong> <code>${d.protocol_vector || 'N/A'}</code>
-    <br>
-    <strong>Formatted:</strong> ${formatPV(d.protocol_vector)}
+    <strong>Protocol Vector:</strong> <code>${escapeHtml(d.protocol_vector || 'N/A')}</code>
+    <br><strong>Formatted:</strong> ${formatPV(d.protocol_vector)}
     <br><br>
-    <strong>Severity:</strong> <span class="${severityClass(d.severity)}">${d.severity || 'N/A'}</span>
+    <strong>Severity:</strong> <span class="${severityClass(d.severity)}">${escapeHtml(d.severity || 'N/A')}</span>
     ${d.cvss_score != null ? `(${d.cvss_score})` : ''} &nbsp;|&nbsp;
-    <strong>Vendor:</strong> ${d.vendor || 'N/A'} &nbsp;|&nbsp;
-    <strong>Product:</strong> ${d.product || 'N/A'} &nbsp;|&nbsp;
-    <strong>CWE:</strong> ${d.cwe_id || 'N/A'}
+    <strong>Vendor:</strong> ${escapeHtml(d.vendor || 'N/A')} &nbsp;|&nbsp;
+    <strong>Product:</strong> ${escapeHtml(d.product || 'N/A')} &nbsp;|&nbsp;
+    <strong>CWE:</strong> ${escapeHtml(d.cwe_id || 'N/A')}
     <br><br><strong>Description:</strong><br>${escapeHtml(d.description || 'N/A')}
-  `;
-  document.getElementById('modal-reasoning').innerHTML = d.reasoning
-    ? `<strong>LLM Reasoning:</strong><br>${escapeHtml(d.reasoning)}`
-    : '<em>No reasoning available for this classification.</em>';
+    ${shodanSection(d)}`;
+  const box = document.getElementById('modal-reasoning');
+  box.innerHTML = '<em>Loading reasoning...</em>';
   document.getElementById('reasoning-modal').classList.add('active');
-}
-
-function closeModal(e) {
-  if (e.target === document.getElementById('reasoning-modal')) {
-    document.getElementById('reasoning-modal').classList.remove('active');
+  try {
+    const r = await loadReasoning(d);
+    if (filteredData[index] !== d) return;
+    box.innerHTML = r && Object.keys(r).length
+      ? '<strong>LLM Reasoning:</strong>' + Object.entries(r).map(([proto, text]) =>
+          `<div class="proto-reasoning"><span class="proto-name">${escapeHtml(proto)}:</span> ${escapeHtml(text)}</div>`).join('')
+      : '<em>No reasoning available for this classification.</em>';
+  } catch (e) {
+    box.innerHTML = '<em>Could not load reasoning.</em>';
   }
 }
 
+function closeModal(e) {
+  if (e.target === document.getElementById('reasoning-modal')) document.getElementById('reasoning-modal').classList.remove('active');
+}
 document.addEventListener('keydown', e => {
   if (e.key === 'Escape') document.getElementById('reasoning-modal').classList.remove('active');
 });
@@ -943,16 +1001,13 @@ document.addEventListener('keydown', e => {
 function renderPagination() {
   const totalPages = Math.ceil(filteredData.length / pageSize);
   const pag = document.getElementById('pagination');
-
   if (totalPages <= 1) { pag.innerHTML = ''; return; }
-
   pag.innerHTML = `
     <button ${currentPage <= 1 ? 'disabled' : ''} onclick="goPage(1)">First</button>
     <button ${currentPage <= 1 ? 'disabled' : ''} onclick="goPage(${currentPage - 1})">Prev</button>
     <span class="page-info">Page ${currentPage} of ${totalPages}</span>
     <button ${currentPage >= totalPages ? 'disabled' : ''} onclick="goPage(${currentPage + 1})">Next</button>
-    <button ${currentPage >= totalPages ? 'disabled' : ''} onclick="goPage(${totalPages})">Last</button>
-  `;
+    <button ${currentPage >= totalPages ? 'disabled' : ''} onclick="goPage(${totalPages})">Last</button>`;
 }
 
 function goPage(n) {
@@ -970,6 +1025,68 @@ function resetFilters() {
   document.getElementById('protocol-search').value = '';
   currentPage = 1;
   applyFilters();
+}
+
+// ---- shareable URL state (?proto=DNS,SSH&rel=DR&orig=LG&sev=HIGH&data=kev&trr=low&q=bind&from=2020&to=2026&sort=shodan_v:desc)
+const PILL_PARAMS = { rel: 'filter-relation', orig: 'filter-origin', sev: 'filter-severity', data: 'filter-data', trr: 'filter-trr' };
+const REL_CODES = { DR: 'Directly Related', DP: 'Dependent' }, ORIG_CODES = { IM: 'Implementation', LG: 'Logic' };
+
+function readUrlState() {
+  const q = new URLSearchParams(location.search);
+  const st = {};
+  for (const k of ['proto', 'q', 'from', 'to', 'sort', ...Object.keys(PILL_PARAMS)]) if (q.get(k)) st[k] = q.get(k);
+  return st;
+}
+
+function applyUrlState(st) {
+  if (st.proto) { selectedProtocols = st.proto.split(',').filter(p => availableProtocols.includes(p)); renderSelectedProtocols(); }
+  if (st.q) document.getElementById('filter-search').value = st.q;
+  for (const [k, group] of Object.entries(PILL_PARAMS)) {
+    if (!st[k]) continue;
+    const vals = st[k].split(',').map(v => k === 'rel' ? (REL_CODES[v] || v) : k === 'orig' ? (ORIG_CODES[v] || v) : v);
+    document.querySelectorAll(`#${group} .pill`).forEach(p => p.classList.toggle('active', vals.includes(p.dataset.value)));
+  }
+  if (st.sort) { const [c, dir] = st.sort.split(':'); sortColumn = c; sortDir = dir === 'asc' ? 'asc' : 'desc'; }
+}
+
+function writeUrlState() {
+  const q = new URLSearchParams();
+  if (selectedProtocols.length) q.set('proto', selectedProtocols.join(','));
+  const search = document.getElementById('filter-search').value;
+  if (search) q.set('q', search);
+  for (const [k, group] of Object.entries(PILL_PARAMS)) {
+    let vals = getActivePills(group);
+    if (k === 'rel') vals = vals.map(v => v === 'Directly Related' ? 'DR' : 'DP');
+    if (k === 'orig') vals = vals.map(v => v === 'Logic' ? 'LG' : 'IM');
+    if (vals.length) q.set(k, vals.join(','));
+  }
+  const years = yearIndex.years.map(y => y.year);
+  const from = document.getElementById('year-start').value, to = document.getElementById('year-end').value;
+  if (from !== years[0]) q.set('from', from);
+  if (to !== years[years.length - 1]) q.set('to', to);
+  if (!(sortColumn === 'cve_id' && sortDir === 'desc')) q.set('sort', `${sortColumn}:${sortDir}`);
+  const qs = q.toString();
+  history.replaceState(null, '', qs ? `?${qs}` : location.pathname);
+}
+
+// ---- CSV export of the filtered rows
+function exportCSV() {
+  const cols = ['cve_id', 'protocol_vector', 'all_protocols', 'predicted_relation', 'predicted_origin', 'severity', 'cvss_score',
+                'kev', 'shodan_vuln_hosts', 'shodan_exposed_hosts', 'shodan_trr', 'vendor', 'product', 'cwe_id', 'description'];
+  const esc = v => { const s = v == null ? '' : String(v); return /[",\n]/.test(s) ? `"${s.replace(/"/g, '""')}"` : s; };
+  const lines = [cols.join(',')];
+  for (const d of filteredData) {
+    const s = shodanOf(d);
+    const row = { ...d, all_protocols: (d.all_protocols || []).join(';'), kev: d.kev ? 'yes' : '',
+                  shodan_vuln_hosts: s ? s.v : '', shodan_exposed_hosts: s ? s.e : '', shodan_trr: s && s.t != null ? s.t : '' };
+    lines.push(cols.map(c => esc(row[c])).join(','));
+  }
+  const blob = new Blob([lines.join('\n')], { type: 'text/csv' });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = `protocve_${filteredData.length}_cves.csv`;
+  a.click();
+  URL.revokeObjectURL(a.href);
 }
 
 loadData();
