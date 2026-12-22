@@ -360,6 +360,8 @@
       opacity: 1;
     }
 
+    a.tag-protocol { text-decoration: none; }
+    a.tag-protocol:hover { filter: brightness(1.3); }
     .trr-cell { white-space: nowrap; font-variant-numeric: tabular-nums; }
     .trr-bar { display: inline-block; width: 48px; height: 6px; background: var(--border); border-radius: 3px; margin-right: 6px; vertical-align: middle; overflow: hidden; }
     .trr-bar > span { display: block; height: 100%; }
@@ -530,6 +532,7 @@
 <nav>
   <a href="index.html" class="active">CVE Explorer</a>
   <a href="stats.html">Statistics</a>
+  <a href="protocol.html">Protocols</a>
   <a href="exposure.html">Exposure (Shodan)</a>
 </nav>
 
@@ -896,7 +899,7 @@ function formatPV(pv) {
     const oriClass = ori === 'LG' ? 'tag-logic' : ori === 'IM' ? 'tag-implementation' : 'tag-unknown';
     const relLabel = rel === 'DR' ? 'Direct' : rel === 'DP' ? 'Dependent' : rel;
     const oriLabel = ori === 'LG' ? 'Logic' : ori === 'IM' ? 'Impl' : ori;
-    return `<span class="tag tag-protocol">${escapeHtml(proto)}</span><span class="tag ${relClass}">${relLabel}</span><span class="tag ${oriClass}">${oriLabel}</span>`;
+    return `<a class="tag tag-protocol" href="protocol.html?p=${encodeURIComponent(proto)}" title="Protocol page">${escapeHtml(proto)}</a><span class="tag ${relClass}">${relLabel}</span><span class="tag ${oriClass}">${oriLabel}</span>`;
   }).join(' <span class="pv-op">&amp;</span> ');
 }
 

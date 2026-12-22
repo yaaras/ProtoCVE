@@ -260,6 +260,20 @@
     .year-chart canvas { width: 100%; height: 100%; }
 
     .loading { text-align: center; padding: 4rem; color: var(--text-muted); }
+    .filterbar { display: flex; flex-wrap: wrap; gap: 1rem 1.5rem; align-items: flex-end; background: var(--surface); border: 1px solid var(--border); border-radius: 8px; padding: 0.9rem 1.1rem; margin-bottom: 1.5rem; }
+    .fgroup { display: flex; flex-direction: column; gap: 0.35rem; }
+    .fgroup label { font-size: 0.7rem; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.05em; }
+    .fgroup select, .fgroup input { background: var(--bg); border: 1px solid var(--border); color: var(--text); padding: 0.35rem 0.5rem; border-radius: 6px; font-size: 0.85rem; }
+    .fgroup .row { display: flex; align-items: center; }
+    .muted { color: var(--text-muted); font-size: 0.8rem; margin: 0 0.3rem; }
+    .pills { display: flex; gap: 0.35rem; }
+    .pills button, .resetbtn { background: var(--bg); border: 1px solid var(--border); color: var(--text-muted); padding: 0.3rem 0.65rem; border-radius: 999px; font-size: 0.8rem; cursor: pointer; }
+    .pills button.on { background: rgba(88,166,255,0.15); border-color: var(--accent); color: var(--accent); }
+    .resetbtn { border-radius: 6px; }
+    .showing { flex-basis: 100%; flex-direction: row; color: var(--text-muted); font-size: 0.85rem; border-top: 1px solid var(--border); padding-top: 0.6rem; display: block; }
+    .showing b { color: var(--text); }
+    .bar-label a { color: inherit; text-decoration: none; }
+    .bar-label a:hover { color: var(--accent); }
   </style>
 </head>
 <body>
@@ -267,6 +281,7 @@
 <nav>
   <a href="index.html">CVE Explorer</a>
   <a href="stats.html" class="active">Statistics</a>
+  <a href="protocol.html">Protocols</a>
   <a href="exposure.html">Exposure (Shodan)</a>
 </nav>
 
@@ -276,6 +291,22 @@
 </header>
 
 <div class="content">
+  <div class="filterbar" id="filterbar">
+    <div class="fgroup"><label>Years</label>
+      <div class="row"><select id="f-from"></select><span class="muted">to</span><select id="f-to"></select></div></div>
+    <div class="fgroup"><label>Protocol</label>
+      <input id="f-proto" list="proto-list" placeholder="any" autocomplete="off"><datalist id="proto-list"></datalist></div>
+    <div class="fgroup"><label>Relation</label><div class="pills" id="f-rel">
+      <button data-v="DR">Direct</button><button data-v="DP">Dependent</button></div></div>
+    <div class="fgroup"><label>Origin</label><div class="pills" id="f-orig">
+      <button data-v="IM">Implementation</button><button data-v="LG">Logic</button></div></div>
+    <div class="fgroup"><label>Severity</label><div class="pills" id="f-sev">
+      <button data-v="CRITICAL">Critical</button><button data-v="HIGH">High</button><button data-v="MEDIUM">Medium</button><button data-v="LOW">Low</button></div></div>
+    <div class="fgroup"><label>Data</label><div class="pills" id="f-data"><button data-v="kev">In KEV</button></div></div>
+    <div class="fgroup"><label>&nbsp;</label><button class="resetbtn" id="f-reset">Reset</button></div>
+    <div class="fgroup showing" id="f-showing"></div>
+  </div>
+
   <div class="stats-grid">
     <div class="stat-card"><div class="label">Total CVEs</div><div class="value blue" id="stat-cves">-</div></div>
     <div class="stat-card"><div class="label">Protocols</div><div class="value" id="stat-protos">-</div></div>
@@ -361,14 +392,86 @@ async function loadData() {
       document.getElementById('header-subtitle').textContent = `Loading... ${data.length.toLocaleString()} CVEs`;
     }
 
-    renderStats();
+    initStatsFilters();
   } catch (e) {
     console.error(e);
     document.getElementById('header-subtitle').textContent = 'Failed to load data';
   }
 }
 
-function renderStats() {
+function escH(t) { const d = document.createElement('div'); d.textContent = t == null ? '' : String(t); return d.innerHTML.replace(/"/g, '&quot;'); }
+
+// ---- filters (kept in the URL: ?from=2020&to=2026&proto=DNS&rel=DR&orig=LG&sev=HIGH&data=kev)
+const F_PILLS = { rel: 'f-rel', orig: 'f-orig', sev: 'f-sev', data: 'f-data' };
+function initStatsFilters() {
+  const years = [...new Set(data.map(d => d.cve_id.split('-')[1]))].sort();
+  const from = document.getElementById('f-from'), to = document.getElementById('f-to');
+  from.innerHTML = to.innerHTML = years.map(y => `<option>${y}</option>`).join('');
+  from.value = years[0]; to.value = years[years.length - 1];
+  const counts = {};
+  data.forEach(d => (d.all_protocols || []).forEach(p => counts[p] = (counts[p] || 0) + 1));
+  document.getElementById('proto-list').innerHTML = Object.entries(counts).sort((a, b) => b[1] - a[1])
+    .map(([p, c]) => `<option value="${escH(p)}">${c.toLocaleString()} CVEs</option>`).join('');
+  const q = new URLSearchParams(location.search);
+  if (q.get('from') && years.includes(q.get('from'))) from.value = q.get('from');
+  if (q.get('to') && years.includes(q.get('to'))) to.value = q.get('to');
+  if (q.get('proto')) document.getElementById('f-proto').value = q.get('proto');
+  for (const [k, id] of Object.entries(F_PILLS)) {
+    const vals = (q.get(k) || '').split(',');
+    document.querySelectorAll(`#${id} button`).forEach(b => {
+      b.classList.toggle('on', vals.includes(b.dataset.v));
+      b.addEventListener('click', () => { b.classList.toggle('on'); applyStatsFilters(); });
+    });
+  }
+  from.addEventListener('change', applyStatsFilters);
+  to.addEventListener('change', applyStatsFilters);
+  document.getElementById('f-proto').addEventListener('change', applyStatsFilters);
+  document.getElementById('f-reset').addEventListener('click', () => {
+    from.value = years[0]; to.value = years[years.length - 1];
+    document.getElementById('f-proto').value = '';
+    document.querySelectorAll('.pills button.on').forEach(b => b.classList.remove('on'));
+    applyStatsFilters();
+  });
+  window.__years = years;
+  applyStatsFilters();
+}
+
+function onPills(id) { return [...document.querySelectorAll(`#${id} button.on`)].map(b => b.dataset.v); }
+
+function applyStatsFilters() {
+  const from = document.getElementById('f-from').value, to = document.getElementById('f-to').value;
+  const proto = document.getElementById('f-proto').value.trim();
+  const rel = onPills('f-rel'), orig = onPills('f-orig'), sev = onPills('f-sev'), dat = onPills('f-data');
+  const rows = data.filter(d => {
+    const y = d.cve_id.split('-')[1];
+    if (y < from || y > to) return false;
+    if (proto && !(d.all_protocols || []).includes(proto)) return false;
+    const pv = d.protocol_vector || '';
+    if (rel.length && !rel.some(r => pv.includes(`:${r}.`))) return false;
+    if (orig.length && !orig.some(o => pv.includes(`.${o}`))) return false;
+    if (sev.length && !sev.includes(d.severity)) return false;
+    if (dat.includes('kev') && !kevSet.has(d.cve_id)) return false;
+    return true;
+  });
+  const q = new URLSearchParams();
+  const years = window.__years;
+  if (from !== years[0]) q.set('from', from);
+  if (to !== years[years.length - 1]) q.set('to', to);
+  if (proto) q.set('proto', proto);
+  if (rel.length) q.set('rel', rel.join(','));
+  if (orig.length) q.set('orig', orig.join(','));
+  if (sev.length) q.set('sev', sev.join(','));
+  if (dat.length) q.set('data', dat.join(','));
+  history.replaceState(null, '', q.toString() ? `?${q}` : location.pathname);
+  const explorer = `index.html?${q.toString()}`;
+  document.getElementById('f-showing').innerHTML = `Showing <b>${rows.length.toLocaleString()}</b> of ${data.length.toLocaleString()} CVEs`
+    + (proto ? ` &middot; <a href="protocol.html?p=${encodeURIComponent(proto)}" style="color:var(--accent)">${escH(proto)} page</a>` : '')
+    + ` &middot; <a href="${explorer}" style="color:var(--accent)">open in explorer</a>`;
+  renderStats(rows);
+}
+
+function renderStats(rows) {
+  const data = rows;   // charts below use the filtered rows
   const total = data.length;
   const allProtos = new Set();
   data.forEach(d => { if (d.all_protocols) d.all_protocols.forEach(p => allProtos.add(p)); });
@@ -427,7 +530,7 @@ function renderStats() {
   // Top protocols
   document.getElementById('chart-protocols').innerHTML = topProtos.map(([p, c], i) => `
     <div class="bar-row">
-      <span class="bar-label">${p}</span>
+      <span class="bar-label"><a href="protocol.html?p=${encodeURIComponent(p)}">${escH(p)}</a></span>
       <div class="bar-track"><div class="bar-fill" style="width:${c/maxProto*100}%;background:${COLORS[i].bg}">${c > maxProto*0.08 ? c.toLocaleString() : ''}</div></div>
       <span class="bar-count">${c.toLocaleString()}</span>
     </div>
@@ -442,13 +545,13 @@ function renderStats() {
         const pct = (c / total * 100).toFixed(1);
         return `
           <div class="bar-row">
-            <span class="bar-label">${p}</span>
+            <span class="bar-label"><a href="protocol.html?p=${encodeURIComponent(p)}">${escH(p)}</a></span>
             <div class="bar-track"><div class="bar-fill" style="width:${c/maxKev*100}%;background:var(--red)">${c}</div></div>
             <span class="bar-count">${c} (${pct}%)</span>
           </div>
         `;
       }).join('')
-    : '<div style="color:var(--text-muted)">No KEV data</div>';
+    : '<div style="color:var(--text-muted)">No KEV CVEs match the current filters.</div>';
 
   // Relationship
   document.getElementById('chart-relation').innerHTML = [
@@ -457,8 +560,8 @@ function renderStats() {
   ].map(([label, count, color]) => `
     <div class="bar-row">
       <span class="bar-label" style="width:95px">${label}</span>
-      <div class="bar-track"><div class="bar-fill" style="width:${count/Math.max(drCount,dpCount)*100}%;background:${color}">${count.toLocaleString()}</div></div>
-      <span class="bar-count">${(count/total*100).toFixed(1)}%</span>
+      <div class="bar-track"><div class="bar-fill" style="width:${count/Math.max(drCount,dpCount,1)*100}%;background:${color}">${count.toLocaleString()}</div></div>
+      <span class="bar-count">${total ? (count/total*100).toFixed(1) : '0.0'}%</span>
     </div>
   `).join('');
 
@@ -469,8 +572,8 @@ function renderStats() {
   ].map(([label, count, color]) => `
     <div class="bar-row">
       <span class="bar-label" style="width:95px">${label}</span>
-      <div class="bar-track"><div class="bar-fill" style="width:${count/Math.max(implCount,logicCount)*100}%;background:${color}">${count.toLocaleString()}</div></div>
-      <span class="bar-count">${(count/total*100).toFixed(1)}%</span>
+      <div class="bar-track"><div class="bar-fill" style="width:${count/Math.max(implCount,logicCount,1)*100}%;background:${color}">${count.toLocaleString()}</div></div>
+      <span class="bar-count">${total ? (count/total*100).toFixed(1) : '0.0'}%</span>
     </div>
   `).join('');
 
@@ -484,7 +587,8 @@ function renderYearChart(years) {
   const sortedYears = Object.entries(years).sort((a, b) => a[0] - b[0]);
   const labels = sortedYears.map(y => y[0]);
   const values = sortedYears.map(y => y[1]);
-  const maxVal = Math.max(...values);
+  const maxVal = Math.max(1, ...values);
+  if (values.length === 1) { labels.push(labels[0]); values.push(values[0]); }   // draw a flat line for a single year
 
   const rect = canvas.parentElement.getBoundingClientRect();
   canvas.width = rect.width * 2;
@@ -498,6 +602,7 @@ function renderYearChart(years) {
 
   ctx.fillStyle = '#161b22';
   ctx.fillRect(0, 0, w, h);
+  if (!sortedYears.length) { ctx.fillStyle = '#8b949e'; ctx.font = '12px sans-serif'; ctx.textAlign = 'center'; ctx.fillText('No CVEs match the filters', w / 2, h / 2); return; }
 
   ctx.strokeStyle = '#30363d';
   ctx.lineWidth = 1;
@@ -595,17 +700,17 @@ function renderTreemap(topProtos, hierarchy, kevProtocols, protocols) {
             if (!pRect || pRect.w < 15 || pRect.h < 12) return '';
             const showLabel = pRect.w > 25 && pRect.h > 14;
             return `<div class="tm-product" style="left:${pRect.x}px;top:${pRect.y}px;width:${pRect.w}px;height:${pRect.h}px"
-                        data-product="${prod}" data-count="${cnt}">
-                      ${showLabel ? `<span>${prod.substring(0, Math.floor(pRect.w / 5))}</span>` : ''}
+                        data-product="${escH(prod)}" data-count="${cnt}">
+                      ${showLabel ? `<span>${escH(prod.substring(0, Math.floor(pRect.w / 5)))}</span>` : ''}
                     </div>`;
           }).join('');
         }
 
         vendorsHtml += `
           <div class="tm-vendor" style="left:${vr.x}px;top:${vr.y}px;width:${vr.w}px;height:${vr.h}px"
-               data-vendor="${vData.vendor}" data-vcount="${vData.count}" data-proto="${pData.proto}">
+               data-vendor="${escH(vData.vendor)}" data-vcount="${vData.count}" data-proto="${escH(pData.proto)}">
             <div class="tm-vendor-header">
-              <span>${vData.vendor.substring(0, Math.floor(vr.w / 6))}</span>
+              <span>${escH(vData.vendor.substring(0, Math.floor(vr.w / 6)))}</span>
               <span class="v-count">${vData.count}</span>
             </div>
             <div class="tm-products">${prodsHtml}</div>
@@ -626,7 +731,8 @@ function renderTreemap(topProtos, hierarchy, kevProtocols, protocols) {
 
   container.innerHTML = html;
 
-  // Tooltip handlers
+  if (container.dataset.bound) return;   // listeners survive re-renders
+  container.dataset.bound = '1';
   container.addEventListener('mousemove', (e) => {
     const proto = e.target.closest('.tm-protocol');
     const vendor = e.target.closest('.tm-vendor');
@@ -638,10 +744,10 @@ function renderTreemap(topProtos, hierarchy, kevProtocols, protocols) {
       const vendorName = vendor.dataset.vendor;
       const protoName = proto.dataset.proto;
       tooltip.innerHTML = `
-        <h4>${prodName}</h4>
+        <h4>${escH(prodName)}</h4>
         <div class="tt-row"><span class="tt-label">CVEs:</span><span class="tt-value">${prodCount}</span></div>
-        <div class="tt-row"><span class="tt-label">Vendor:</span><span class="tt-value">${vendorName}</span></div>
-        <div class="tt-row"><span class="tt-label">Protocol:</span><span class="tt-value">${protoName}</span></div>
+        <div class="tt-row"><span class="tt-label">Vendor:</span><span class="tt-value">${escH(vendorName)}</span></div>
+        <div class="tt-row"><span class="tt-label">Protocol:</span><span class="tt-value">${escH(protoName)}</span></div>
       `;
       showTooltip(e);
     } else if (vendor && proto) {
@@ -649,9 +755,9 @@ function renderTreemap(topProtos, hierarchy, kevProtocols, protocols) {
       const vCount = vendor.dataset.vcount;
       const protoName = vendor.dataset.proto;
       tooltip.innerHTML = `
-        <h4>${vendorName}</h4>
+        <h4>${escH(vendorName)}</h4>
         <div class="tt-row"><span class="tt-label">CVEs:</span><span class="tt-value">${vCount}</span></div>
-        <div class="tt-row"><span class="tt-label">Protocol:</span><span class="tt-value">${protoName}</span></div>
+        <div class="tt-row"><span class="tt-label">Protocol:</span><span class="tt-value">${escH(protoName)}</span></div>
       `;
       showTooltip(e);
     } else if (proto && e.target.classList.contains('tm-protocol-header')) {
@@ -659,7 +765,7 @@ function renderTreemap(topProtos, hierarchy, kevProtocols, protocols) {
       const count = proto.dataset.count;
       const kev = proto.dataset.kev;
       tooltip.innerHTML = `
-        <h4>${protoName}</h4>
+        <h4>${escH(protoName)}</h4>
         <div class="tt-row"><span class="tt-label">Total CVEs:</span><span class="tt-value">${parseInt(count).toLocaleString()}</span></div>
         <div class="tt-row"><span class="tt-label">In KEV:</span><span class="tt-value" style="color:var(--red)">${kev}</span></div>
       `;
