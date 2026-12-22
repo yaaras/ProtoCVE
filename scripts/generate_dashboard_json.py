@@ -70,6 +70,12 @@ def main():
     parser.add_argument(
         "--docs-dir", default="docs", help="Docs directory for yearly files"
     )
+    parser.add_argument(
+        "--split-reasoning",
+        action="store_true",
+        help="Keep reasoning out of the yearly files; write per-protocol reasoning to data/reasoning_<year>.json "
+        "(loaded by the dashboard on demand)",
+    )
     args = parser.parse_args()
 
     # Load CVE metadata from input file if provided
@@ -115,6 +121,7 @@ def main():
     # Load Phase 2 results and group by CVE
     cve_protocols = defaultdict(list)
     cve_reasonings = {}
+    cve_reasonings_by_proto = defaultdict(dict)
 
     with open(args.pass2, encoding="utf-8") as f:
         reader = csv.DictReader(f)
@@ -137,6 +144,9 @@ def main():
                     "origin": origin,
                 }
             )
+
+            if reasoning and protocol not in cve_reasonings_by_proto[cve_id]:
+                cve_reasonings_by_proto[cve_id][protocol] = reasoning
 
             # Keep first non-empty reasoning
             if reasoning and cve_id not in cve_reasonings:
@@ -205,15 +215,15 @@ def main():
         for year in sorted(by_year.keys()):
             year_records = by_year[year]
             year_file = data_dir / f"cves_{year}.json"
+            entry = {"year": year, "count": len(year_records), "file": f"data/cves_{year}.json"}
+            if args.split_reasoning:
+                with open(data_dir / f"reasoning_{year}.json", "w", encoding="utf-8") as f:
+                    json.dump({r["cve_id"]: cve_reasonings_by_proto.get(r["cve_id"], {}) for r in year_records}, f)
+                year_records = [{k: v for k, v in r.items() if k != "reasoning"} for r in year_records]
+                entry["reasoning_file"] = f"data/reasoning_{year}.json"
             with open(year_file, "w", encoding="utf-8") as f:
                 json.dump(year_records, f)
-            years_index.append(
-                {
-                    "year": year,
-                    "count": len(year_records),
-                    "file": f"data/cves_{year}.json",
-                }
-            )
+            years_index.append(entry)
             print(f"  {year}: {len(year_records)} CVEs")
 
         # Write index.json
