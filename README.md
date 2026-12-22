@@ -164,7 +164,8 @@ See [`shodan/README.md`](shodan/README.md).
 
 ### Dashboard
 
-Live at https://yaaras.github.io/ProtoCVE/ (GitHub Pages, `docs/`): CVE Explorer, Statistics, and Exposure (Shodan).
+Live at https://yaaras.github.io/ProtoCVE/ (GitHub Pages, `docs/`): CVE Explorer, Statistics (with filters), Protocols
+(index and one page per protocol), and Exposure (Shodan).
 Rebuild the data after a corpus run:
 
 ```bash
@@ -173,9 +174,11 @@ python scripts/generate_dashboard_json.py --pass1 output/nvd20261121/pass1/pass1
     --pass2 /tmp/pass2_dashboard.csv --input output/input_nvd20261121/all_cves.csv \
     --output /tmp/classifications.json --yearly --docs-dir docs --split-reasoning
 python scripts/build_dashboard_shodan.py      # docs/shodan.json from shodan/
+python scripts/build_dashboard_protocols.py   # docs/protocols.json (protocol pages; run after the two steps above)
 ```
 
-Explorer filters are kept in the URL (e.g. `?proto=DNS&data=shodan&sort=shodan_v:desc`), so filtered views can be shared.
+Explorer and Statistics filters are kept in the URL (e.g. `index.html?proto=DNS&data=shodan&sort=shodan_v:desc`,
+`stats.html?proto=DNS&orig=LG`, `protocol.html?p=DNS`), so filtered views can be shared.
 
 ### Run on Full Corpus
 

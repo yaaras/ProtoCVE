@@ -22,7 +22,7 @@ S = ROOT / "shodan"
 
 
 def r4(x):
-    return None if x is None else round(float(x), 4)
+    return None if x is None else round(float(x), 6)   # 6 decimals: avoid double rounding in the UI
 
 
 def main():
