@@ -1,6 +1,7 @@
 """Keep only the Phase-2 rows that count toward the corpus numbers in the paper/thesis: successful outputs,
 relation Directly Related or Dependent, protocol normalised to one of the 97 validated protocols that occurs >= 2 times
-in the Phase-1 output (same rule as the paper's corpus numbers). Output feeds generate_dashboard_json.py.
+in the Phase-1 output (same rule as the paper's corpus numbers). Protocol names are normalised to the
+paper's canonical names, one row per (CVE, protocol). Output feeds generate_dashboard_json.py.
 
 Usage: python scripts/filter_pass2_for_dashboard.py --run output/nvd20261121 --out /tmp/pass2_dashboard.csv
 """
@@ -52,6 +53,17 @@ def norm(raw):
 
 
 
+_norm_paper = norm
+HTTP_VERSIONS = {"HTTP/2": "HTTP/2", "HTTP2": "HTTP/2", "HTTP/3": "HTTP/3", "HTTP3": "HTTP/3"}
+
+
+def norm(raw):
+    """Paper normalisation, except that HTTP/2 and HTTP/3 stay separate protocols on the dashboard (the paper's corpus
+    tables fold them into HTTP; HTTP/2 is a study protocol with its own Shodan measurement)."""
+    u = " ".join(str(raw).strip().upper().split())
+    return HTTP_VERSIONS.get(u) or _norm_paper(raw)
+
+
 ap = argparse.ArgumentParser(); ap.add_argument("--run", required=True); ap.add_argument("--out", required=True)
 a = ap.parse_args(); run = Path(a.run)
 cnt = Counter()
@@ -63,11 +75,18 @@ for r in csv.DictReader(open(run / "pass1/pass1_results.csv", encoding="utf-8"))
         if n: cnt[n] += 1
 valid = {p for p, c in cnt.items() if c >= 2}
 rd = csv.DictReader(open(run / "pass2/pass2_results.csv", encoding="utf-8"))
-kept = 0; cves = set()
+# One row per (CVE, canonical protocol), named as in the paper (SSL/TLS -> TLS, version suffixes and aliases folded);
+# a Directly Related entry wins over Dependent, as in the paper's corpus tables.
+keep = {}
+for r in rd:
+    if r.get("success") != "True" or r["predicted_relation"] not in ("Directly Related", "Dependent"): continue
+    p = norm(r["protocol"])
+    if p not in valid: continue
+    k = (r["cve_id"], p)
+    if k in keep and keep[k]["predicted_relation"] == "Directly Related": continue
+    if k in keep and r["predicted_relation"] != "Directly Related": continue
+    keep[k] = {**r, "protocol": p}
 with open(a.out, "w", newline="", encoding="utf-8") as f:
     w = csv.DictWriter(f, fieldnames=rd.fieldnames); w.writeheader()
-    for r in rd:
-        if r.get("success") != "True" or r["predicted_relation"] not in ("Directly Related", "Dependent"): continue
-        if norm(r["protocol"]) not in valid: continue
-        w.writerow(r); kept += 1; cves.add(r["cve_id"])
-print(f"kept {kept:,} rows, {len(cves):,} CVEs -> {a.out}")
+    for row in keep.values(): w.writerow(row)
+print(f"kept {len(keep):,} (CVE, protocol) rows, {len({c for c, _ in keep}):,} CVEs -> {a.out}")

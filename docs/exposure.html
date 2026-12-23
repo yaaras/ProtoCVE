@@ -431,6 +431,7 @@ function yearChart(byYear) {
 
 async function main() {
   const d = await (await fetch('shodan.json')).json();
+  const pages = new Set(Object.keys((await (await fetch('protocols.json')).json()).protocols));
   const s = d.summary;
   document.getElementById('s-cves').textContent = s.cves_measured.toLocaleString();
   document.getElementById('s-vuln').textContent = fmtM(s.vuln_hosts);
@@ -441,7 +442,7 @@ async function main() {
 
   document.querySelector('#proto-table tbody').innerHTML = d.per_protocol.map(p => `
     <tr>
-      <td><a href="index.html?proto=${encodeURIComponent(p.protocol === 'MySQL' ? 'MYSQL' : p.protocol.toUpperCase())}&amp;data=shodan&amp;sort=shodan_v:desc">${p.protocol}</a></td>
+      <td>${pages.has(p.protocol) ? `<a href="protocol.html?p=${encodeURIComponent(p.protocol)}">${p.protocol}</a>` : p.protocol}</td>
       <td class="num">${(p.cves ?? '').toLocaleString()}</td>
       <td class="num">${fmtM(p.vuln)}</td><td class="num">${fmtM(p.exposed)}</td>
       <td><div class="bar-track"><div class="bar-fill" style="width:${Math.min(p.trr, 1) * 100}%;background:${color(p.trr)}">${pct(p.trr)}${p.trr > 1 ? '*' : ''}</div></div></td>
