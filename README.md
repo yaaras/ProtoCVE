@@ -177,6 +177,9 @@ python scripts/build_dashboard_shodan.py      # docs/shodan.json from shodan/
 python scripts/build_dashboard_protocols.py   # docs/protocols.json (protocol pages; run after the two steps above)
 ```
 
+Protocol names on the dashboard follow the paper's normalisation (SSL/TLS counted as TLS, version suffixes and aliases folded,
+one entry per CVE and protocol), except that HTTP/2 and HTTP/3 stay separate from HTTP.
+
 Explorer and Statistics filters are kept in the URL (e.g. `index.html?proto=DNS&data=shodan&sort=shodan_v:desc`,
 `stats.html?proto=DNS&orig=LG`, `protocol.html?p=DNS`), so filtered views can be shared.
 

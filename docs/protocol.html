@@ -301,8 +301,8 @@
 <div class="content" id="content"></div>
 
 <footer class="provenance">
-  Classifications: ProtoCVE (GPT-4o-mini, final prompts) on the NVD feed of 2026-11-21. Protocol names as extracted by Phase 1
-  (e.g. TLS and SSL/TLS are listed separately). KEV: CISA catalog of 2026-04-21. Exposure: Shodan, November 2026
+  Classifications: ProtoCVE (GPT-4o-mini, final prompts) on the NVD feed of 2026-11-21. Protocol names are normalised as in the paper
+  (SSL/TLS counted as TLS, version suffixes and aliases folded), except that HTTP/2 and HTTP/3 are kept separate from HTTP. KEV: CISA catalog of 2026-04-21. Exposure: Shodan, November 2026
   (<a href="exposure.html#caveats">caveats</a>).
 </footer>
 
@@ -330,7 +330,7 @@ function cveTable(rows, cols = ['CVE', 'Vendor', 'Product', 'Severity', 'Descrip
 function renderIndex() {
   const ps = Object.entries(DATA.protocols).map(([name, p]) => ({ name, ...p }));
   document.getElementById('title').textContent = 'Protocols';
-  document.getElementById('subtitle').textContent = `${ps.length} protocols in the Protocol Vectors of ${'120,625'} CVEs. Click a protocol for its page.`;
+  document.getElementById('subtitle').textContent = `${ps.length} protocols in the Protocol Vectors of 120,625 CVEs. Click a protocol for its page.`;
   document.getElementById('content').innerHTML = `
     <div class="toolbar"><input id="q" type="text" placeholder="Filter protocols..." autocomplete="off">
       <label class="chk"><input type="checkbox" id="min5" checked> at least 5 CVEs</label></div>
